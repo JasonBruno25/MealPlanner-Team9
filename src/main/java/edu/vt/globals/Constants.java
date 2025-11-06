@@ -1,0 +1,87 @@
+/*
+ * Created by Osman Balci on 2025.9.26
+ * Copyright © 2025 Osman Balci. All rights reserved.
+ */
+package edu.vt.globals;
+
+public final class Constants {
+    /*
+    ==================================================
+    |   Use of Class Variables as Global Constants   |
+    ==================================================
+    All of the variables in this class are Class Variables (typed with the "static" keyword)
+    with Constant values, which can be accessed in any Java class file in the project by specifying
+    Constants.CONSTANTNAME, i.e., ClassName.ClassVariableNameInCaps
+
+    Constants are specified in capital letters.
+
+    =====================================================
+    |   Our Design Decision for Use of External Files   |
+    =====================================================
+    We decided to use directories external to our application for the storage and retrieval of user's files.
+    We do not want to store/retrieve external files into/from our database for the following reasons:
+
+    (a) Database storage and retrieval of large files as BLOB (Binary Large OBject) degrades performance.
+    (b) BLOBs increase the database complexity.
+    (c) The operating system handles the external files instead of the database management system.
+
+    WildFly provides an internal web server, named Undertow, to access and display external files.
+     */
+
+    //---------------
+    // To run locally
+    //---------------
+    public static final String PHOTOS_ABSOLUTE_PATH = "../DocRoot/MealPlannerUserPhotoStorage/";
+
+    //-----------------------------------------------------
+    // Deploy
+    //-----------------------------------------------------
+    // public static final String PHOTOS_ABSOLUTE_PATH = "/opt/wildfly/DocRoot/MealPlannerUserPhotoStorage/";
+
+
+    //---------------
+    // To run locally
+    //---------------
+    public static final String PHOTOS_URI = "http://localhost:8080/mealplanneruserprofilephotos/";
+
+    //--------------------------------------------------------------------------------
+    // Deploy
+    //--------------------------------------------------------------------------------
+    // public static final String PHOTOS_URI = "https://wildfly.cs3754.licas.dev/mealplanneruserprofilephotos/";
+
+    /* 
+    =============================================
+    |   Our Design Decision for Profile Photo   |
+    =============================================
+    We do not want to use the uploaded user profile photo as is, which may be very large
+    degrading performance. We scale it down to size 200x200 called the Thumbnail photo size.
+     */
+    public static final Integer THUMBNAIL_SIZE = 200;
+
+    public static final String[] US_STATE_NAMES = {"Alabama", "Alaska", "Arizona", "Arkansas",
+            "California", "Colorado", "Connecticut", "Delaware", "Florida", "Georgia",
+            "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky",
+            "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota",
+            "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire",
+            "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota",
+            "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina",
+            "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington",
+            "West Virginia", "Wisconsin", "Wyoming"};
+    /*
+     A security question is selected and answered by the user at the time of account creation.
+     The selected question/answer is used as a second level of authentication for
+     (a) resetting user's password, and (b) deleting user's account.
+     */
+    public static final String[] SECURITY_QUESTIONS = {
+        "In what city or town did your mother and father meet?",
+        "In what city or town were you born?",
+        "What did you want to be when you grew up?",
+        "What do you remember most from your childhood?",
+        "What is the name of the boy or girl that you first kissed?",
+        "What is the name of the first school you attended?",
+        "What is the name of your favorite childhood friend?",
+        "What is the name of your first pet?",
+        "What is your mother's maiden name?",
+        "What was your favorite place to visit as a child?"
+    };
+}

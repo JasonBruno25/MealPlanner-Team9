@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  - Created by Osman Balci on 2025.9.12 and Mikhail Schneide on 2025.11.1
+  - Copyright © 2025 Osman Balci. All rights reserved.
+  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"   
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:c="jakarta.tags.core">
+
+<!--
+    *********************************************
+    * Header Component of Template siteTemplate *
+    *********************************************
+    This page's content is displayed on the top of each page created based on the siteTemplate.
+    Changes made in this file will show up automatically with all pages created based on the
+    siteTemplate for the entire site, achieving great maintainability.
+    -->
+    <ui:composition>
+        <h:form>
+            <table border="0" cellspacing="0" cellpadding="10" width="100%">
+                <tr>
+                    <!--
+                    *************************************
+                    Column 1 (Left): Businesses Logo Image
+                    *************************************
+                    -->
+                    <td align="left" valign="middle" style="width:131px">
+                        <!-- 
+                        Use EL to reference the image file since it will be accessed from all UI pages.
+                        Column width = Logo Image Width
+                        -->
+                        <h:link outcome="/index">
+                            <img src="#{resource['images:BusinessesLogo.png']}"
+                                 style="height:64px; width:auto; float:left; padding-left:10px; border:none;"
+                                 alt="Meal Planner Logo" />
+                        </h:link>
+                    </td>
+                    <!--
+                    ***************************
+                    Column 2 (Center): App Name
+                    ***************************
+                    -->
+                    <td align="center" valign="middle">
+                        <!-- Welcome the user if signed in -->
+                        <c:if test="#{userController.userIsSignedIn() == true}">
+                            <span class="headerTitle">Hello, #{userController.signedInUser.firstName}</span>
+                        </c:if>
+                        <c:if test="#{userController.userIsSignedIn() == false}">
+                            <span class="headerTitle">Hello, Guest</span>
+                        </c:if>
+                    </td>
+                    <!--
+                    ***************************************
+                    Column 3 (Right): Hamburger Menu Button
+                    ***************************************
+                    -->
+                    <td align="right" valign="middle" style="width:100px;">
+                        <div style="padding-right:10px">
+                            <p:commandButton id="dynaButton" value="Menu" type="button" icon="pi pi-bars"/>
+                            <!--
+                            *** PrimeFaces tieredMenu displays submenus in nested overlays ***
+                                The following must be included in siteStyles.css to override the
+                                default style to auto adjust menu item widths with no wrap.
+
+                                    /* PrimeFaces tieredMenu skinning */
+                                    .ui-menu .ui-menu-list .ui-menu-child {
+                                        white-space: nowrap;
+                                        width: auto !important;
+                                    }
+                            -->
+                            <p:tieredMenu overlay="true" trigger="dynaButton" my="left top" at="left bottom">
+                                <p:menuitem value="Home" outcome="/index" icon="fas fa-home"/>
+                                <!-- Menu Options IF a User is Signed In -->
+                                <c:if test="#{userController.userIsSignedIn() == true}">
+                                    <p:menuitem outcome="/userAccount/Profile">
+                                        <p:graphicImage cache="false" styleClass="smallProfilePhoto" value="#{userController.userPhoto()}" />
+                                        &nbsp;My Account
+                                    </p:menuitem>
+
+                                    <p:menuitem value="Sign Out" action="#{userController.logout()}" icon="fas fa-sign-out-alt" />
+                                </c:if>
+
+                                <!-- Menu Options IF No User is Signed In -->
+                                <c:if test="#{userController.userIsSignedIn() == false}">
+                                    <p:menuitem value="Sign In" outcome="/signIn/SignIn" icon="fas fa-sign-in-alt" />
+                                    <p:menuitem value="Create Account" outcome="/userAccount/CreateAccount" icon="fas fa-user-plus" />
+                                </c:if>
+                            </p:tieredMenu>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </h:form>
+    </ui:composition>
+</html>

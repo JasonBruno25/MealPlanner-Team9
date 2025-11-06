@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+**********************************************************
+*   Statement of Compliance with the Stated Honor Code   *
+**********************************************************
+I hereby declare on my honor and I affirm that
+
+ (1) I have not given or received any unauthorized help on this assignment, and
+ (2) All work is my own in this assignment.
+
+I am hereby writing my name as my signature to declare that the above statements are true:
+
+      Mikhail Kenneth Schneide
+
+**********************************************************
+-->
+<!--
+  - Created by Osman Balci on 2025.8.28 and Mikhail Schneide on 2025.11.1
+  - Copyright © 2025 Osman Balci. All rights reserved.
+  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<!-- Use main site template. -->
+<ui:composition template="/template/siteTemplate.xhtml">
+    <!-- Page's conntent -->
+    <ui:define name="editableContent">
+        <div class="card" align="center">
+            <!-- Galleria component which cycles through the pictures of varioius cocktails. -->
+            <p:galleria value="#{galleriaManager.listOfPhotos}" var="aPhoto" numVisible="7"
+                        responsiveOptions="#{galleriaManager.responsiveOptions1}"
+                        circular="true" autoPlay="true" transitionInterval="4000"
+                        showCaption="true" style="max-width: 800px">
+                <!-- Flag being displayed -->
+                <p:graphicImage value="#{aPhoto.regularPhotoFilepath}" alt="#{aPhoto.title}" style="width: 100%; display: block;" />
+
+                <!-- Flag caption -->
+                <f:facet name="caption">
+                    <span class="p-mb-2">#{aPhoto.title}</span>
+                </f:facet>
+
+                <!-- Scaled down thumbnail to display at bottom of galleria -->
+                <f:facet name="thumbnail">
+                    <p:graphicImage value="#{aPhoto.thumbnailPhotoFilepath}" alt="#{aPhoto.title}" style="display: block;" />
+                </f:facet>
+            </p:galleria>
+        </div>
+    </ui:define>
+</ui:composition>
+</html>

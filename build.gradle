@@ -1,0 +1,47 @@
+/*
+ * Created by Osman Balci on 2025.8.28 and Mikhail Schneide on 2025.11.1
+ * Copyright © 2025 Osman Balci. All rights reserved.
+ */
+
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group 'edu.vt'
+version '1.0'
+
+repositories {
+    // Default Maven Central repository
+    mavenCentral()
+
+    flatDir {
+        dirs 'src/main/webapp/WEB-INF/lib'
+    }
+}
+
+dependencies {
+    // Jakarta EE 11 dependency
+    compileOnly group: 'jakarta.platform', name: 'jakarta.jakartaee-api', version: '11.0.0'
+
+    // primefaces-15.0.8-jakarta is located in the flat filesystem directory defined above
+    // primefaces-15.0.8-jakarta provides UI components for Jakarta Faces
+    compileOnly group: 'org.primefaces', name: 'primefaces', version: '15.0.8-jakarta'
+
+    // MySQL JDBC Connector to Java is configured in WildFly
+    compileOnly group: 'mysql', name: 'mysql-connector-j', version: '9.4.0'
+
+    /*
+     imgscalr-lib-4.2.jar is located in the flat filesystem directory defined above.
+     imgscalr-lib-4.2.jar is a simple and efficient best practice image-scaling and
+     manipulation library implemented in pure Java.
+     */
+    compileOnly group: 'org.imgscalr', name: 'imgscalr-lib', version: '4.2'
+
+    /*
+     compileOnly — for dependencies that are necessary to compile your production code
+                   but shouldn’t be part of the runtime classpath
+     implementation (supersedes compile) — used for compilation and runtime
+     runtimeOnly (supersedes runtime) — only used at runtime, not for compilation
+     */
+}
