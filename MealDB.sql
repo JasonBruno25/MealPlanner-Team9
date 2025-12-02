@@ -48,7 +48,7 @@ CREATE TABLE Meal (
     measures VARCHAR(1024) NOT NULL,
     user_id INT UNSIGNED NOT NULL,
     FOREIGN KEY (user_id) REFERENCES User(id) ON DELETE CASCADE
-)
+);
 
 CREATE TABLE KrogerIngredient (
     id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT NOT NULL,
@@ -59,7 +59,7 @@ CREATE TABLE KrogerIngredient (
     price DOUBLE NOT NULL,
     meal_id INT UNSIGNED NOT NULL,
     FOREIGN KEY (meal_id) REFERENCES Meal(id) ON DELETE CASCADE
-)
+);
 
 CREATE TABLE UserNotificationSchedule (
     id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT NOT NULL,
@@ -67,4 +67,4 @@ CREATE TABLE UserNotificationSchedule (
     days VARCHAR(128) NOT NULL,
     user_id INT UNSIGNED NOT NULL,
     FOREIGN KEY (user_id) REFERENCES User(id) ON DELETE CASCADE
-)
+);
