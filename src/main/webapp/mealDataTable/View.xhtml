@@ -35,47 +35,48 @@
                     <table border="1" align="center" cellpadding="5" cellspacing="0">
                         <tbody>
                         <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                                 <p:outputLabel value="Name:"/>
                             </td>
-                            <td align="left" valign="middle"  bgcolor="oldlace">
+                            <td align="left" valign="middle" class="table-input-cell">
                                 <h:outputText value="#{mealController.selected.name}"/>
                             </td>
                         </tr>
 
                         <tr>
-                            <td align="right" valign="top" nowrap="nowrap" bgcolor="papayawhip">
+                            <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
                                 <h:outputText value="Ingredients:"/>
                             </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
+                            <td align="left" valign="middle" class="table-input-cell">
                                 <h:outputText value="#{mealController.selected.ingredients}"/>
                             </td>
                         </tr>
 
                         <tr>
-                            <td align="right" valign="top" nowrap="nowrap" bgcolor="papayawhip">
+                            <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
                                 <h:outputText value="Measurements:"/>
                             </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
+                            <td align="left" valign="middle" class="table-input-cell">
                                 <h:outputText value="#{mealController.selected.measures}"/>
                             </td>
                         </tr>
 
                         <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                                 <h:outputText value="Video:"/>
                             </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
+                            <td align="left" valign="middle" class="table-input-cell">
                                 <a href="#{mealController.selected.video_url}" target="_blank">
-                                    <h:graphicImage url="#{resource['images:wwwIcon.png']}" width="30px" class="smallImage"/></a>&nbsp;&nbsp;
+                                    <h:graphicImage url="#{resource['images:wwwIcon.png']}" width="30px"
+                                                    class="smallImage"/></a>&nbsp;&nbsp;
                             </td>
                         </tr>
 
                         <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                                 <h:outputText value="User Id:"/>
                             </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
+                            <td align="left" valign="middle" class="table-input-cell">
                                 <h:outputText value="#{mealController.selected.user_id}"/>
                             </td>
                         </tr>

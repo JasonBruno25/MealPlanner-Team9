@@ -40,8 +40,7 @@ public class MealController implements Serializable {
     @Inject
     private UserController userController;
 
-    public MealController()
-    {
+    public MealController() {
         selected = new Meal();
     }
 
@@ -91,7 +90,7 @@ public class MealController implements Serializable {
     public String cancel() {
         // Unselect previously selected meal object if any
         selected = null;
-        return "/meal/List?faces-redirect=true";
+        return "/mealDataTable/List?faces-redirect=true";
     }
 
     /*
