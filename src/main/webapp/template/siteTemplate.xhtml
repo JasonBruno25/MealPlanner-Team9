@@ -3,11 +3,16 @@
   - Created by Osman Balci on 2025.9.12 and Mikhail Schneide on 2025.11.1
   - Copyright © 2025 Osman Balci. All rights reserved.
   -->
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
-    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"   
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="jakarta.faces.html"
-      xmlns:ui="jakarta.faces.facelets">
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core">
+
+<!-- Specifies page customization for locale, encoding, and contentType -->
+<f:view locale="#{languageManager.language}" encoding="UTF-8" contentType="text/html">
+
     <!--
     **********************************************************************
     This template page defines the page layout design for the entire site.
@@ -15,7 +20,7 @@
     **********************************************************************
     -->
     <h:head>
-        <!-- 
+        <!--
         The <title> element (a) defines a title in the browser's toolbar,
         (b) provides a title for the page when it is added to favorites, and
         (c) displays a title for the page in search-engine results.
@@ -24,22 +29,22 @@
             <ui:insert name="title">Meal Planner</ui:insert>
         </title>
 
-        <!-- 
+        <!--
         =============================
         *   Mobile Device Support   *
         =============================
         Instruct the web browser on how to control the page's dimensions
-        and scaling on mobile devices. 
-        
-        The viewport meta tag is given within the <head> element for proper rendering and 
-        touch zooming on mobile devices. This tag must be used so that your pages are properly 
-        displayed on mobile devices. Initially, the XHTML page is displayed on a mobile device 
-        across its screen width at a 1:1 scale with no shrinking to fit to the screen size. 
-        The user is allowed to zoom in or zoom out by default. 
+        and scaling on mobile devices.
+
+        The viewport meta tag is given within the <head> element for proper rendering and
+        touch zooming on mobile devices. This tag must be used so that your pages are properly
+        displayed on mobile devices. Initially, the XHTML page is displayed on a mobile device
+        across its screen width at a 1:1 scale with no shrinking to fit to the screen size.
+        The user is allowed to zoom in or zoom out by default.
         -->
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-        <!-- 
+        <!--
         ================================
         *   Handling Session Timeout   *
         ================================
@@ -48,13 +53,13 @@
         <meta http-equiv="refresh" content="#{facesContext.externalContext.sessionMaxInactiveInterval};
               url=#{request.contextPath}/template/sessionTimeout.xhtml"/>
 
-        <!-- 
+        <!--
         =============================
         *   CSS for the Entire UI   *
         =============================
-        The siteStyles CSS file is linked for styling and formatting the entire UI. 
+        The siteStyles CSS file is linked for styling and formatting the entire UI.
         -->
-        <h:outputStylesheet library="css" name="siteStyles.css" />
+        <h:outputStylesheet library="css" name="siteStyles.css"/>
 
         <!--
         ========================================
@@ -67,26 +72,26 @@
            * all.js            Contains all of the free fonts
            * fontawesome.js    is the Fontawesome starter file
         -->
-        <h:outputScript library="js" name="all.js" />
-        <h:outputScript library="js" name="fontawesome.js" />
+        <h:outputScript library="js" name="all.js"/>
+        <h:outputScript library="js" name="fontawesome.js"/>
 
-        <!-- 
+        <!--
         =====================
         *   Favorite Icon   *
         =====================
-        A favicon (short for favorite icon), also known as a shortcut icon, website icon, tab icon, 
+        A favicon (short for favorite icon), also known as a shortcut icon, website icon, tab icon,
         URL icon or bookmark icon, is a file named favicon.ico See https://en.wikipedia.org/wiki/Favicon
         The icon is displayed to the left of the page title on a tab in the Chrome web browser.
         The link below enables all your UI pages to display the favorite icon.
-        
+
         Use EL to get the image file since it will be referenced by all UI pages.
         -->
-        <link rel="shortcut icon" href="#{resource['images:favicon.ico']}" type="image/x-icon" />
+        <link rel="shortcut icon" href="#{resource['images:favicon.ico']}" type="image/x-icon"/>
     </h:head>
 
-    <h:body>  
-        <div id="page">  
-            <!-- 
+    <h:body>
+        <div id="page">
+            <!--
             The Site Template file layout design consists of three components:
                 1. Header Component (Typically is the same for the entire UI)
                 2. Editable Content Component (each page creates its own content)
@@ -96,12 +101,12 @@
             * Header Component of this Template *
             =====================================
             The header component is displayed on the top of each page created based on this siteTemplate.
-            Changes made in the header component will show up automatically with all pages created 
+            Changes made in the header component will show up automatically with all pages created
             based on this siteTemplate for the entire site, achieving great maintainability.
             -->
             <div id="header">
-                <ui:insert name="header" >
-                    <ui:include src="headerTemplate.xhtml" />
+                <ui:insert name="header">
+                    <ui:include src="headerTemplate.xhtml"/>
                 </ui:insert>
             </div>
 
@@ -109,7 +114,7 @@
             The ui:insert tag is a templating tag that declares a named content element
             to be defined by another Facelet. It can be used effectively with the
             ui:define tag to pass values between Facelets (JSF pages).
-            
+
             The ui:include tag is a server-side include tag for Facelets. It simply includes
             the document pointed to by the "src" attribute as part of the current JSF page.
             The included document should use a component or composition tag to trim unnecessary
@@ -120,21 +125,21 @@
             ===============================================
             Any page created based on this template is expected to provide its own content
             by using <ui:define name="editableContent">. If the page content is not defined,
-            contentTemplate's content will be used as default. 
-            
+            contentTemplate's content will be used as default.
+
             The Growl statements in the growlMessages.xhtml file are automatically included at the
-            top of the editableContent of every page created based on this template. This prevents 
-            manually including the Growl statements in every JSF page. 
-            
+            top of the editableContent of every page created based on this template. This prevents
+            manually including the Growl statements in every JSF page.
+
             This approach also enables maintainability since you can modify how the Growl messages
             are displayed only in one place for all of the UI pages of your software application.
             -->
             <div id="editableContent">
-                <ui:insert name="growlMessages" >
-                    <ui:include src="growlMessages.xhtml" />
+                <ui:insert name="growlMessages">
+                    <ui:include src="growlMessages.xhtml"/>
                 </ui:insert>
-                <ui:insert name="editableContent" >
-                    <ui:include src="contentTemplate.xhtml" />
+                <ui:insert name="editableContent">
+                    <ui:include src="contentTemplate.xhtml"/>
                 </ui:insert>
             </div>
 
@@ -143,15 +148,16 @@
             * Footer Component of this Template *
             =====================================
             The footer component is displayed on the bottom of each page created based on this siteTemplate.
-            Changes made in the footer component will show up automatically with all pages created 
+            Changes made in the footer component will show up automatically with all pages created
             based on this siteTemplate for the entire site, achieving great maintainability.
             -->
             <div id="footer">
-                <ui:insert name="footer" >
-                    <ui:include src="footerTemplate.xhtml" />
+                <ui:insert name="footer">
+                    <ui:include src="footerTemplate.xhtml"/>
                 </ui:insert>
             </div>
 
         </div>
     </h:body>
+</f:view>
 </html>

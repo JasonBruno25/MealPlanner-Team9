@@ -17,9 +17,13 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.*;
 
+import edu.vt.managers.LanguageManager;
 import jakarta.ejb.EJB;
 import jakarta.ejb.EJBException;
+
 import java.io.IOException;
+
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.context.ExternalContext;
@@ -73,6 +77,9 @@ public class UserController implements Serializable {
      */
     @EJB
     private UserPhotoFacade userPhotoFacade;
+
+    @Inject
+    private LanguageManager languageManager;
 
     /*
      *********************************
@@ -263,11 +270,26 @@ public class UserController implements Serializable {
         return Constants.US_STATE_NAMES;
     }
 
-    //==================================
-    // Return List of Security Questions
-    //==================================
+    /*
+    *********************************
+    Return List of Security Questions
+    *********************************
+     */
     public String[] securityQuestions() {
-        return Constants.SECURITY_QUESTIONS;
+
+        String selectedLanguage = languageManager.getLanguage();
+
+        switch (selectedLanguage) {
+            case "en":  // English
+                return Constants.SECURITY_QUESTIONS_EN;
+            case "es":  // Spanish
+                return Constants.SECURITY_QUESTIONS_ES;
+            case "tr":  // Turkish
+                return Constants.SECURITY_QUESTIONS_TR;
+            default:
+                System.out.println("Selected language is out of order!");
+        }
+        return null;
     }
 
     //==============================================
@@ -427,7 +449,7 @@ public class UserController implements Serializable {
     // Set 2FA Flags before Showing EditAccount Page
     //==============================================
     public String prepareForEdit() {
-        switch(getSignedInUser().getTwoFactorAuthenticationStatus()) {
+        switch (getSignedInUser().getTwoFactorAuthenticationStatus()) {
             // 2FA is turned off
             case 0:
                 twoFAonViaEmail = false;

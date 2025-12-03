@@ -18,7 +18,8 @@ I am hereby writing my name as my signature to declare that the above statements
   - Created by Osman Balci on 2025.8.28 and Mikhail Schneide on 2025.11.1
   - Copyright © 2025 Osman Balci. All rights reserved.
   -->
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:ui="jakarta.faces.facelets"
       xmlns:f="jakarta.faces.core"
@@ -35,16 +36,17 @@ I am hereby writing my name as my signature to declare that the above statements
                         circular="true" autoPlay="true" transitionInterval="4000"
                         showCaption="true" style="max-width: 800px">
                 <!-- Flag being displayed -->
-                <p:graphicImage value="#{aPhoto.regularPhotoFilepath}" alt="#{aPhoto.title}" style="width: 100%; display: block;" />
+                <p:graphicImage value="#{aPhoto.regularPhotoFilepath}" alt="#{aPhoto.title}"
+                                style="width: 100%; display: block;"/>
 
-                <!-- Flag caption -->
                 <f:facet name="caption">
-                    <span class="p-mb-2">#{aPhoto.title}</span>
+                    <span class="p-mb-2">#{photoService.imageCaption(aPhoto)}</span>
                 </f:facet>
 
                 <!-- Scaled down thumbnail to display at bottom of galleria -->
                 <f:facet name="thumbnail">
-                    <p:graphicImage value="#{aPhoto.thumbnailPhotoFilepath}" alt="#{aPhoto.title}" style="display: block;" />
+                    <p:graphicImage value="#{aPhoto.thumbnailPhotoFilepath}" alt="#{aPhoto.title}"
+                                    style="display: block;"/>
                 </f:facet>
             </p:galleria>
         </div>

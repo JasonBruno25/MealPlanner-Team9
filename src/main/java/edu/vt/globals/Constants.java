@@ -72,16 +72,42 @@ public final class Constants {
      The selected question/answer is used as a second level of authentication for
      (a) resetting user's password, and (b) deleting user's account.
      */
-    public static final String[] SECURITY_QUESTIONS = {
-        "In what city or town did your mother and father meet?",
-        "In what city or town were you born?",
-        "What did you want to be when you grew up?",
-        "What do you remember most from your childhood?",
-        "What is the name of the boy or girl that you first kissed?",
-        "What is the name of the first school you attended?",
-        "What is the name of your favorite childhood friend?",
-        "What is the name of your first pet?",
-        "What is your mother's maiden name?",
-        "What was your favorite place to visit as a child?"
+    public static final String[] SECURITY_QUESTIONS_EN = {
+            "In what city or town did your mother and father meet?",
+            "In what city or town were you born?",
+            "What did you want to be when you grew up?",
+            "What do you remember most from your childhood?",
+            "What is the name of the boy or girl that you first kissed?",
+            "What is the name of the first school you attended?",
+            "What is the name of your favorite childhood friend?",
+            "What is the name of your first pet?",
+            "What is your mother's maiden name?",
+            "What was your favorite place to visit as a child?"
+    };
+
+    public static final String[] SECURITY_QUESTIONS_ES = {
+            "¿En qué ciudad o pueblo se conocieron tu madre y tu padre?",
+            "¿En qué ciudad o pueblo naciste?",
+            "¿Qué querías ser cuando fueras mayor?",
+            "¿Qué es lo que más recuerdas de tu infancia?",
+            "¿Cuál es el nombre del chico o chica que besaste por primera vez?",
+            "¿Cuál es el nombre de la primera escuela a la que asististe?",
+            "¿Cuál es el nombre de tu mejor amigo de la infancia?",
+            "¿Cuál es el nombre de tu primera mascota?",
+            "¿Cuál es el apellido de soltera de tu madre?",
+            "¿Cuál era tu lugar favorito para visitar cuando eras niño?"
+    };
+
+    public static final String[] SECURITY_QUESTIONS_TR = {
+            "Anne ve babanız hangi şehirde tanıştı?",
+            "Hangi şehirde doğdunuz?",
+            "Büyüyünce ne olmak istiyordunuz?",
+            "Çocukluğunuza dair en çok ne hatırlıyorsunuz?",
+            "İlk öpüştüğünüz kızın veya erkeğin adı nedir?",
+            "İlkokulunuzun adı nedir?",
+            "En sevdiğiniz çocukluk arkadaşınızın adı ne?",
+            "İlk evcil hayvanınızın adı nedir?",
+            "Annenizin kızlık soyadı nedir?",
+            "Çocukken ziyaret etmeyi en sevdiğiniz yer neresiydi?"
     };
 }
