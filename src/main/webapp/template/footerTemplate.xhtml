@@ -4,9 +4,9 @@
   - Copyright © 2025 Osman Balci. All rights reserved.
   -->
 <!DOCTYPE html
-    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+        PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html"
-    xmlns:f="jakarta.faces.core">
+      xmlns:f="jakarta.faces.core">
 <!--
 *********************************************
 * Footer Component of Template siteTemplate *
@@ -16,19 +16,19 @@ Changes made in this file will show up automatically with all pages created base
 siteTemplate for the entire site, achieving great maintainability.
 -->
 <ui:composition>
-    <br /><br />
+    <br/><br/>
     <table width="100%" border="0" align="center" cellpadding="5" cellspacing="0">
         <tr>
             <td align="center" valign="middle">
                 <!-- Social Media Hyperlinked Icons -->
                 <a href="https://www.facebook.com/virginiatech/" target="_blank">
-                    <i class="fab fa-facebook" /></a>&nbsp;&nbsp;
+                    <i class="fab fa-facebook"/></a>&nbsp;&nbsp;
                 <a href="https://twitter.com/virginia_tech/" target="_blank">
-                    <i class="fab fa-twitter" /></a>&nbsp;&nbsp;
+                    <i class="fab fa-twitter"/></a>&nbsp;&nbsp;
                 <a href="https://www.linkedin.com/school/virginia-tech/" target="_blank">
-                    <i class="fab fa-linkedin" /></a>&nbsp;&nbsp;
+                    <i class="fab fa-linkedin"/></a>&nbsp;&nbsp;
                 <a href="https://www.instagram.com/virginia.tech/" target="_blank">
-                    <i class="fab fa-instagram" /></a>
+                    <i class="fab fa-instagram"/></a>
                 <!--                &lt;!&ndash; Links of Interest &ndash;&gt;-->
                 <!--                <a href="https://www.sba.gov/" target="_blank">-->
                 <!--                    <i class="fas fa-building" style="margin-left: 10em"/>&nbsp;SBA</a>&nbsp;&nbsp;-->
@@ -44,8 +44,8 @@ siteTemplate for the entire site, achieving great maintainability.
             <td align="center" valign="middle">
                 <h:form>
                     <h:selectOneMenu value="#{languageManager.language}" onchange="submit()"
-                        valueChangeListener="#{languageManager.languageChanged}">
-                        <f:selectItems value="#{languageManager.languages}" />
+                                     valueChangeListener="#{languageManager.languageChanged}">
+                        <f:selectItems value="#{languageManager.languages}"/>
                     </h:selectOneMenu>
                 </h:form>
             </td>
@@ -60,7 +60,7 @@ siteTemplate for the entire site, achieving great maintainability.
                 <a href="https://vt.edu" target="_blank">Christian Uceda</a>,
                 <a href="https://www.linkedin.com/in/jason-bruno-terceros/" target="_blank">Jason Bruno Terceros</a>,
                 <a href="https://www.linkedin.com/in/davidvillon/" target="_blank">David Villon</a>, and
-                <a href="https://vt.edu" target="_blank">Jayden Stanfield</a>.
+                <a href="https://www.linkedin.com/in/jayden-stanfield/" target="_blank">Jayden Stanfield</a>.
             </td>
         </tr>
         <tr>
@@ -72,13 +72,13 @@ siteTemplate for the entire site, achieving great maintainability.
 
                 <!-- Logo images -->
                 <h:graphicImage library="images" name="TheMealDBLogo.png"
-                    style="height:32px; margin-left:0.5em; margin-right:0.5em;" />
+                                style="height:32px; margin-left:0.5em; margin-right:0.5em;"/>
                 <h:graphicImage library="images" name="KrogerDeveloperApiLogo.png"
-                    style="height:32px; margin-left:0.5em;" />
+                                style="height:32px; margin-left:0.5em;"/>
             </td>
         </tr>
     </table>
-    <br /><br />
+    <br/><br/>
 </ui:composition>
 
 </html>
