@@ -8,9 +8,11 @@ import edu.vt.EntityBeans.Meal;
 import edu.vt.FacadeBeans.MealFacade;
 import edu.vt.controllers.util.JsfUtil;
 import edu.vt.controllers.util.JsfUtil.PersistAction;
+import edu.vt.globals.Methods;
 import jakarta.ejb.EJB;
 import jakarta.ejb.EJBException;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
@@ -23,6 +25,7 @@ import java.util.logging.Logger;
 @SessionScoped
 public class MealController implements Serializable {
 
+    private static final int GUEST_USER_ID = 2; //user: Guest123 password: Guest123!
     /*
     ===============================
     Instance Variables (Properties)
@@ -33,6 +36,14 @@ public class MealController implements Serializable {
 
     @EJB
     private MealFacade mealFacade;
+
+    @Inject
+    private UserController userController;
+
+    public MealController()
+    {
+        selected = new Meal();
+    }
 
     /*
     =========================
@@ -94,10 +105,22 @@ public class MealController implements Serializable {
     }
 
     public void create() {
-        persist(PersistAction.CREATE, "New meal is successfully created!");
+        Integer uid;
+
+        if (userController != null && userController.getSignedInUser() != null) {
+            // Real user signed in
+            uid = userController.getSignedInUser().getId();
+        } else {
+            // No user signed in → use Guest (id = 2)
+            uid = GUEST_USER_ID;
+        }
+
+        selected.setUser_id(uid);
+
+        persist(JsfUtil.PersistAction.CREATE, "New meal is successfully created!");
         if (!JsfUtil.isValidationFailed()) {
             selected = null;
-            listOfMeals = null;   // invalidate to re-query
+            listOfMeals = null;
         }
     }
 

@@ -130,6 +130,7 @@
 
                                 <!-- CREATE button -->
                                 <p:commandButton id="createButton" value="Create" icon="fas fa-plus" styleClass="rounded-button"
+                                                 actionListener="#{mealController.prepareCreate}"
                                                  update=":MealCreateDlg"
                                                  oncomplete="PF('MealCreateDialog').show()"/>
                                 &nbsp;
