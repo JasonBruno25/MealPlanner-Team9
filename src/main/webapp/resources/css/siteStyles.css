@@ -280,3 +280,29 @@ Scale the image downward, but do not enlarge it beyond the width size of 500px.
     /* The drag-and-drop area height will increase as more files are dropped */
     min-height: 200px;
 }
+
+/*
+======================================
+|   Global PrimeFaces Button Theme   |
+======================================
+*/
+.ui-button {
+    background-color: #861F41 !important;
+    border: 1px solid #861F41 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+.ui-button:hover,
+.ui-button.ui-state-hover {
+    background-color: #6b1834 !important;
+    border-color: #6b1834 !important;
+}
+
+.ui-button:focus,
+.ui-button.ui-state-focus,
+.ui-button.ui-state-active {
+    background-color: #5c142d !important;
+    border-color: #5c142d !important;
+    color: #ffffff !important;
+}
