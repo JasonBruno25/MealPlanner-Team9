@@ -7,10 +7,12 @@ package edu.vt.galleria;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.ResourceBundle;
 
 @Named(value = "photoService")
 @ApplicationScoped
@@ -32,29 +34,23 @@ public class PhotoService {
         listOfPhotos = new ArrayList<>();
 
         listOfPhotos.add(new Photo("/resources/images/photos/photo1.jpg", "/resources/images/photos/photo1s.jpg",
-                "Description for Photo 1", "Success is not final; failure is not fatal: it is the courage to continue that counts. – Winston Churchill"));
+                "Panang chicken curry", "Panang Chicken Curry - A Thai curry made with coconut milk and peanuts, usually milder and sweeter than red curry."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo2.jpg", "/resources/images/photos/photo2s.jpg",
-                "Description for Photo 2", "Business opportunities are like buses, there’s always another one coming. – Richard Branson"));
+                "Aussie Burgers", "Aussie Burgers - A classic Australian burger often topped with beetroot, a fried egg, and grilled pineapple."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo3.jpg", "/resources/images/photos/photo3s.jpg",
-                "Description for Photo 3", "You only have to do a few things right in your life so long as you don’t do too many things wrong. – Warren Buffett"));
+                "Shakshuka with feta", "Shakshuka with Feta - Eggs poached in a spicy tomato sauce, popular across North Africa and the Middle East."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo4.jpg", "/resources/images/photos/photo4s.jpg",
-                "Description for Photo 4", "Success usually comes to those who are too busy to be looking for it. – Henry David Thoreau"));
+                "Polish doughnuts", "Polish Doughnuts (Pączki) - Traditionally eaten on Fat Thursday or Fat Tuesday before Lent."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo5.jpg", "/resources/images/photos/photo5s.jpg",
-                "Description for Photo 5", "Success is not the key to happiness. Happiness is the key to success. If you love what you are doing, you will be successful. – Albert Schweitzer"));
+                "Date squares", "Date Squares - A Canadian dessert bar made with a sweet date filling and a buttery oat crumble."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo6.jpg", "/resources/images/photos/photo6s.jpg",
-                "Description for Photo 6", "Many of life’s failures are people who did not realize how close they were to success when they gave up. – Thomas Edison"));
+                "Peanut butter cookies", "Peanut Butter Cookies - The criss-cross fork pattern helps the dense dough bake evenly."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo7.jpg", "/resources/images/photos/photo7s.jpg",
-                "Description for Photo 7", "Far and away the best prize that life offers is the chance to work hard at work worth doing. – Theodore Roosevelt"));
+                "Arepa Pabellón", "Arepa Pabellón - Inspired by Venezuela’s national dish with shredded beef, beans, plantains, and cheese."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo8.jpg", "/resources/images/photos/photo8s.jpg",
-                "Description for Photo 8", "If you really look closely, most overnight successes took a long time. – Steve Jobs"));
+                "Lamb with tomato and sweet spices", "Lamb with Tomato and Sweet Spices - A Middle Eastern-style slow cooked lamb dish flavored with cinnamon and allspice."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo9.jpg", "/resources/images/photos/photo9s.jpg",
-                "Description for Photo 9", "Even if you are on the right track, you’ll get run over if you just sit there. – Will Rodgers"));
-        listOfPhotos.add(new Photo("/resources/images/photos/photo10.jpg", "/resources/images/photos/photo10s.jpg",
-                "Description for Photo 10", "Imagination is everything. It is the preview of life’s coming attractions. – Albert Einstein"));
-        listOfPhotos.add(new Photo("/resources/images/photos/photo11.jpg", "/resources/images/photos/photo11s.jpg",
-                "Description for Photo 11", "The way to get started is to quit talking and begin doing. – Walt Disney"));
-        listOfPhotos.add(new Photo("/resources/images/photos/photo12.jpg", "/resources/images/photos/photo12s.jpg",
-                "Description for Photo 12", "There are no secrets to success. It is the result of preparation, hard work and learning from failure. – Colin Powell"));
+                "Chicken Parmentier", "Chicken Parmentier - A French layered casserole similar to shepherd’s pie, topped with creamy mashed potatoes."));
     }
 
     /*
@@ -64,5 +60,24 @@ public class PhotoService {
      */
     public List<Photo> getListOfPhotos() {
         return listOfPhotos;
+    }
+
+    /*
+    ===============
+    Instance Method
+    ===============
+     */
+    public String imageCaption(Photo aPhoto) {
+
+        // Obtain photo number 1 to 12
+        int index = listOfPhotos.indexOf(aPhoto) + 1;
+
+        // Define the bundle key value
+        String bundleKey = "Caption" + index;
+
+        FacesContext context = FacesContext.getCurrentInstance();
+        ResourceBundle bundle = context.getApplication().getResourceBundle(context, "bundle");
+
+        return bundle.getString(bundleKey);
     }
 }
