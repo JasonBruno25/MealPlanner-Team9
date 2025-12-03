@@ -23,19 +23,30 @@ I am hereby writing my name as my signature to declare that the above statements
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:ui="jakarta.faces.facelets"
       xmlns:f="jakarta.faces.core"
-      xmlns:p="http://primefaces.org/ui">
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="jakarta.faces.html">
 
 <!-- Use main site template. -->
 <ui:composition template="/template/siteTemplate.xhtml">
     <!-- Page's conntent -->
     <ui:define name="editableContent">
+        <div align="center" style="margin-top: 40px; margin-bottom: 30px;">
+            <span class="homepage-title">Cloud Meals</span>
+
+            <span class="homepage-subtitle">Discover and prepare your favorite meals from around the world</span>
+
+            <h:form>
+                <p:commandButton type="button" value="Browse Meals" styleClass="button"/>
+            </h:form>
+        </div>
+
         <div class="card" align="center">
             <!-- Galleria component which cycles through the pictures of varioius cocktails. -->
             <p:galleria value="#{galleriaManager.listOfPhotos}" var="aPhoto" numVisible="7"
                         responsiveOptions="#{galleriaManager.responsiveOptions1}"
                         circular="true" autoPlay="true" transitionInterval="4000"
                         showCaption="true" style="max-width: 800px">
-                <!-- Flag being displayed -->
+                <!-- Meal being displayed -->
                 <p:graphicImage value="#{aPhoto.regularPhotoFilepath}" alt="#{aPhoto.title}"
                                 style="width: 100%; display: block;"/>
 
