@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  - Created by Jayden Stanfield and Osman Balci on 2025.12.02
+  - Copyright © 2025 Osman Balci. All rights reserved.
+  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core">
+
+<ui:composition>
+    <!--
+    ==========================================================
+    |  Clicking the EDIT button displays this Dialog window  |
+    |  for the user to update the selected meal's data.      |
+    ==========================================================
+    -->
+    <p:dialog id="MealEditDlg" header="Edit Meal" widgetVar="MealEditDialog"
+              modal="true" position="center" appendTo="@(body)" width="50%" height="400"
+              showEffect="slide" hideEffect="fade" responsive="true">
+
+        <h:form id="MealEditForm" class="ui-datatable-data">
+            <h:panelGroup id="display">
+                <table border="0" align="center" cellpadding="5" cellspacing="0">
+                    <tbody>
+
+                    <!-- Id is auto-increment; show it read-only -->
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="Id:" for="id" />
+                        </td>
+                        <td align="left" valign="middle" bgcolor="oldlace" width="100%">
+                            <p:inputText id="id" value="#{mealController.selected.id}" style="width:100%"
+                                         disabled="true"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="Name:" for="name" />
+                        </td>
+                        <td align="left" valign="middle" bgcolor="oldlace">
+                            <p:inputText id="name" value="#{mealController.selected.name}" style="width:100%"
+                                         required="true" requiredMessage="Meal name is required!"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="Image URL:" for="image_url" />
+                        </td>
+                        <td align="left" valign="middle" bgcolor="oldlace">
+                            <p:inputText id="image_url" value="#{mealController.selected.image_url}" style="width:100%"
+                                         required="true" requiredMessage="Image URL is required!"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="Video URL:" for="video_url" />
+                        </td>
+                        <td align="left" valign="middle" bgcolor="oldlace">
+                            <p:inputText id="video_url" value="#{mealController.selected.video_url}" style="width:100%"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="right" valign="top" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="Ingredients:" for="ingredients" />
+                        </td>
+                        <td align="left" valign="middle" bgcolor="oldlace">
+                            <p:inputTextarea id="ingredients" value="#{mealController.selected.ingredients}"
+                                             style="width:100%" rows="4"
+                                             required="true" requiredMessage="Ingredients are required!"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="right" valign="top" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="Measurements:" for="measures" />
+                        </td>
+                        <td align="left" valign="middle" bgcolor="oldlace">
+                            <p:inputTextarea id="measures" value="#{mealController.selected.measures}"
+                                             style="width:100%" rows="4"
+                                             required="true" requiredMessage="Measurements are required!"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="User Id (optional):" for="user_id" />
+                        </td>
+                        <td align="left" valign="middle" bgcolor="oldlace">
+                            <p:inputText id="user_id" value="#{mealController.selected.user_id}" style="width:100%"/>
+                        </td>
+                    </tr>
+
+                    </tbody>
+                </table>
+            </h:panelGroup>
+
+            <br /><br />
+
+            <h:panelGroup>
+                <div align="center">
+                    <!-- SAVE button -->
+                    <p:commandButton value="Save" icon="fas fa-save" styleClass="rounded-button"
+                                     ajax="false" actionListener="#{mealController.update}"
+                                     update="display,:MealListForm:datalist,:growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
+                                     oncomplete="handleSubmit(args, 'MealEditDialog');"/>
+                    &nbsp;
+                    <!-- CANCEL button -->
+                    <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                                     immediate="true" onclick="PF('MealEditDialog').hide()" />
+                </div>
+            </h:panelGroup>
+        </h:form>
+    </p:dialog>
+</ui:composition>
+</html>

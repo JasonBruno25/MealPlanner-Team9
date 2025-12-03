@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  - Created by Jayden Stanfield and Osman Balci on 2025.12.02
+  - Copyright © 2025 Osman Balci. All rights reserved.
+  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<ui:composition>
+    <!--
+    ==========================================================
+    |  Clicking the VIEW button displays this Dialog window  |
+    |  for the user to view the selected meal's data.        |
+    ==========================================================
+    height="400" makes the dialog vertically scrollable
+    width="50%" and responsive="true" make the dialog horizontally responsive
+    class="scalableImage" makes the displayed image responsive
+    -->
+    <p:dialog id="MealViewDlg" header="View Meal" widgetVar="MealViewDialog"
+              modal="true" position="center" appendTo="@(body)" width="50%" height="400"
+              showEffect="slide" hideEffect="fade" responsive="true">
+
+        <h:form id="MealViewForm" class="ui-datatable-data">
+            <div align="center">
+                <h:graphicImage
+                        value="#{mealController.selected.image_url}"
+                        class="scalableImage"/>
+                <br/><br/>
+                <h:panelGroup id="display">
+                    <table border="1" align="center" cellpadding="5" cellspacing="0">
+                        <tbody>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <p:outputLabel value="Name:"/>
+                            </td>
+                            <td align="left" valign="middle"  bgcolor="oldlace">
+                                <h:outputText value="#{mealController.selected.name}"/>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td align="right" valign="top" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="Ingredients:"/>
+                            </td>
+                            <td align="left" valign="middle" bgcolor="oldlace">
+                                <h:outputText value="#{mealController.selected.ingredients}"/>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td align="right" valign="top" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="Measurements:"/>
+                            </td>
+                            <td align="left" valign="middle" bgcolor="oldlace">
+                                <h:outputText value="#{mealController.selected.measures}"/>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="Video:"/>
+                            </td>
+                            <td align="left" valign="middle" bgcolor="oldlace">
+                                <a href="#{mealController.selected.video_url}" target="_blank">
+                                    <h:graphicImage url="#{resource['images:wwwIcon.png']}" width="30px" class="smallImage"/></a>&nbsp;&nbsp;
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="User Id:"/>
+                            </td>
+                            <td align="left" valign="middle" bgcolor="oldlace">
+                                <h:outputText value="#{mealController.selected.user_id}"/>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </h:panelGroup>
+            </div>
+
+            <br/><br/>
+
+            <h:panelGroup>
+                <div align="center">
+                    <!-- CLOSE button -->
+                    <p:commandButton value="Close" icon="fas fa-window-close" styleClass="ui-button-outlined"
+                                     onclick="PF('MealViewDialog').hide()"/>
+                </div>
+            </h:panelGroup>
+        </h:form>
+    </p:dialog>
+</ui:composition>
+</html>
