@@ -82,7 +82,7 @@ Style the div component whose unique id is "header"
 <div id="header"> in siteTemplate
 */
 #header {
-    background-color: azure;
+    background-color: #861f41;
     width: 100%;
     height: 84px;
     position: absolute;
@@ -163,9 +163,9 @@ a:active {
     font-family: "Times New Roman", Times, serif;
     font-size: 18pt;
     font-style: italic;
-    font-weight: normal;
+    font-weight: bold;
     text-decoration: none;
-    color: mediumblue;
+    color: #ffffff;
 }
 
 .titleSmall, .alertUser {
@@ -173,7 +173,7 @@ a:active {
     font-size: 12pt;
     font-style: normal;
     font-weight: normal;
-    color: darkgreen;
+    color: #b25710;
 }
 
 /* Used in Profile to style user's profile photo in a circle */
@@ -256,12 +256,12 @@ Scale the image downward, but do not enlarge it beyond the width size of 500px.
 
 /* Color PrimeFaces sidebar background */
 .ui-sidebar {
-    background-color: linen !important;
+    background-color: #e5e5e5 !important;
 }
 
 /* Color PrimeFaces fieldset container background */
 .ui-fieldset {
-    background-color: aliceblue !important;
+    background-color: #bbbbbb !important;
 }
 
 /* Set PrimeFaces fileupload width */
@@ -305,4 +305,36 @@ Scale the image downward, but do not enlarge it beyond the width size of 500px.
     background-color: #5c142d !important;
     border-color: #5c142d !important;
     color: #ffffff !important;
+}
+
+.ui-button.ui-button-outlined {
+    background-color: transparent !important;
+    color: #861F41 !important;
+    border: 1px solid #861F41 !important;
+}
+
+.ui-button.ui-button-outlined:hover,
+.ui-button.ui-button-outlined.ui-state-hover {
+    background-color: rgba(134, 31, 65, 0.10) !important;
+    color: #861F41 !important;
+    border-color: #861F41 !important;
+}
+
+.header-button {
+    background-color: #E5751F !important;
+    border: 1px solid #E5751F !important;
+    color: #ffffff !important;
+}
+
+.header-button:hover,
+.header-button.ui-state-hover {
+    background-color: #C9651A !important;
+    border-color: #C9651A !important;
+}
+
+.header-button:focus,
+.header-button.ui-state-focus,
+.header-button.ui-state-active {
+    background-color: #A95316 !important;
+    border-color: #A95316 !important;
 }
