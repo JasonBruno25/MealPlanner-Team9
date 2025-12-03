@@ -338,3 +338,21 @@ Scale the image downward, but do not enlarge it beyond the width size of 500px.
     background-color: #A95316 !important;
     border-color: #A95316 !important;
 }
+
+/*
+======================================
+|   Form Table Background Styling   |
+======================================
+*/
+/* Left column (labels) */
+.table-label-cell {
+    background-color: #F6D6BD;
+    /*Original: papayawhip*/
+}
+
+/* Right column (input fields) */
+.table-input-cell {
+    background-color: #FCEDE2;
+    /*Original: oldlace*/
+}
+

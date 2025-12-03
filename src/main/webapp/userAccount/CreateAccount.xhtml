@@ -32,10 +32,10 @@
                     ********************************
                     -->
                     <tr>
-                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                             <p:outputLabel value="First Name:" for="firstName"/>
                         </td>
-                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                        <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                             <!--
                             The required="true" attribute automatically places an asterisk *
                             at the end of the outputLabel to indicate that the field is required.
@@ -52,10 +52,10 @@
                     ********************************
                     -->
                     <tr>
-                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                             <p:outputLabel value="Middle Name:" for="middleName"/>
                         </td>
-                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                        <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                             <p:inputText id="middleName" value="#{userController.middleName}"
                                          required="false">
                             </p:inputText>
@@ -67,10 +67,10 @@
                     ********************************
                     -->
                     <tr>
-                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                             <p:outputLabel value="Last Name:" for="lastName"/>
                         </td>
-                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                        <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                             <p:inputText id="lastName" value="#{userController.lastName}"
                                          required="true" requiredMessage="Last Name is required!">
                                 <f:validateLength minimum="2"/>
@@ -83,10 +83,10 @@
                     ********************************
                     -->
                     <tr>
-                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                             <p:outputLabel value="Address Line 1:" for="address1"/>
                         </td>
-                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                        <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                             <p:inputText id="address1" value="#{userController.address1}" style="width:100%"
                                          required="true" requiredMessage="Address Line 1 is required!">
                                 <f:validateLength minimum="2"/>
@@ -99,10 +99,10 @@
                     ********************************
                     -->
                     <tr>
-                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                             <p:outputLabel value="Address Line 2:" for="address2"/>
                         </td>
-                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                        <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                             <p:inputText id="address2" value="#{userController.address2}"
                                          style="width:100%" required="false">
                             </p:inputText>
@@ -114,10 +114,10 @@
                     ********************************
                     -->
                     <tr>
-                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                             <p:outputLabel value="City:" for="city"/>
                         </td>
-                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                        <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                             <p:inputText id="city" value="#{userController.city}"
                                          required="true" requiredMessage="City name is required!">
                                 <f:validateLength minimum="2"/>
@@ -130,14 +130,14 @@
                     ********************************
                     -->
                     <tr>
-                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                             <p:outputLabel value="State Name:" for="stateName"/>
                         </td>
-                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                        <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                             <p:selectOneMenu id="stateName" value="#{userController.stateName}"
-                                             required="true" requiredMessage="Please Select a State name!" >
-                                <f:selectItem itemLabel="Select U.S. State" itemValue="" />
-                                <f:selectItems value="#{userController.listOfUSStateNames()}" />
+                                             required="true" requiredMessage="Please Select a State name!">
+                                <f:selectItem itemLabel="Select U.S. State" itemValue=""/>
+                                <f:selectItems value="#{userController.listOfUSStateNames()}"/>
                             </p:selectOneMenu>
                         </td>
                     </tr>
@@ -147,18 +147,19 @@
                     ********************************
                     -->
                     <tr>
-                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                             <p:outputLabel id="zipcodeEntry" value="Zip Code:" for="zipcode">
                                 &nbsp;<i class="fas fa-question-circle"/>
                                 <!--
                                 When the user mouses over the icon, a tooltip is displayed
                                 to provide context-sensitive help information to the user.
                                 -->
-                                <p:tooltip for="zipcodeEntry" value="Enter 5 digits or 9 digits with hyphen, e.g., 24060-1804"
+                                <p:tooltip for="zipcodeEntry"
+                                           value="Enter 5 digits or 9 digits with hyphen, e.g., 24060-1804"
                                            showEffect="clip" hideEffect="explode" position="top"/>
                             </p:outputLabel>
                         </td>
-                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                        <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                             <p:inputText id="zipcode" value="#{userController.zipcode}"
                                          required="true" requiredMessage="Zip Code is required!">
                                 <f:validateLength minimum="5"/>
@@ -176,10 +177,10 @@
                     ********************************
                     -->
                     <tr>
-                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                             <p:outputLabel value="Security Question:" for="securityQuestion"/>
                         </td>
-                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                        <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                             <p:selectOneMenu id="securityQuestion" value="#{userController.selectedSecurityQuestion}">
                                 <!--
                                 List of security questions is displayed for the user to select one.
@@ -195,10 +196,10 @@
                     ********************************
                     -->
                     <tr>
-                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                             <p:outputLabel value="Security Answer:" for="securityAnswer"/>
                         </td>
-                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                        <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                             <p:inputText id="securityAnswer" value="#{userController.answerToSecurityQuestion}"
                                          required="true" requiredMessage="Security Answer is required!">
                                 <f:validateLength minimum="2"/>
@@ -211,10 +212,10 @@
                     ********************************
                     -->
                     <tr>
-                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                             <p:outputLabel value="Email:" for="email"/>
                         </td>
-                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                        <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                             <p:inputText id="email" value="#{userController.email}" style="width:100%"
                                          required="true" requiredMessage="Email address is required!">
                                 <f:validateLength minimum="2"/>
@@ -232,7 +233,7 @@
                     ********************************
                     -->
                     <tr>
-                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                             <p:outputLabel id="usernameEntry" value="Username:" for="username">
                                 &nbsp;<i class="fas fa-question-circle"/>
                                 <!--
@@ -244,7 +245,7 @@
                                            showEffect="clip" hideEffect="explode" position="top"/>
                             </p:outputLabel>
                         </td>
-                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                        <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                             <p:inputText id="username" value="#{userController.username}" style="width:100%"
                                          required="true" requiredMessage="Username is required!">
                                 <!--
@@ -261,7 +262,7 @@
                     ********************************
                     -->
                     <tr>
-                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                             <p:outputLabel id="passwordEntry" value="Password:" for="password">
                                 &nbsp;<i class="fas fa-question-circle"/>
                                 <!--
@@ -273,7 +274,7 @@
                                            showEffect="clip" hideEffect="explode" position="top"/>
                             </p:outputLabel>
                         </td>
-                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                        <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                             <!--
                             p:password changes the characters typed to bullets to hide the password as it is typed.
                             feedback="true" displays password strength indicator.
@@ -294,10 +295,10 @@
                     ********************************
                     -->
                     <tr>
-                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                             <p:outputLabel value="Confirm Password:" for="confirmPassword"/>
                         </td>
-                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                        <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                             <p:password id="confirmPassword" value="#{userController.confirmPassword}"
                                         required="true" requiredMessage="Confirm Password is required!"/>
                         </td>
@@ -319,10 +320,10 @@
                         ***************************************************
                         -->
                         <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                                 <p:outputLabel value="Two-Factor Authentication via Email:" for="twoFAEmail"/>
                             </td>
-                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                            <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <p:toggleSwitch id="twoFAEmail" value="#{userController.twoFAonViaEmail}">
                                     <p:ajax update="twoFAgroup"/>
                                 </p:toggleSwitch>
@@ -334,10 +335,10 @@
                         *************************************************
                         -->
                         <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                                 <p:outputLabel value="Two-Factor Authentication via SMS:" for="twoFAsms"/>
                             </td>
-                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                            <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <p:toggleSwitch id="twoFAsms" value="#{userController.twoFAonViaSMS}">
                                     <p:ajax update="twoFAgroup"/>
                                 </p:toggleSwitch>
@@ -349,10 +350,10 @@
                         *********************************
                         -->
                         <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                                 <p:outputLabel value="Cell Phone Number:" for="cellPhoneNumber"/>
                             </td>
-                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                            <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <!--
                                 PrimeFaces inputMask enforces the phone number format defined by mask="(999) 999-9999"
                                 and prevents a non-numeric character to be entered by the user.
@@ -367,10 +368,10 @@
                         **********************************
                         -->
                         <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                                 <p:outputLabel value="Cell Phone Carrier:" for="carrier"/>
                             </td>
-                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                            <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <!--
                                 All major U.S. wireless carriers offer both Short Message Service (SMS) gateway
                                 and Multimedia Messaging Service (MMS) gateway.
@@ -407,20 +408,20 @@
 
                                 <p:selectOneMenu id="carrier" value="#{userController.cellPhoneCarrier}">
 
-                                    <f:selectItem itemLabel="Select a Carrier"  itemValue="" noSelectionOption="true"/>
-                                    <f:selectItem itemLabel="AT&amp;T Mobility" itemValue="mms.att.net" />
-                                    <f:selectItem itemLabel="Boost Mobile"      itemValue="myboostmobile.com" />
-                                    <f:selectItem itemLabel="Consumer Cellular" itemValue="mailmymobile.com" />
-                                    <f:selectItem itemLabel="Cricket Wireless"  itemValue="mms.cricketwireless.net" />
-                                    <f:selectItem itemLabel="Google Project Fi" itemValue="msg.fi.google.com" />
-                                    <f:selectItem itemLabel="Sprint"            itemValue="pm.sprint.com" />
-                                    <f:selectItem itemLabel="Straight Talk"     itemValue="mypixmessages.com" />
-                                    <f:selectItem itemLabel="T-Mobile"          itemValue="tmomail.net" />
-                                    <f:selectItem itemLabel="Tracfone"          itemValue="mmst5.tracfone.com" />
-                                    <f:selectItem itemLabel="U.S. Cellular"     itemValue="mms.uscc.net" />
-                                    <f:selectItem itemLabel="Verizon"           itemValue="vzwpix.com" />
-                                    <f:selectItem itemLabel="Virgin Mobile"     itemValue="vmpix.com" />
-                                    <f:selectItem itemLabel="Xfinity Mobile"    itemValue="mypixmessages.com" />
+                                    <f:selectItem itemLabel="Select a Carrier" itemValue="" noSelectionOption="true"/>
+                                    <f:selectItem itemLabel="AT&amp;T Mobility" itemValue="mms.att.net"/>
+                                    <f:selectItem itemLabel="Boost Mobile" itemValue="myboostmobile.com"/>
+                                    <f:selectItem itemLabel="Consumer Cellular" itemValue="mailmymobile.com"/>
+                                    <f:selectItem itemLabel="Cricket Wireless" itemValue="mms.cricketwireless.net"/>
+                                    <f:selectItem itemLabel="Google Project Fi" itemValue="msg.fi.google.com"/>
+                                    <f:selectItem itemLabel="Sprint" itemValue="pm.sprint.com"/>
+                                    <f:selectItem itemLabel="Straight Talk" itemValue="mypixmessages.com"/>
+                                    <f:selectItem itemLabel="T-Mobile" itemValue="tmomail.net"/>
+                                    <f:selectItem itemLabel="Tracfone" itemValue="mmst5.tracfone.com"/>
+                                    <f:selectItem itemLabel="U.S. Cellular" itemValue="mms.uscc.net"/>
+                                    <f:selectItem itemLabel="Verizon" itemValue="vzwpix.com"/>
+                                    <f:selectItem itemLabel="Virgin Mobile" itemValue="vmpix.com"/>
+                                    <f:selectItem itemLabel="Xfinity Mobile" itemValue="mypixmessages.com"/>
 
                                 </p:selectOneMenu>
                             </td>

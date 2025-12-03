@@ -30,28 +30,28 @@
                 ================================
                 -->
                 <table border="0" align="center" cellpadding="5" cellspacing="0">
-                <tbody>
-                <tr>
-                    <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                        <p:outputLabel value="Username:" for="username"/>
-                    </td>
-                    <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
-                        <p:inputText id="username" value="#{accountRecoveryManager.username}" style="width: 290px"
-                                     required="true" requiredMessage="Username is required.">
-                        </p:inputText>
-                    </td>
-                </tr>
-                <tr>
-                    <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                        <p:outputLabel value="Password:" for="password"/>
-                    </td>
-                    <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
-                        <p:password id="password" value="#{accountRecoveryManager.password}" style="width: 290px"
-                                    feedback="false">
-                        </p:password>
-                    </td>
-                </tr>
-                </tbody>
+                    <tbody>
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
+                            <p:outputLabel value="Username:" for="username"/>
+                        </td>
+                        <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
+                            <p:inputText id="username" value="#{accountRecoveryManager.username}" style="width: 290px"
+                                         required="true" requiredMessage="Username is required.">
+                            </p:inputText>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
+                            <p:outputLabel value="Password:" for="password"/>
+                        </td>
+                        <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
+                            <p:password id="password" value="#{accountRecoveryManager.password}" style="width: 290px"
+                                        feedback="false">
+                            </p:password>
+                        </td>
+                    </tr>
+                    </tbody>
                 </table>
                 <br/>
                 <!--
