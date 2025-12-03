@@ -251,7 +251,7 @@ Scale the image downward, but do not enlarge it beyond the width size of 500px.
 
 /* Used to color panel backgrounds */
 .ui-panel-content {
-    background-color: oldlace !important;
+    background-color: #FCEDE2 !important;
 }
 
 /* Color PrimeFaces sidebar background */
