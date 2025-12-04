@@ -183,7 +183,7 @@ public class MealController implements Serializable {
             uid = GUEST_USER_ID;
         }
 
-        selected.setUser_id(uid);
+        selected.setUserId(uid);
 
         Methods.preserveMessages();
         persist(PersistAction.CREATE, "New meal is successfully created!");
