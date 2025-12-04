@@ -3,7 +3,8 @@
   - Created by Jason Bruno Terceros on 2025.12.4
   - Copyright © 2025 Jason Bruno Terceros. All rights reserved.
   -->
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:ui="jakarta.faces.facelets"
       xmlns:h="jakarta.faces.html"
@@ -14,7 +15,7 @@
 <ui:composition template="/template/siteTemplate.xhtml">
 
     <ui:define name="title">
-        <h:outputText value="Meal Search Results" />
+        <h:outputText value="Meal Search Results"/>
     </ui:define>
 
     <ui:define name="editableContent">
@@ -23,7 +24,7 @@
         </c:if>
 
         <f:metadata>
-            <f:viewAction action="#{mealController.unselect()}" rendered="#{facesContext.postback}" />
+            <f:viewAction action="#{mealController.unselect()}" rendered="#{facesContext.postback}"/>
         </f:metadata>
 
         <div align="center">
@@ -40,68 +41,66 @@
                                  rows="5"
                                  rowsPerPageTemplate="5,10,15,20,30,40,50">
 
-                        <p:ajax event="rowSelect"   update="viewButton"/>
+                        <p:ajax event="rowSelect" update="viewButton"/>
                         <p:ajax event="rowUnselect" update="viewButton"/>
 
                         <!-- Meal Name -->
-                        <p:column headerText="Meal Name" sortBy="#{Meal.name}" style="width:150px" >
-                            <h:outputText value="#{Meal.name}" />
+                        <p:column headerText="Meal Name" sortBy="#{Meal.name}" style="width:150px">
+                            <h:outputText value="#{Meal.name}"/>
                         </p:column>
 
                         <!-- Meal Image -->
-                        <p:column headerText="Image" style="width: 80px; text-align: center;" >
+                        <p:column headerText="Image" style="width: 80px; text-align: center;">
                             <div align="center">
-                                <c:choose>
-                                    <c:when test="#{not empty Meal.imageUrl}">
-                                        <h:graphicImage value="#{Meal.imageUrl}"
-                                                        width="80px"
-                                                        style="max-height: 80px; object-fit: cover;" />
-                                    </c:when>
-                                    <c:otherwise>
-                                        <h:graphicImage value="#{resource['images:no-image.png']}"
-                                                        width="80px" />
-                                    </c:otherwise>
-                                </c:choose>
+                                <h:panelGroup rendered="#{not empty Meal.imageUrl}">
+                                    <h:graphicImage value="#{Meal.imageUrl}"
+                                                    width="80px"
+                                                    style="max-height: 80px; object-fit: cover;"/>
+                                </h:panelGroup>
+                                <h:panelGroup rendered="#{empty Meal.imageUrl}">
+                                    <h:graphicImage value="#{resource['images:no-image.png']}"
+                                                    width="80px"/>
+                                </h:panelGroup>
                             </div>
                         </p:column>
 
                         <!-- Ingredients -->
-                        <p:column headerText="Ingredients" style="width:200px;" >
+                        <p:column headerText="Ingredients" style="width:200px;">
                             <h:outputText value="#{Meal.ingredients}"
-                                          style="white-space: pre-wrap; max-height: 100px; overflow-y: auto; display: block;" />
+                                          style="white-space: pre-wrap; max-height: 100px; overflow-y: auto; display: block;"/>
                         </p:column>
 
                         <!-- Measures -->
-                        <p:column headerText="Measures" style="width:200px;" >
+                        <p:column headerText="Measures" style="width:200px;">
                             <h:outputText value="#{Meal.measures}"
-                                          style="white-space: pre-wrap; max-height: 100px; overflow-y: auto; display: block;" />
+                                          style="white-space: pre-wrap; max-height: 100px; overflow-y: auto; display: block;"/>
                         </p:column>
 
                         <!-- Video -->
-                        <p:column headerText="Video" style="width:100px; text-align: center;" >
+                        <p:column headerText="Video" style="width:100px; text-align: center;">
                             <div align="center">
-                                <c:choose>
-                                    <c:when test="#{not empty Meal.videoUrl}">
-                                        <a href="#{Meal.videoUrl}" target="_blank" style="color:blue">
-                                            <h:graphicImage value="#{resource['images:video-icon.png']}"
-                                                            width="30px"/>
-                                        </a>
-                                    </c:when>
-                                    <c:otherwise>
-                                        <h:outputText value="No Video" style="color: #999;"/>
-                                    </c:otherwise>
-                                </c:choose>
+                                <h:panelGroup rendered="#{not empty Meal.videoUrl}">
+                                    <a href="#{Meal.videoUrl}" target="_blank" style="color:blue">
+                                        <h:graphicImage value="#{resource['images:wwwIcon.png']}"
+                                                        width="30px"/>
+                                    </a>
+                                </h:panelGroup>
+                                <h:panelGroup rendered="#{empty Meal.videoUrl}">
+                                    <h:outputText value="No Video" style="color: #999;"/>
+                                </h:panelGroup>
                             </div>
                         </p:column>
 
                         <!-- Footer -->
                         <f:facet name="footer">
                             <div align="center">
-                                <p:commandButton id="viewButton" value="View" icon="fas fa-eye" styleClass="rounded-button"
+                                <p:commandButton id="viewButton" value="View" icon="fas fa-eye"
+                                                 styleClass="rounded-button"
                                                  update=":MealViewForm" oncomplete="PF('MealViewDialog').show()"
                                                  disabled="#{empty mealController.selected}"/>
                                 &nbsp;
-                                <p:button outcome="/databaseSearch/SearchMeal" value="Go Back" icon="fas fa-arrow-left" styleClass="ui-button-outlined" />
+                                <p:button outcome="/databaseSearch/SearchMeal" value="Go Back" icon="fas fa-arrow-left"
+                                          styleClass="ui-button-outlined"/>
                             </div>
                         </f:facet>
                     </p:dataTable>
@@ -109,7 +108,7 @@
             </h:form>
 
             <!-- Include the View.xhtml for meal details -->
-            <ui:include src="/meal/View.xhtml"/>
+            <ui:include src="/mealDataTable/View.xhtml"/>
         </div>
     </ui:define>
 </ui:composition>
