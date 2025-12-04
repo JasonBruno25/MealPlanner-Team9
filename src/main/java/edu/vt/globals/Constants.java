@@ -38,6 +38,18 @@ public final class Constants {
     //-----------------------------------------------------
     // public static final String PHOTOS_ABSOLUTE_PATH = "/opt/wildfly/DocRoot/MealPlannerUserPhotoStorage/";
 
+    //-----------------------------------------------------
+    // Undertow example:
+    // subsystem=undertow/configuration=handler/file=MealPhotosDirHandler/:add(cache-buffer-size=1024,cache-buffers=1024,directory-listing=false,follow-symlink=true,path=/Users/jj246/DocRoot/MealPlannerUserPhotoStorage/)
+    //
+    // subsystem=undertow/server=default-server/host=default-host/location=\/mealplanneruserprofilephotos/:add(handler=MealPhotosDirHandler)
+    //
+    // :reload
+    //
+    // exit
+    //-----------------------------------------------------
+
+
 
     //---------------
     // To run locally

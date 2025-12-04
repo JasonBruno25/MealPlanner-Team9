@@ -1,0 +1,256 @@
+/*
+ * Created by Jason Bruno Terceros on 2025.12.3
+ * Copyright © 2025 Jason Bruno Terceros. All rights reserved.
+ */
+package edu.vt.controllers;
+
+import edu.vt.EntityBeans.Meal;
+import edu.vt.EntityBeans.KrogerIngredient;
+import edu.vt.FacadeBeans.MealFacade;
+import edu.vt.FacadeBeans.KrogerIngredientFacade;
+import edu.vt.globals.Constants;
+import edu.vt.globals.Methods;
+import edu.vt.controllers.util.JsfUtil;
+import edu.vt.controllers.util.JsfUtil.PersistAction;
+
+import java.io.IOException;
+import java.io.Serializable;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Comparator;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import jakarta.ejb.EJB;
+import jakarta.ejb.EJBException;
+import jakarta.inject.Named;
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.context.FacesContext;
+
+@Named("mealController")
+@SessionScoped
+public class MealController implements Serializable {
+
+    // For Search Type 1: Category search
+    private String searchCategory;
+    private String searchString;
+
+    // For Search Type 2: Name AND ingredients
+    private String mealNameQ;
+    private String ingredientsQ;
+
+    // For Search Type 3: Ingredient AND measures
+    private String ingredientTypeQ;
+    private String measuresQ;
+
+    // Search type (1, 2, or 3)
+    private Integer searchType;
+
+    @EJB
+    private MealFacade mealFacade;
+
+    @EJB
+    private KrogerIngredientFacade krogerIngredientFacade;
+
+    private List<Meal> listOfMeals = null;
+    private List<KrogerIngredient> listOfKrogerIngredients = null;
+    private List<Meal> searchItems = null;
+    private Meal selected;
+
+    // Getters and Setters
+    public String getSearchCategory() {
+        return searchCategory;
+    }
+
+    public void setSearchCategory(String searchCategory) {
+        this.searchCategory = searchCategory;
+    }
+
+    public String getSearchString() {
+        return searchString;
+    }
+
+    public void setSearchString(String searchString) {
+        this.searchString = searchString;
+    }
+
+    public String getMealNameQ() {
+        return mealNameQ;
+    }
+
+    public void setMealNameQ(String mealNameQ) {
+        this.mealNameQ = mealNameQ;
+    }
+
+    public String getIngredientsQ() {
+        return ingredientsQ;
+    }
+
+    public void setIngredientsQ(String ingredientsQ) {
+        this.ingredientsQ = ingredientsQ;
+    }
+
+    public String getIngredientTypeQ() {
+        return ingredientTypeQ;
+    }
+
+    public void setIngredientTypeQ(String ingredientTypeQ) {
+        this.ingredientTypeQ = ingredientTypeQ;
+    }
+
+    public String getMeasuresQ() {
+        return measuresQ;
+    }
+
+    public void setMeasuresQ(String measuresQ) {
+        this.measuresQ = measuresQ;
+    }
+
+    public Meal getSelected() {
+        return selected;
+    }
+
+    public void setSelected(Meal selected) {
+        this.selected = selected;
+        listOfKrogerIngredients = null;
+    }
+
+    // Basic methods
+    public void unselect() {
+        selected = null;
+        listOfKrogerIngredients = null;
+    }
+
+    public String cancel() {
+        unselect();
+        return "/meal/List?faces-redirect=true";
+    }
+
+    public List<Meal> getListOfMeals() {
+        if (listOfMeals == null) {
+            listOfMeals = mealFacade.findAllMeals();
+            if (listOfMeals != null) {
+                listOfMeals.sort(Comparator.comparing(Meal::getName));
+            }
+        }
+        return listOfMeals;
+    }
+
+    public List<KrogerIngredient> getListOfKrogerIngredients() {
+        if (selected != null && listOfKrogerIngredients == null) {
+            listOfKrogerIngredients = krogerIngredientFacade.findByMealId(selected.getId());
+            if (listOfKrogerIngredients != null) {
+                listOfKrogerIngredients.sort(Comparator.comparing(KrogerIngredient::getName));
+            }
+        }
+        return listOfKrogerIngredients;
+    }
+
+    // CRUD operations
+    public void prepareCreate() {
+        selected = new Meal();
+    }
+
+    public void create() {
+        Methods.preserveMessages();
+        persist(PersistAction.CREATE, "Meal was Successfully Created!");
+        if (!JsfUtil.isValidationFailed()) {
+            selected = null;
+            listOfMeals = null;
+            listOfKrogerIngredients = null;
+        }
+    }
+
+    public void update() {
+        Methods.preserveMessages();
+        persist(PersistAction.UPDATE, "Meal was Successfully Updated!");
+        if (!JsfUtil.isValidationFailed()) {
+            selected = null;
+            listOfMeals = null;
+            listOfKrogerIngredients = null;
+        }
+    }
+
+    public void destroy() {
+        Methods.preserveMessages();
+        persist(PersistAction.DELETE, "Meal was Successfully Deleted!");
+        if (!JsfUtil.isValidationFailed()) {
+            selected = null;
+            listOfMeals = null;
+            listOfKrogerIngredients = null;
+        }
+    }
+
+    private void persist(PersistAction persistAction, String successMessage) {
+        if (selected != null) {
+            try {
+                if (persistAction != PersistAction.DELETE) {
+                    mealFacade.edit(selected);
+                } else {
+                    mealFacade.remove(selected);
+                }
+                JsfUtil.addSuccessMessage(successMessage);
+            } catch (EJBException ex) {
+                String msg = "";
+                Throwable cause = ex.getCause();
+                if (cause != null) {
+                    msg = cause.getLocalizedMessage();
+                }
+                if (!msg.isEmpty()) {
+                    JsfUtil.addErrorMessage(msg);
+                } else {
+                    JsfUtil.addErrorMessage(ex, "A Persistence Error Occurred!");
+                }
+            } catch (Exception ex) {
+                Logger.getLogger(this.getClass().getName()).log(Level.SEVERE, null, ex);
+                JsfUtil.addErrorMessage(ex, "A Persistence Error Occurred!");
+            }
+        }
+    }
+
+    // Search methods
+    public String search(Integer type) {
+        searchType = type;
+        selected = null;
+        listOfKrogerIngredients = null;
+        searchItems = null;
+        return "/databaseSearch/SearchMealResults?faces-redirect=true";
+    }
+
+    public List<Meal> getSearchItems() {
+        if (searchItems == null) {
+            switch (searchType) {
+                case 1 -> { // Search Type 1: Category search
+                    switch (searchCategory) {
+                        case "Meal Name" ->
+                                searchItems = mealFacade.nameQuery(searchString);
+                        case "Ingredients" ->
+                                searchItems = mealFacade.ingredientsQuery(searchString);
+                        default -> {}
+                    }
+                }
+                case 2 -> // Search Type 2: Name AND ingredients
+                        searchItems = mealFacade.type2SearchQuery(mealNameQ, ingredientsQ);
+                case 3 -> // Search Type 3: Ingredient type AND measures
+                        searchItems = mealFacade.type3SearchQuery(ingredientTypeQ, measuresQ);
+                default -> Methods.showMessage("Fatal Error", "Search Type is Out of Range!", "");
+            }
+
+            if (searchItems != null) {
+                searchItems.sort(Comparator.comparing(Meal::getName));
+            }
+        }
+        return searchItems;
+    }
+
+    // Helper method for total price calculation
+    public Double getTotalIngredientPrice() {
+        if (selected != null && listOfKrogerIngredients != null) {
+            return listOfKrogerIngredients.stream()
+                    .mapToDouble(KrogerIngredient::getPrice)
+                    .sum();
+        }
+        return 0.0;
+    }
+}

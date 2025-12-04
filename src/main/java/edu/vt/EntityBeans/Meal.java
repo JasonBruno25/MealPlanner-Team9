@@ -1,0 +1,206 @@
+/*
+ * Created by Jason Bruno Terceros on 2025.12.3
+ * Copyright © 2025 Jason Bruno Terceros. All rights reserved.
+ */
+package edu.vt.EntityBeans;
+
+import java.io.Serial;
+import java.io.Serializable;
+import jakarta.persistence.Basic;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
+/*
+The @Entity annotation designates this class as a JPA Entity POJO class
+representing the Meal table in the MealDB database.
+ */
+@Entity
+
+// Name of the database table represented
+@Table(name = "Meal")
+
+@NamedQueries({
+        @NamedQuery(name = "Meal.findAll", query = "SELECT m FROM Meal m")
+        , @NamedQuery(name = "Meal.findById", query = "SELECT m FROM Meal m WHERE m.id = :id")
+        , @NamedQuery(name = "Meal.findByName", query = "SELECT m FROM Meal m WHERE m.name = :name")
+        , @NamedQuery(name = "Meal.findByImageUrl", query = "SELECT m FROM Meal m WHERE m.imageUrl = :imageUrl")
+        , @NamedQuery(name = "Meal.findByVideoUrl", query = "SELECT m FROM Meal m WHERE m.videoUrl = :videoUrl")
+        , @NamedQuery(name = "Meal.findByIngredients", query = "SELECT m FROM Meal m WHERE m.ingredients = :ingredients")
+        , @NamedQuery(name = "Meal.findByMeasures", query = "SELECT m FROM Meal m WHERE m.measures = :measures")
+        , @NamedQuery(name = "Meal.findByUserId", query = "SELECT m FROM Meal m WHERE m.userId = :userId")
+})
+
+public class Meal implements Serializable {
+
+    /*
+     **************************************************************
+     *   Instance variables representing the attributes (columns) *
+     *   of the Meal table in the MealDB database.                *
+     **************************************************************
+     */
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Basic(optional = false)
+    @Column(name = "id")
+    private Integer id;
+
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 128)
+    @Column(name = "name")
+    private String name;
+
+    @Basic(optional = false)
+    @Size(max = 512)
+    @Column(name = "image_url")
+    private String imageUrl;
+
+    @Basic(optional = false)
+    @Size(max = 512)
+    @Column(name = "video_url")
+    private String videoUrl;
+
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 1024)
+    @Column(name = "ingredients")
+    private String ingredients;
+
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 1024)
+    @Column(name = "measures")
+    private String measures;
+
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "user_id")
+    private Integer userId;
+
+    //==================================================================
+    // Class constructors for instantiating a Meal entity object to
+    // represent a row in the Meal table in the MealDB database.
+    //==================================================================
+    // A constructor method is invoked to instantiate an object from the Meal class
+    public Meal() {
+    }
+
+    public Meal(Integer id) {
+        this.id = id;
+    }
+
+    public Meal(Integer id, String name, String imageUrl, String videoUrl, String ingredients, String measures, Integer userId) {
+        this.id = id;
+        this.name = name;
+        this.imageUrl = imageUrl;
+        this.videoUrl = videoUrl;
+        this.ingredients = ingredients;
+        this.measures = measures;
+        this.userId = userId;
+    }
+
+    /*
+     *********************************
+     *   Getter and Setter Methods   *
+     *********************************
+     */
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
+    public String getVideoUrl() {
+        return videoUrl;
+    }
+
+    public void setVideoUrl(String videoUrl) {
+        this.videoUrl = videoUrl;
+    }
+
+    public String getIngredients() {
+        return ingredients;
+    }
+
+    public void setIngredients(String ingredients) {
+        this.ingredients = ingredients;
+    }
+
+    public String getMeasures() {
+        return measures;
+    }
+
+    public void setMeasures(String measures) {
+        this.measures = measures;
+    }
+
+    public Integer getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Integer userId) {
+        this.userId = userId;
+    }
+
+    /*
+     ****************************************
+     *   Instance Methods Used Internally   *
+     ****************************************
+     */
+
+    // Generate and return a hash code value for the object with database primary key id
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        hash += (id != null ? id.hashCode() : 0);
+        return hash;
+    }
+
+    /*
+     Checks if the Meal object identified by 'object' is the same as the Meal object identified by 'id'
+     Parameter object = Meal object identified by 'object'
+     Returns True if the Meal 'object' and 'id' are the same; otherwise, return False
+     */
+    @Override
+    public boolean equals(Object object) {
+        if (!(object instanceof Meal other)) {
+            return false;
+        }
+        return (this.id != null || other.id == null) && (this.id == null || this.id.equals(other.id));
+    }
+
+    // Return String representation of database primary key id
+    @Override
+    public String toString() {
+        return id.toString();
+    }
+}

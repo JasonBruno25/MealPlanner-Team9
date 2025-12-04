@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  - Created by Jason Bruno Terceros on 2025.12.4
+  - Copyright © 2025 Jason Bruno Terceros. All rights reserved.
+  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<ui:composition template="/template/siteTemplate.xhtml">
+
+    <ui:define name="title">
+        <h:outputText value="Kroger Ingredient Search"/>
+    </ui:define>
+
+    <ui:define name="editableContent">
+        <h:form id="DatabaseSearchForm">
+            <div align="center">
+                <h:graphicImage value="#{resource['images:searchDatabase.png']}"
+                                style="width: 150px"/>
+                <h1>Kroger Ingredient Database Search</h1>
+                <p:outputLabel value="(Available to signed-in users only)" style="color: #666; font-style: italic;"/>
+                <br/>
+                <table width="80%" border="1" align="center" cellpadding="5" cellspacing="0">
+                    <tbody>
+                    <tr>
+                        <th nowrap="nowrap" scope="col">Type</th>
+                        <th scope="col">Description</th>
+                        <th nowrap="nowrap" scope="col">Search</th>
+                    </tr>
+                    <tr>
+                        <td align="center" nowrap="nowrap">1</td>
+                        <td align="center">Search manufacturer, ingredient name, or price individually.</td>
+                        <td align="center" nowrap="nowrap">
+                            <p:commandButton value="Search Type 1" icon="fas fa-search" styleClass="rounded-button"
+                                             update=":KrogerSearchDlg1" oncomplete="PF('KrogerSearchDialog1').show()"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" nowrap="nowrap">2</td>
+                        <td align="center">Manufacturer contains manufacturerQ AND ingredient name contains nameQ</td>
+                        <td align="center" nowrap="nowrap">
+                            <p:commandButton value="Search Type 2" icon="fas fa-search" styleClass="rounded-button"
+                                             update=":KrogerSearchDlg2" oncomplete="PF('KrogerSearchDialog2').show()"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" nowrap="nowrap">3</td>
+                        <td align="center">Ingredient name contains nameQ AND price &ge; priceQ</td>
+                        <td align="center" nowrap="nowrap">
+                            <p:commandButton value="Search Type 3" icon="fas fa-search" styleClass="rounded-button"
+                                             update=":KrogerSearchDlg3" oncomplete="PF('KrogerSearchDialog3').show()"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" nowrap="nowrap">4</td>
+                        <td align="center">Manufacturer contains manufacturerQ AND price &ge; priceQ</td>
+                        <td align="center" nowrap="nowrap">
+                            <p:commandButton value="Search Type 4" icon="fas fa-search" styleClass="rounded-button"
+                                             update=":KrogerSearchDlg4" oncomplete="PF('KrogerSearchDialog4').show()"/>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <br/><br/>
+            </div>
+        </h:form>
+
+        <!-- Type 1 Search Dialog -->
+        <p:dialog id="KrogerSearchDlg1" header="Type 1 Search - Category Search" widgetVar="KrogerSearchDialog1"
+                  modal="true" position="center" appendTo="@(body)"
+                  showEffect="slide" hideEffect="fade" responsive="true">
+            <h:form id="KrogerSearchForm1">
+                <div align="center">
+                    <p:panel>
+                        <h:panelGroup>
+                            <div align="center">
+                                <p:selectOneMenu id="searchCategory" value="#{krogerIngredientController.searchCategory}"
+                                                 required="true" requiredMessage="Please select a category!">
+                                    <f:selectItem itemLabel="Select Search Category" itemValue=""
+                                                  noSelectionOption="true"/>
+                                    <f:selectItem itemLabel="Manufacturer" itemValue="Manufacturer"/>
+                                    <f:selectItem itemLabel="Name" itemValue="Name"/>
+                                    <f:selectItem itemLabel="Price" itemValue="Price"/>
+                                </p:selectOneMenu>
+                                <br/><br/>
+
+                                <!-- Text input for Manufacturer and Name categories -->
+                                <p:inputText id="searchString" value="#{krogerIngredientController.searchString}"
+                                             required="true" requiredMessage="Please enter a search string!"
+                                             placeholder="Enter search string"
+                                             rendered="#{krogerIngredientController.searchCategory == 'Manufacturer' or krogerIngredientController.searchCategory == 'Name'}">
+                                    <f:validateLength minimum="1"/>
+                                </p:inputText>
+
+                                <!-- Number input for Price category -->
+                                <p:inputNumber id="priceSearch" value="#{krogerIngredientController.priceSearch}"
+                                               decimalPlaces="2" thousandSeparator=","
+                                               required="true" requiredMessage="Price is required!"
+                                               rendered="#{krogerIngredientController.searchCategory == 'Price'}"/>
+                            </div>
+                        </h:panelGroup>
+                        <br/><br/>
+                        <h:panelGroup>
+                            <div align="center">
+                                <p:commandButton value="Submit" icon="fas fa-arrow-up" styleClass="rounded-button"
+                                                 ajax="false" action="#{krogerIngredientController.search(1)}"/>
+                                &nbsp;
+                                <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                                                 onclick="PF('KrogerSearchDialog1').hide()"/>
+                            </div>
+                        </h:panelGroup>
+                    </p:panel>
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- Type 2 Search Dialog -->
+        <p:dialog id="KrogerSearchDlg2" header="Type 2 Search - Manufacturer AND Name" widgetVar="KrogerSearchDialog2"
+                  modal="true" position="center" appendTo="@(body)"
+                  showEffect="slide" hideEffect="fade" responsive="true">
+            <h:form id="KrogerSearchForm2">
+                <p:panel>
+                    <h:panelGroup>
+                        <div align="center">
+                            <p:outputLabel value="Manufacturer Search String " for="manufacturer2"/>
+                            <br/><br/>
+                            <p:inputText id="manufacturer2" value="#{krogerIngredientController.manufacturerQ}"
+                                         required="true" requiredMessage="Manufacturer Search String is required!"/>
+                            <br/><br/>
+                            <p:outputLabel value="Ingredient Name Search String " for="name2"/>
+                            <br/><br/>
+                            <p:inputText id="name2" value="#{krogerIngredientController.ingredientNameQ}"
+                                         required="true" requiredMessage="Ingredient Name Search String is required!"/>
+                        </div>
+                    </h:panelGroup>
+                    <br/><br/>
+                    <h:panelGroup>
+                        <div align="center">
+                            <p:commandButton value="Submit" icon="fas fa-arrow-up" styleClass="rounded-button"
+                                             ajax="false" action="#{krogerIngredientController.search(2)}"/>
+                            &nbsp;
+                            <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                                             onclick="PF('KrogerSearchDialog2').hide()"/>
+                        </div>
+                    </h:panelGroup>
+                </p:panel>
+            </h:form>
+        </p:dialog>
+
+        <!-- Type 3 Search Dialog -->
+        <p:dialog id="KrogerSearchDlg3" header="Type 3 Search - Name AND Price &ge;" widgetVar="KrogerSearchDialog3"
+                  modal="true" position="center" appendTo="@(body)"
+                  showEffect="slide" hideEffect="fade" responsive="true">
+            <h:form id="KrogerSearchForm3">
+                <p:panel>
+                    <h:panelGroup>
+                        <div align="center">
+                            <p:outputLabel value="Ingredient Name Search String " for="name3"/>
+                            <br/><br/>
+                            <p:inputText id="name3" value="#{krogerIngredientController.nameQ}"
+                                         required="true" requiredMessage="Ingredient Name Search String is required!"/>
+                            <br/><br/>
+                            <p:outputLabel value="Price &ge; " for="price3"/>
+                            <br/><br/>
+                            <p:inputNumber id="price3" value="#{krogerIngredientController.priceQ}"
+                                           decimalPlaces="2" thousandSeparator=","
+                                           required="true" requiredMessage="Price is required!"/>
+                        </div>
+                    </h:panelGroup>
+                    <br/><br/>
+                    <h:panelGroup>
+                        <div align="center">
+                            <p:commandButton value="Submit" icon="fas fa-arrow-up" styleClass="rounded-button"
+                                             ajax="false" action="#{krogerIngredientController.search(3)}"/>
+                            &nbsp;
+                            <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                                             onclick="PF('KrogerSearchDialog3').hide()"/>
+                        </div>
+                    </h:panelGroup>
+                </p:panel>
+            </h:form>
+        </p:dialog>
+
+        <!-- Type 4 Search Dialog -->
+        <p:dialog id="KrogerSearchDlg4" header="Type 4 Search - Manufacturer AND Price &ge;" widgetVar="KrogerSearchDialog4"
+                  modal="true" position="center" appendTo="@(body)"
+                  showEffect="slide" hideEffect="fade" responsive="true">
+            <h:form id="KrogerSearchForm4">
+                <p:panel>
+                    <h:panelGroup>
+                        <div align="center">
+                            <p:outputLabel value="Manufacturer Search String " for="manufacturer4"/>
+                            <br/><br/>
+                            <p:inputText id="manufacturer4" value="#{krogerIngredientController.manufacturerPriceQ}"
+                                         required="true" requiredMessage="Manufacturer Search String is required!"/>
+                            <br/><br/>
+                            <p:outputLabel value="Price &ge; " for="price4"/>
+                            <br/><br/>
+                            <p:inputNumber id="price4" value="#{krogerIngredientController.minPriceQ}"
+                                           decimalPlaces="2" thousandSeparator=","
+                                           required="true" requiredMessage="Price is required!"/>
+                        </div>
+                    </h:panelGroup>
+                    <br/><br/>
+                    <h:panelGroup>
+                        <div align="center">
+                            <p:commandButton value="Submit" icon="fas fa-arrow-up" styleClass="rounded-button"
+                                             ajax="false" action="#{krogerIngredientController.search(4)}"/>
+                            &nbsp;
+                            <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                                             onclick="PF('KrogerSearchDialog4').hide()"/>
+                        </div>
+                    </h:panelGroup>
+                </p:panel>
+            </h:form>
+        </p:dialog>
+    </ui:define>
+</ui:composition>
+</html>
