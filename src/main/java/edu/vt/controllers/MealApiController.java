@@ -116,7 +116,7 @@ public class MealApiController implements Serializable {
         selected = null;
         listOfMealsFound = new ArrayList<>();
 
-        String searchApiUrl = "https://www.themealdb.com/api/json/v1/1/";
+        String searchApiUrl = "https://themealdb.com/api/json/v1/1/";
 
         switch (searchType) {
             case 1:
@@ -175,7 +175,7 @@ public class MealApiController implements Serializable {
                         continue;
                     }
 
-                    String idApiUrl = "https://www.themealdb.com/api/json/v1/1/lookup.php?i=" + id;
+                    String idApiUrl = "https://themealdb.com/api/json/v1/1/lookup.php?i=" + id;
                     String idResultJsonData = "";
 
                     try {
