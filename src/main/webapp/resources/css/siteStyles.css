@@ -5,9 +5,9 @@
 
 html, body {
     background-color: linen;
-    margin: 0 0 0 0;    /* top right bottom left */
-    width: 100%;        /* Set page width horizontally 100% */
-    height: 100%;       /* Set page height vertically 100% */
+    margin: 0 0 0 0; /* top right bottom left */
+    width: 100%; /* Set page width horizontally 100% */
+    height: 100%; /* Set page height vertically 100% */
 }
 
 body, p {
@@ -26,6 +26,21 @@ h1, .title {
     font-weight: normal;
     text-decoration: none;
     color: maroon;
+}
+
+.homepage-title {
+    font-size: 36pt;
+    font-weight: bold;
+    color: black;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.homepage-subtitle {
+    font-size: 12pt;
+    color: #333;
+    display: block;
+    margin-bottom: 20px;
 }
 
 table {
@@ -51,7 +66,7 @@ table {
 
 /*
 Style the div component whose unique id is "page"
-<div id="page"> in siteTemplate 
+<div id="page"> in siteTemplate
 */
 #page {
     font-family: "Times New Roman", Times, sans-serif;
@@ -61,6 +76,7 @@ Style the div component whose unique id is "page"
     text-decoration: none;
     color: black;
 }
+
 /*
 Style the div component whose unique id is "header"
 <div id="header"> in siteTemplate
@@ -75,6 +91,7 @@ Style the div component whose unique id is "header"
     right: 0;
     margin-bottom: 16px;
 }
+
 /*
 Style the div component whose unique id is "editableContent"
 <div id="editableContent"> in siteTemplate
@@ -88,6 +105,7 @@ Style the div component whose unique id is "editableContent"
     margin-top: 100px;
     margin-bottom: 16px;
 }
+
 /*
 Style the div component whose unique id is "footer"
 <div id="footer"> in siteTemplate
@@ -199,7 +217,7 @@ Scale the image downward, but do not enlarge it beyond the width size of 500px.
 }
 
 .smallImage {
-    display: block;  /* Displays an element as a block element (like <p>) */
+    display: block; /* Displays an element as a block element (like <p>) */
     /*
     top and bottom margins = 0
     right and left margins = auto (The browser calculates a margin)
@@ -214,7 +232,7 @@ Scale the image downward, but do not enlarge it beyond the width size of 500px.
     text-align: left;
     height: 70px;
     overflow-x: hidden;
-    overflow-y: auto;    /* Show vertical scrollbar only if there is scrollable data (Windows) */
+    overflow-y: auto; /* Show vertical scrollbar only if there is scrollable data (Windows) */
     white-space: normal;
     overflow-wrap: break-word;
 }
