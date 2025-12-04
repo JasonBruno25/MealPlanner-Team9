@@ -73,14 +73,28 @@
                         <p:tieredMenu overlay="true" trigger="dynaButton" my="left top" at="left bottom">
                             <p:menuitem value="Home" outcome="/index" icon="fas fa-home"/>
                             <p:menuitem value="Public Favorites" outcome="/mealDataTable/List" icon="fas fa-list"/>
-                            <p:menuitem value="Meal Database Search" outcome="/databaseSearch/SearchMeal"
-                                        icon="fas fa-search"/>
-                            <p:menuitem value="Kroger Database Search" outcome="/databaseSearch/SearchKroger"
-                                        icon="fas fa-search"/>
+
+                            <p:submenu label="Search" icon="fas fa-search">
+                                <!-- Visible to everyone -->
+                                <p:menuitem value="Meal Database Search"
+                                            outcome="/databaseSearch/SearchMeal"
+                                            icon="fas fa-database"/>
+
+                                <!-- Only visible when user is signed in -->
+                                <c:if test="#{userController.userIsSignedIn() == true}">
+                                    <p:menuitem value="Meal API Search"
+                                                outcome="/apiSearch/MealApiSearch"
+                                                icon="fas fa-globe"/>
+
+                                    <p:menuitem value="Kroger Database Search"
+                                                outcome="/databaseSearch/SearchKroger"
+                                                icon="fas fa-shopping-cart"/>
+                                </c:if>
+                            </p:submenu>
 
                             <!-- Menu Options IF a User is Signed In -->
                             <c:if test="#{userController.userIsSignedIn() == true}">
-
+ 
                                 <p:menuitem value="User Favorites" outcome="/userFavorites/List" icon="fas fa-heart"/>
 
                                 <p:menuitem outcome="/userAccount/Profile">
