@@ -124,4 +124,5 @@ public final class Constants {
   
     public static final String[] SHORT_DAY_NAMES = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
 
+    public static final Integer PUBLIC_USER_ID = 0;
 }

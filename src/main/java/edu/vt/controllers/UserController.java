@@ -263,6 +263,13 @@ public class UserController implements Serializable {
         return (User) sessionMap.get("user");
     }
 
+    //===========================================
+    // Return the public User object reference
+    //===========================================
+    public User getPublicUser() {
+        return userFacade.getUser(Constants.PUBLIC_USER_ID);
+    }
+
     //===================================
     // Return True if a User is Signed In
     //===================================
