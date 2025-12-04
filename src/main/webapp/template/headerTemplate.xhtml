@@ -3,13 +3,10 @@
   - Created by Osman Balci on 2025.9.12 and Mikhail Schneide on 2025.11.1
   - Copyright © 2025 Osman Balci. All rights reserved.
   -->
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html"
-      xmlns:p="http://primefaces.org/ui"
-      xmlns:ui="jakarta.faces.facelets"
-      xmlns:c="jakarta.tags.core">
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:p="http://primefaces.org/ui"
+    xmlns:ui="jakarta.faces.facelets" xmlns:c="jakarta.tags.core">
 
 <!--
     *********************************************
@@ -35,8 +32,8 @@
                     -->
                     <h:link outcome="/index">
                         <img src="#{resource['images:CloudMealsLogo1.png']}"
-                             style="height:64px; width:auto; float:left; padding-left:10px; border:none;"
-                             alt="Meal Planner Logo"/>
+                            style="height:64px; width:auto; float:left; padding-left:10px; border:none;"
+                            alt="Meal Planner Logo" />
                     </h:link>
                 </td>
                 <!--
@@ -61,7 +58,7 @@
                 <td align="right" valign="middle" style="width:100px;">
                     <div style="padding-right:10px">
                         <p:commandButton id="dynaButton" value="Menu" type="button" icon="pi pi-bars"
-                                         styleClass="header-button"/>
+                            styleClass="header-button" />
                         <!--
                         *** PrimeFaces tieredMenu displays submenus in nested overlays ***
                             The following must be included in siteStyles.css to override the
@@ -74,30 +71,30 @@
                                 }
                         -->
                         <p:tieredMenu overlay="true" trigger="dynaButton" my="left top" at="left bottom">
-                            <p:menuitem value="Home" outcome="/index" icon="fas fa-home"/>
-                            <p:menuitem value="Public Favorites" outcome="/mealDataTable/List" icon="fas fa-list"/>
-                            <p:menuitem value="Database Search" outcome="/databaseSearch/DatabaseSearch"
-                                        icon="fas fa-search"/>
+                            <p:menuitem value="Home" outcome="/index" icon="fas fa-home" />
+                            <p:menuitem value="Public Favorites" outcome="/mealDataTable/List" icon="fas fa-list" />
+                            <p:menuitem value="Database Search" outcome="/databaseSearch/SearchMeal"
+                                icon="fas fa-search" />
 
                             <!-- Menu Options IF a User is Signed In -->
                             <c:if test="#{userController.userIsSignedIn() == true}">
-                                <p:menuitem value="User Favorites" outcome="/userFavorites/List" icon="fas fa-heart"/>
+                                <p:menuitem value="User Favorites" outcome="/userFavorites/List" icon="fas fa-heart" />
 
                                 <p:menuitem outcome="/userAccount/Profile">
                                     <p:graphicImage cache="false" styleClass="smallProfilePhoto"
-                                                    value="#{userController.userPhoto()}"/>
+                                        value="#{userController.userPhoto()}" />
                                     &nbsp;My Account
                                 </p:menuitem>
 
                                 <p:menuitem value="Sign Out" action="#{userController.logout()}"
-                                            icon="fas fa-sign-out-alt"/>
+                                    icon="fas fa-sign-out-alt" />
                             </c:if>
 
                             <!-- Menu Options IF No User is Signed In -->
                             <c:if test="#{userController.userIsSignedIn() == false}">
-                                <p:menuitem value="Sign In" outcome="/signIn/SignIn" icon="fas fa-sign-in-alt"/>
+                                <p:menuitem value="Sign In" outcome="/signIn/SignIn" icon="fas fa-sign-in-alt" />
                                 <p:menuitem value="Create Account" outcome="/userAccount/CreateAccount"
-                                            icon="fas fa-user-plus"/>
+                                    icon="fas fa-user-plus" />
                             </c:if>
                         </p:tieredMenu>
                     </div>
@@ -106,4 +103,5 @@
         </table>
     </h:form>
 </ui:composition>
+
 </html>

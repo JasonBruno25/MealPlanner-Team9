@@ -1,6 +1,6 @@
 /*
- * Created by Jayden Stanfield and Osman Balci on 2025.12.02
- * Copyright © 2025 Osman Balci. All rights reserved.
+ * Created by Jayden Stanfield, Jason Bruno Terceros, and Osman Balci on 2025.12.02
+ * Copyright © 2025 Jayden Stanfield, Jason Bruno Terceros, and Osman Balci. All rights reserved.
  */
 package edu.vt.controllers;
 
@@ -9,17 +9,32 @@ import edu.vt.FacadeBeans.MealFacade;
 import edu.vt.controllers.util.JsfUtil;
 import edu.vt.controllers.util.JsfUtil.PersistAction;
 import edu.vt.globals.Methods;
-import jakarta.ejb.EJB;
-import jakarta.ejb.EJBException;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
+import edu.vt.EntityBeans.KrogerIngredient;
+import edu.vt.FacadeBeans.MealFacade;
+import edu.vt.FacadeBeans.KrogerIngredientFacade;
+import edu.vt.globals.Constants;
+import edu.vt.globals.Methods;
+import edu.vt.controllers.util.JsfUtil;
+import edu.vt.controllers.util.JsfUtil.PersistAction;
+
+import java.io.IOException;
 import java.io.Serializable;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Comparator;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import jakarta.ejb.EJB;
+import jakarta.ejb.EJBException;
+import jakarta.inject.Named;
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.context.FacesContext;
 
 @Named("mealController")
 @SessionScoped
@@ -31,32 +46,93 @@ public class MealController implements Serializable {
     Instance Variables (Properties)
     ===============================
      */
-    private List<Meal> listOfMeals = null;
-    private Meal selected;
+
+    // For Search Type 1: Category search
+    private String searchCategory;
+    private String searchString;
+
+    // For Search Type 2: Name AND ingredients
+    private String mealNameQ;
+    private String ingredientsQ;
+
+    // For Search Type 3: Ingredient AND measures
+    private String ingredientTypeQ;
+    private String measuresQ;
+
+    // Search type (1, 2, or 3)
+    private Integer searchType;
 
     @EJB
     private MealFacade mealFacade;
 
+    @EJB
+    private KrogerIngredientFacade krogerIngredientFacade;
+
     @Inject
     private UserController userController;
-
-    public MealController() {
-        selected = new Meal();
-    }
 
     /*
     =========================
     Getter and Setter Methods
     =========================
      */
-    public List<Meal> getListOfMeals() {
-        if (listOfMeals == null) {
-            listOfMeals = mealFacade.findAll();
 
-            // Sort listOfMeals by name in alphabetical order
-            listOfMeals.sort(Comparator.comparing(Meal::getName));
-        }
-        return listOfMeals;
+    private List<Meal> listOfMeals = null;
+    private List<KrogerIngredient> listOfKrogerIngredients = null;
+    private List<Meal> searchItems = null;
+    private Meal selected;
+
+    public MealController() {
+        selected = new Meal();
+    }
+
+    // Getters and Setters
+    public String getSearchCategory() {
+        return searchCategory;
+    }
+
+    public void setSearchCategory(String searchCategory) {
+        this.searchCategory = searchCategory;
+    }
+
+    public String getSearchString() {
+        return searchString;
+    }
+
+    public void setSearchString(String searchString) {
+        this.searchString = searchString;
+    }
+
+    public String getMealNameQ() {
+        return mealNameQ;
+    }
+
+    public void setMealNameQ(String mealNameQ) {
+        this.mealNameQ = mealNameQ;
+    }
+
+    public String getIngredientsQ() {
+        return ingredientsQ;
+    }
+
+    public void setIngredientsQ(String ingredientsQ) {
+        this.ingredientsQ = ingredientsQ;
+    }
+
+    public String getIngredientTypeQ() {
+        return ingredientTypeQ;
+    }
+
+    public void setIngredientTypeQ(String ingredientTypeQ) {
+        this.ingredientTypeQ = ingredientTypeQ;
+    }
+
+    public String getMeasuresQ() {
+        return measuresQ;
+    }
+
+    public void setMeasuresQ(String measuresQ) {
+        this.measuresQ = measuresQ;
     }
 
     public Meal getSelected() {
@@ -65,6 +141,27 @@ public class MealController implements Serializable {
 
     public void setSelected(Meal selected) {
         this.selected = selected;
+        listOfKrogerIngredients = null;
+    }
+
+    public List<Meal> getListOfMeals() {
+        if (listOfMeals == null) {
+            listOfMeals = mealFacade.findAllMeals();
+            if (listOfMeals != null) {
+                listOfMeals.sort(Comparator.comparing(Meal::getName));
+            }
+        }
+        return listOfMeals;
+    }
+
+    public List<KrogerIngredient> getListOfKrogerIngredients() {
+        if (selected != null && listOfKrogerIngredients == null) {
+            listOfKrogerIngredients = krogerIngredientFacade.findByMealId(selected.getId());
+            if (listOfKrogerIngredients != null) {
+                listOfKrogerIngredients.sort(Comparator.comparing(KrogerIngredient::getName));
+            }
+        }
+        return listOfKrogerIngredients;
     }
 
     /*
@@ -72,35 +169,20 @@ public class MealController implements Serializable {
     Instance Methods
     ================
      */
-
-    /*
-     **************************************
-     *   Unselect Selected Meal Object    *
-     **************************************
-     */
     public void unselect() {
         selected = null;
+        listOfKrogerIngredients = null;
     }
 
-    /*
-     *************************************
-     *   Cancel and Display List.xhtml   *
-     *************************************
-     */
     public String cancel() {
         // Unselect previously selected meal object if any
-        selected = null;
+        unselect();
         return "/mealDataTable/List?faces-redirect=true";
     }
 
-    /*
-     *****************************
-     *   Prepare to Create Meal  *
-     *****************************
-     */
-    public Meal prepareCreate() {
+    public void prepareCreate() {
         selected = new Meal();
-        return selected;
+        listOfKrogerIngredients = null;
     }
 
     public void create() {
@@ -116,30 +198,35 @@ public class MealController implements Serializable {
 
         selected.setUser_id(uid);
 
-        persist(JsfUtil.PersistAction.CREATE, "New meal is successfully created!");
+        Methods.preserveMessages();
+        persist(PersistAction.CREATE, "New meal is successfully created!");
         if (!JsfUtil.isValidationFailed()) {
             selected = null;
             listOfMeals = null;
+            listOfKrogerIngredients = null;
         }
     }
 
     public void update() {
-        persist(PersistAction.UPDATE, "Meal is successfully updated!");
+        Methods.preserveMessages();
+        persist(PersistAction.UPDATE, "Meal was Successfully Updated!");
         if (!JsfUtil.isValidationFailed()) {
             selected = null;
             listOfMeals = null;
+            listOfKrogerIngredients = null;
         }
     }
 
     public void destroy() {
-        persist(PersistAction.DELETE, "Meal is successfully deleted!");
+        Methods.preserveMessages();
+        persist(PersistAction.DELETE, "Meal was Successfully Deleted!");
         if (!JsfUtil.isValidationFailed()) {
             selected = null;
             listOfMeals = null;
+            listOfKrogerIngredients = null;
         }
     }
 
-    /* ===== Persist dispatcher (CREATE / UPDATE / DELETE) ===== */
     private void persist(PersistAction persistAction, String successMessage) {
         if (selected != null) {
             try {
@@ -158,12 +245,57 @@ public class MealController implements Serializable {
                 if (!msg.isEmpty()) {
                     JsfUtil.addErrorMessage(msg);
                 } else {
-                    JsfUtil.addErrorMessage(ex, "A persistence error occurred.");
+                    JsfUtil.addErrorMessage(ex, "A Persistence Error Occurred!");
                 }
             } catch (Exception ex) {
                 Logger.getLogger(this.getClass().getName()).log(Level.SEVERE, null, ex);
-                JsfUtil.addErrorMessage(ex, "A persistence error occurred.");
+                JsfUtil.addErrorMessage(ex, "A Persistence Error Occurred!");
             }
         }
+    }
+
+    // Search methods
+    public String search(Integer type) {
+        searchType = type;
+        selected = null;
+        listOfKrogerIngredients = null;
+        searchItems = null;
+        return "/databaseSearch/SearchMealResults?faces-redirect=true";
+    }
+
+    public List<Meal> getSearchItems() {
+        if (searchItems == null) {
+            switch (searchType) {
+                case 1 -> { // Search Type 1: Category search
+                    switch (searchCategory) {
+                        case "Meal Name" ->
+                                searchItems = mealFacade.nameQuery(searchString);
+                        case "Ingredients" ->
+                                searchItems = mealFacade.ingredientsQuery(searchString);
+                        default -> {}
+                    }
+                }
+                case 2 -> // Search Type 2: Name AND ingredients
+                        searchItems = mealFacade.type2SearchQuery(mealNameQ, ingredientsQ);
+                case 3 -> // Search Type 3: Ingredient type AND measures
+                        searchItems = mealFacade.type3SearchQuery(ingredientTypeQ, measuresQ);
+                default -> Methods.showMessage("Fatal Error", "Search Type is Out of Range!", "");
+            }
+
+            if (searchItems != null) {
+                searchItems.sort(Comparator.comparing(Meal::getName));
+            }
+        }
+        return searchItems;
+    }
+
+    // Helper method for total price calculation
+    public Double getTotalIngredientPrice() {
+        if (selected != null && listOfKrogerIngredients != null) {
+            return listOfKrogerIngredients.stream()
+                    .mapToDouble(KrogerIngredient::getPrice)
+                    .sum();
+        }
+        return 0.0;
     }
 }

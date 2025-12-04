@@ -1,9 +1,10 @@
 /*
- * Created by Jayden Stanfield and Osman Balci on 2025.12.02
- * Copyright © 2025 Osman Balci. All rights reserved.
+ * Created by Jayden Stanfield, Jason Bruno Terceros, and Osman Balci on 2025.12.02
+ * Copyright © 2025 Jayden Stanfield, Jason Bruno Terceros, and Osman Balci. All rights reserved.
  */
 package edu.vt.EntityBeans;
 
+import java.io.Serial;
 import java.io.Serializable;
 import jakarta.persistence.Basic;
 import jakarta.persistence.Column;
@@ -14,22 +15,39 @@ import jakarta.persistence.Id;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+/*
+The @Entity annotation designates this class as a JPA Entity POJO class
+representing the Meal table in the MealDB database.
+ */
 @Entity
+
+// Name of the database table represented
 @Table(name = "Meal")
+
 @NamedQueries({
-        @NamedQuery(name = "Meal.findAll", query = "SELECT m FROM Meal m"),
-        @NamedQuery(name = "Meal.findById", query = "SELECT m FROM Meal m WHERE m.id = :id"),
-        @NamedQuery(name = "Meal.findByName", query = "SELECT m FROM Meal m WHERE m.name = :name")
+        @NamedQuery(name = "Meal.findAll", query = "SELECT m FROM Meal m")
+        , @NamedQuery(name = "Meal.findById", query = "SELECT m FROM Meal m WHERE m.id = :id")
+        , @NamedQuery(name = "Meal.findByName", query = "SELECT m FROM Meal m WHERE m.name = :name")
+        , @NamedQuery(name = "Meal.findByImageUrl", query = "SELECT m FROM Meal m WHERE m.imageUrl = :imageUrl")
+        , @NamedQuery(name = "Meal.findByVideoUrl", query = "SELECT m FROM Meal m WHERE m.videoUrl = :videoUrl")
+        , @NamedQuery(name = "Meal.findByIngredients", query = "SELECT m FROM Meal m WHERE m.ingredients = :ingredients")
+        , @NamedQuery(name = "Meal.findByMeasures", query = "SELECT m FROM Meal m WHERE m.measures = :measures")
+        , @NamedQuery(name = "Meal.findByUserId", query = "SELECT m FROM Meal m WHERE m.userId = :userId")
 })
+
 public class Meal implements Serializable {
 
+    /*
+     **************************************************************
+     *   Instance variables representing the attributes (columns) *
+     *   of the Meal table in the MealDB database.                *
+     **************************************************************
+     */
+    @Serial
     private static final long serialVersionUID = 1L;
-
-    // ==========================
-    //   Instance Variables
-    // ==========================
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -37,33 +55,44 @@ public class Meal implements Serializable {
     @Column(name = "id")
     private Integer id;
 
-    @Size(max = 128)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 128)
     @Column(name = "name")
     private String name;
 
+    @Basic(optional = false)
     @Size(max = 512)
     @Column(name = "image_url")
-    private String image_url;
+    private String imageUrl;
 
+    @Basic(optional = false)
     @Size(max = 512)
     @Column(name = "video_url")
-    private String video_url;
+    private String videoUrl;
 
-    @Size(max = 1024)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 1024)
     @Column(name = "ingredients")
     private String ingredients;
 
-    @Size(max = 1024)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 1024)
     @Column(name = "measures")
     private String measures;
 
+    @Basic(optional = false)
+    @NotNull
     @Column(name = "user_id")
-    private Integer user_id;
+    private Integer userId;
 
-    // ==========================
-    //   Constructors
-    // ==========================
-
+    //==================================================================
+    // Class constructors for instantiating a Meal entity object to
+    // represent a row in the Meal table in the MealDB database.
+    //==================================================================
+    // A constructor method is invoked to instantiate an object from the Meal class
     public Meal() {
     }
 
@@ -71,10 +100,21 @@ public class Meal implements Serializable {
         this.id = id;
     }
 
-    // ==========================
-    //   Getter and Setter Methods
-    // ==========================
+    public Meal(Integer id, String name, String imageUrl, String videoUrl, String ingredients, String measures, Integer userId) {
+        this.id = id;
+        this.name = name;
+        this.imageUrl = imageUrl;
+        this.videoUrl = videoUrl;
+        this.ingredients = ingredients;
+        this.measures = measures;
+        this.userId = userId;
+    }
 
+    /*
+     *********************************
+     *   Getter and Setter Methods   *
+     *********************************
+     */
     public Integer getId() {
         return id;
     }
@@ -91,20 +131,20 @@ public class Meal implements Serializable {
         this.name = name;
     }
 
-    public String getImage_url() {
-        return image_url;
+    public String getImageUrl() {
+        return imageUrl;
     }
 
-    public void setImage_url(String image_url) {
-        this.image_url = image_url;
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 
-    public String getVideo_url() {
-        return video_url;
+    public String getVideoUrl() {
+        return videoUrl;
     }
 
-    public void setVideo_url(String video_url) {
-        this.video_url = video_url;
+    public void setVideoUrl(String videoUrl) {
+        this.videoUrl = videoUrl;
     }
 
     public String getIngredients() {
@@ -123,18 +163,21 @@ public class Meal implements Serializable {
         this.measures = measures;
     }
 
-    public Integer getUser_id() {
-        return user_id;
+    public Integer getUserId() {
+        return userId;
     }
 
-    public void setUser_id(Integer user_id) {
-        this.user_id = user_id;
+    public void setUserId(Integer userId) {
+        this.userId = userId;
     }
 
-    // ==========================
-    //   Utility Methods
-    // ==========================
+    /*
+     ****************************************
+     *   Instance Methods Used Internally   *
+     ****************************************
+     */
 
+    // Generate and return a hash code value for the object with database primary key id
     @Override
     public int hashCode() {
         int hash = 0;
@@ -142,21 +185,22 @@ public class Meal implements Serializable {
         return hash;
     }
 
+    /*
+     Checks if the Meal object identified by 'object' is the same as the Meal object identified by 'id'
+     Parameter object = Meal object identified by 'object'
+     Returns True if the Meal 'object' and 'id' are the same; otherwise, return False
+     */
     @Override
     public boolean equals(Object object) {
-        if (!(object instanceof Meal)) {
+        if (!(object instanceof Meal other)) {
             return false;
         }
-        Meal other = (Meal) object;
-        if ((this.id == null && other.id != null) ||
-                (this.id != null && !this.id.equals(other.id))) {
-            return false;
-        }
-        return true;
+        return (this.id != null || other.id == null) && (this.id == null || this.id.equals(other.id));
     }
 
+    // Return String representation of database primary key id
     @Override
     public String toString() {
-        return "edu.vt.EntityBeans.Meal[ id=" + id + " ]";
+        return id.toString();
     }
 }
