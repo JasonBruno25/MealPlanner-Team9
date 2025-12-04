@@ -121,6 +121,8 @@ public final class Constants {
             "Kenyan", "Malaysian", "Mexican", "Moroccan", "Norwegian", "Polish", "Portuguese",
             "Russian", "Russian", "Saudia Arabian", "Slovakian", "Spanish", "Syrian", "Thai",
             "Tunisian", "Turkish", "Ukrainian", "Uruguayan", "Venezulan", "Vietnamese"};
+  
+    public static final String[] SHORT_DAY_NAMES = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
 
     public static final Integer PUBLIC_USER_ID = 0;
 }
