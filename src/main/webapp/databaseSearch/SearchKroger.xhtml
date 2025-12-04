@@ -79,7 +79,8 @@
                     <p:panel>
                         <h:panelGroup>
                             <div align="center">
-                                <p:selectOneMenu id="searchCategory" value="#{krogerIngredientController.searchCategory}"
+                                <p:selectOneMenu id="searchCategory"
+                                                 value="#{krogerIngredientController.searchCategory}"
                                                  required="true" requiredMessage="Please select a category!">
                                     <f:selectItem itemLabel="Select Search Category" itemValue=""
                                                   noSelectionOption="true"/>
@@ -92,16 +93,15 @@
                                 <!-- Text input for Manufacturer and Name categories -->
                                 <p:inputText id="searchString" value="#{krogerIngredientController.searchString}"
                                              required="true" requiredMessage="Please enter a search string!"
-                                             placeholder="Enter search string"
-                                             rendered="#{krogerIngredientController.searchCategory == 'Manufacturer' or krogerIngredientController.searchCategory == 'Name'}">
+                                             placeholder="Enter search string">
                                     <f:validateLength minimum="1"/>
                                 </p:inputText>
 
-                                <!-- Number input for Price category -->
-                                <p:inputNumber id="priceSearch" value="#{krogerIngredientController.priceSearch}"
-                                               decimalPlaces="2" thousandSeparator=","
-                                               required="true" requiredMessage="Price is required!"
-                                               rendered="#{krogerIngredientController.searchCategory == 'Price'}"/>
+                                <!--                                &lt;!&ndash; Number input for Price category &ndash;&gt;-->
+                                <!--                                <p:inputNumber id="priceSearch" value="#{krogerIngredientController.priceSearch}"-->
+                                <!--                                               decimalPlaces="2" thousandSeparator=","-->
+                                <!--                                               required="true" requiredMessage="Price is required!"-->
+                                <!--                                               rendered="#{krogerIngredientController.searchCategory == 'Price'}"/>-->
                             </div>
                         </h:panelGroup>
                         <br/><br/>
@@ -187,7 +187,8 @@
         </p:dialog>
 
         <!-- Type 4 Search Dialog -->
-        <p:dialog id="KrogerSearchDlg4" header="Type 4 Search - Manufacturer AND Price &ge;" widgetVar="KrogerSearchDialog4"
+        <p:dialog id="KrogerSearchDlg4" header="Type 4 Search - Manufacturer AND Price &ge;"
+                  widgetVar="KrogerSearchDialog4"
                   modal="true" position="center" appendTo="@(body)"
                   showEffect="slide" hideEffect="fade" responsive="true">
             <h:form id="KrogerSearchForm4">

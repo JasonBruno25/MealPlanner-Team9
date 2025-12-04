@@ -7,9 +7,11 @@ package edu.vt.controllers;
 import edu.vt.EntityBeans.KrogerIngredient;
 import edu.vt.FacadeBeans.KrogerIngredientFacade;
 import edu.vt.globals.Methods;
+
 import java.io.Serializable;
 import java.util.Comparator;
 import java.util.List;
+
 import jakarta.ejb.EJB;
 import jakarta.inject.Named;
 import jakarta.enterprise.context.SessionScoped;
@@ -154,17 +156,20 @@ public class KrogerIngredientController implements Serializable {
             switch (searchType) {
                 case 1 -> { // Search Type 1: Category search
                     switch (searchCategory) {
-                        case "Manufacturer" ->
-                                searchItems = krogerIngredientFacade.manufacturerQuery(searchString);
-                        case "Name" ->
-                                searchItems = krogerIngredientFacade.nameQuery(searchString);
+                        case "Manufacturer" -> searchItems = krogerIngredientFacade.manufacturerQuery(searchString);
+                        case "Name" -> searchItems = krogerIngredientFacade.nameQuery(searchString);
                         case "Price" -> {
                             // For price search, we need exact match or we can do a range
-                            if (priceSearch != null) {
-                                searchItems = krogerIngredientFacade.priceQuery(priceSearch);
+                            try {
+                                Double price = Double.valueOf(searchString.trim());
+                                searchItems = krogerIngredientFacade.priceQuery(price);
+                            } catch (NumberFormatException e) {
+                                Methods.showMessage("Search Error",
+                                        "Price must be a number.", "");
                             }
                         }
-                        default -> {}
+                        default -> {
+                        }
                     }
                 }
                 case 2 -> // Search Type 2: Manufacturer AND name
