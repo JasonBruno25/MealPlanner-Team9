@@ -121,4 +121,6 @@ public final class Constants {
             "Kenyan", "Malaysian", "Mexican", "Moroccan", "Norwegian", "Polish", "Portuguese",
             "Russian", "Russian", "Saudia Arabian", "Slovakian", "Spanish", "Syrian", "Thai",
             "Tunisian", "Turkish", "Ukrainian", "Uruguayan", "Venezulan", "Vietnamese"};
+
+    public static final Integer PUBLIC_USER_ID = 0;
 }
