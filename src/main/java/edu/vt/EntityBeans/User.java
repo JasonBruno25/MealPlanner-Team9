@@ -197,6 +197,11 @@ public class User implements Serializable {
     @Column(name = "cell_phone_carrier")
     private String cellPhoneCarrier;
 
+    // timezone VARCHAR(40)
+    @Size(min = 1, max = 40)
+    @Column(name = "timezone")
+    private String timezone;
+
     //===================
     // Constructor Method
     //===================
@@ -343,6 +348,14 @@ public class User implements Serializable {
 
     public void setCellPhoneCarrier(String cellPhoneCarrier) {
         this.cellPhoneCarrier = cellPhoneCarrier;
+    }
+
+    public String getTimezone() {
+        return timezone;
+    }
+
+    public void setTimezone(String timezone) {
+        this.timezone = timezone;
     }
 
     /*

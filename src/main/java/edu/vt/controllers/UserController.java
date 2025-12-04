@@ -15,6 +15,7 @@ import edu.vt.globals.Password;
 import java.io.Serializable;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.time.ZoneId;
 import java.util.*;
 
 import jakarta.ejb.EJB;
@@ -59,6 +60,8 @@ public class UserController implements Serializable {
 
     private String cellPhoneNumber = "";
     private String cellPhoneCarrier = "";
+
+    private static final List<String> timezones = ZoneId.getAvailableZoneIds().stream().sorted().toList();
 
     /*
     The @EJB annotation directs the EJB Container Manager to inject (store) the object reference of the
@@ -227,6 +230,10 @@ public class UserController implements Serializable {
 
     public void setCellPhoneCarrier(String cellPhoneCarrier) {
         this.cellPhoneCarrier = cellPhoneCarrier;
+    }
+
+    public List<String> getTimezones() {
+        return timezones;
     }
 
     /*

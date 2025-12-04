@@ -84,4 +84,6 @@ public final class Constants {
         "What is your mother's maiden name?",
         "What was your favorite place to visit as a child?"
     };
+
+    public static final String[] SHORT_DAY_NAMES = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
 }
