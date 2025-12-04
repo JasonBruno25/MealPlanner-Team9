@@ -14,27 +14,16 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import edu.vt.EntityBeans.KrogerIngredient;
-import edu.vt.FacadeBeans.MealFacade;
 import edu.vt.FacadeBeans.KrogerIngredientFacade;
-import edu.vt.globals.Constants;
-import edu.vt.globals.Methods;
-import edu.vt.controllers.util.JsfUtil;
-import edu.vt.controllers.util.JsfUtil.PersistAction;
 
-import java.io.IOException;
 import java.io.Serializable;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Comparator;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+
 import jakarta.ejb.EJB;
 import jakarta.ejb.EJBException;
-import jakarta.inject.Named;
-import jakarta.enterprise.context.SessionScoped;
-import jakarta.faces.context.FacesContext;
 
 @Named("mealController")
 @SessionScoped
@@ -46,6 +35,10 @@ public class MealController implements Serializable {
     Instance Variables (Properties)
     ===============================
      */
+    private List<Meal> listOfMeals = null;
+    private List<KrogerIngredient> listOfKrogerIngredients = null;
+    private List<Meal> searchItems = null;
+    private Meal selected;
 
     // For Search Type 1: Category search
     private String searchCategory;
@@ -76,12 +69,6 @@ public class MealController implements Serializable {
     Getter and Setter Methods
     =========================
      */
-
-    private List<Meal> listOfMeals = null;
-    private List<KrogerIngredient> listOfKrogerIngredients = null;
-    private List<Meal> searchItems = null;
-    private Meal selected;
-
     public MealController() {
         selected = new Meal();
     }
@@ -268,11 +255,10 @@ public class MealController implements Serializable {
             switch (searchType) {
                 case 1 -> { // Search Type 1: Category search
                     switch (searchCategory) {
-                        case "Meal Name" ->
-                                searchItems = mealFacade.nameQuery(searchString);
-                        case "Ingredients" ->
-                                searchItems = mealFacade.ingredientsQuery(searchString);
-                        default -> {}
+                        case "Meal Name" -> searchItems = mealFacade.nameQuery(searchString);
+                        case "Ingredients" -> searchItems = mealFacade.ingredientsQuery(searchString);
+                        default -> {
+                        }
                     }
                 }
                 case 2 -> // Search Type 2: Name AND ingredients
