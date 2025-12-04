@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  - Created by Christian Uceda on 2025.12.4
+  - Copyright © 2025 Christian Uceda. All rights reserved.
+  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<ui:composition template="/template/siteTemplate.xhtml">
+    <ui:define name="title">
+        <h:outputText value="Meals API Search" />
+    </ui:define>
+
+    <ui:define name="editableContent">
+        <h:form id="MealsApiSearchForm">
+            <div align="center">
+                <h:graphicImage value="#{resource['images:SearchMealsIcon.png']}" style="width: 400px" />
+                <h1>Meals API Search</h1>
+
+                <br/>
+                <table width="80%" border="1" align="center" cellpadding="5" cellspacing="0">
+                    <tbody>
+                    <tr>
+                        <th width="60" nowrap="nowrap" scope="col">Type</th>
+                        <th scope="col">Description</th>
+                        <th>Search</th>
+                    </tr>
+                    <tr>
+                        <td width="60" align="center" nowrap="nowrap">1</td>
+                        <td align="center">
+                            Search Meals API by Name
+                        </td>
+                        <td width="200" align="center">
+                            <p:commandButton value="Search Type 1" icon="fas fa-search" styleClass="rounded-button"
+                                             update=":MealApiSearchDlg1" oncomplete="PF('MealApiSearchDialog1').show()"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="60" align="center" nowrap="nowrap">2</td>
+                        <td align="center">
+                            Search Meals API by Category
+                        </td>
+                        <td width="200" align="center">
+                            <p:commandButton value="Search Type 2" icon="fas fa-search" styleClass="rounded-button"
+                                             update=":MealApiSearchDlg2" oncomplete="PF('MealApiSearchDialog2').show()"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="60" align="center" nowrap="nowrap">3</td>
+                        <td align="center">
+                            Search Meals API by Area
+                        </td>
+                        <td width="200" align="center">
+                            <p:commandButton value="Search Type 3" icon="fas fa-search" styleClass="rounded-button"
+                                             update=":MealApiSearchDlg3" oncomplete="PF('MealApiSearchDialog3').show()"/>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </h:form>
+        <p:dialog id="MealApiSearchDlg1" header="Meal API Search Type 1" widgetVar="MealApiSearchDialog1"
+                  modal="true" position="center" appendTo="@body"
+                  showEffect="slide" hideEffect="fade" responsive="true">
+            <h:form id="MealApiSearchForm1">
+                <p:panel>
+                    <h:panelGroup>
+                        <div align="center">
+                            <p:outputLabel value="Search by Name:" for="name"/>
+                            <br/><br/>
+                            <p:inputText id="name" value="#{mealApiController.searchName}"
+                                         required="true" requiredMessage="Please enter a meal name!"
+                                         placeholder="Enter search string"/>
+                        </div>
+                    </h:panelGroup>
+                    <br/><br/>
+                    <h:panelGroup>
+                        <div align="center">
+                            <p:commandButton value="Submit" icon="fas fa-arrow-up" styleClass="rounded-button"
+                                             ajax="false" action="#{mealApiController.performSearch(1)}" />
+                            &nbsp;
+                            <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                                             onclick="PF('MealApiSearchDialog1').hide()"/>
+                        </div>
+                    </h:panelGroup>
+                </p:panel>
+            </h:form>
+        </p:dialog>
+
+        <p:dialog id="MealApiSearchDlg2" header="Meal API Search Type 2" widgetVar="MealApiSearchDialog2"
+                  modal="true" position="center" appendTo="@body"
+                  showEffect="slide" hideEffect="fade" responsive="true">
+            <h:form id="MealApiSearchForm2">
+                <p:panel>
+                    <h:panelGroup>
+                        <div align="center">
+                            <p:outputLabel value="Select Category:" for="category"/>
+                            <br/><br/>
+                            <p:selectOneMenu id="category" value="#{mealApiController.searchCategory}">
+                                <f:selectItem itemLabel="Select Category" itemValue=""/>
+                                <f:selectItems value="#{mealApiController.listOfCategories}" />
+                            </p:selectOneMenu>
+                        </div>
+                    </h:panelGroup>
+                    <br/><br/>
+                    <h:panelGroup>
+                        <div align="center">
+                            <p:commandButton value="Submit" icon="fas fa-arrow-up" styleClass="rounded-button"
+                                             ajax="false" action="#{mealApiController.performSearch(2)}" />
+                            &nbsp;
+                            <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                                             onclick="PF('MealApiSearchDialog2').hide()"/>
+                        </div>
+                    </h:panelGroup>
+                </p:panel>
+            </h:form>
+        </p:dialog>
+
+        <p:dialog id="MealApiSearchDlg3" header="Meal API Search Type 3" widgetVar="MealApiSearchDialog3"
+                  modal="true" position="center" appendTo="@body"
+                  showEffect="slide" hideEffect="fade" responsive="true">
+            <h:form id="MealApiSearchForm3">
+                <p:panel>
+                    <h:panelGroup>
+                        <div align="center">
+                            <p:outputLabel value="Select Area:" for="area"/>
+                            <br/><br/>
+                            <p:selectOneMenu id="area" value="#{mealApiController.searchArea}">
+                                <f:selectItem itemLabel="Select Area" itemValue=""/>
+                                <f:selectItems value="#{mealApiController.listOfAreas}" />
+                            </p:selectOneMenu>
+                        </div>
+                    </h:panelGroup>
+                    <br/><br/>
+                    <h:panelGroup>
+                        <div align="center">
+                            <p:commandButton value="Submit" icon="fas fa-arrow-up" styleClass="rounded-button"
+                                             ajax="false" action="#{mealApiController.performSearch(3)}" />
+                            &nbsp;
+                            <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                                             onclick="PF('MealApiSearchDialog3').hide()"/>
+                        </div>
+                    </h:panelGroup>
+                </p:panel>
+            </h:form>
+        </p:dialog>
+    </ui:define>
+</ui:composition>
+
+</html>
