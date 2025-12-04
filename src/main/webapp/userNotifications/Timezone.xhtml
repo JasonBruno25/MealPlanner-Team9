@@ -20,10 +20,10 @@
                     <tbody>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                            <p:outputLabel value="Day" for="day"/>
+                            <p:outputLabel value="Timezone" for="tz"/>
                         </td>
                         <td align="left" valign="middle" bgcolor="oldlace" width="100%">
-                            <p:selectOneMenu id="day" value="#{userController.getSignedInUser().timezone}"
+                            <p:selectOneMenu id="tz" value="#{userController.getSignedInUser().timezone}"
                                              required="true" requiredMessage="Timezone is Required!">
                                 <f:selectItem itemLabel="Select Timezone" itemValue="" noSelectionOption="true"/>
                                 <f:selectItems value="#{userController.timezones}"/>
