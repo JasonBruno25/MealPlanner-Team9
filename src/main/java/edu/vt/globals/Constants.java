@@ -84,4 +84,15 @@ public final class Constants {
         "What is your mother's maiden name?",
         "What was your favorite place to visit as a child?"
     };
+
+    public static final String[] MEAL_CATEGORIES = {"Beef", "Breakfast", "Chicken",
+            "Dessert", "Goat", "Lamb", "Miscellaneous", "Pasta", "Pork", "Seafood",
+            "Side", "Starter", "Vegan", "Vegetarian"};
+
+    public static final String[] MEAL_AREAS = {"Algerian", "American", "Argentinian",
+            "Australian", "British", "Canadian", "Chinese", "Croatian", "Dutch", "Egyptian",
+            "Filipino", "French", "Greek", "Indian", "Irish", "Italian", "Jamaican", "Japanese",
+            "Kenyan", "Malaysian", "Mexican", "Moroccan", "Norwegian", "Polish", "Portuguese",
+            "Russian", "Russian", "Saudia Arabian", "Slovakian", "Spanish", "Syrian", "Thai",
+            "Tunisian", "Turkish", "Ukrainian", "Uruguayan", "Venezulan", "Vietnamese"};
 }
