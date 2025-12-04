@@ -38,6 +38,8 @@
                         <p:menu>
                             <p:menuitem value="Edit Profile" action="#{userController.prepareForEdit()}"
                                         ajax="false" icon="fas fa-edit"/>
+                            <p:menuitem value="Edit Notifications" outcome="/userNotifications/List"
+                                        icon="fas fa-bell"/>
                             <p:menuitem value="Change Photo" outcome="/userPhoto/ChangePhoto" icon="fas fa-camera"/>
                             <p:menuitem value="Change Password" outcome="/userPasswordChange/EnterUsername"
                                         icon="fas fa-key"/>
@@ -170,7 +172,7 @@
             </h:form>
         </c:if>
         <c:if test="#{userController.userIsSignedIn() == false}">
-            <div align="center"><h1>Cybercriminal Activity is Detected and Rejected!</h1></div>
+            <div align="center"><h1>Something went wrong!</h1></div>
         </c:if>
     </ui:define>
 </ui:composition>

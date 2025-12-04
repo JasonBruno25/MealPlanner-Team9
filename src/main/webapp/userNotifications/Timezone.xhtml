@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  - Created by Mikhail Schneide on 2025.12.4
+  - Copyright © 2025 Mikhail Schneide. All rights reserved.
+  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core">
+
+<ui:composition>
+    <p:dialog id="TimezoneDlg" header="Timezone Edit" widgetVar="TimezoneDialog"
+              modal="true" position="center" appendTo="@(body)" width="auto" height="auto"
+              showEffect="slide" hideEffect="fade" responsive="true" >
+        <h:form id="TimezoneForm" class="ui-datatable-data">
+            <h:panelGroup id="display">
+                <table border="0" align="center" cellpadding="5" cellspacing="0">
+                    <tbody>
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="Timezone" for="tz"/>
+                        </td>
+                        <td align="left" valign="middle" bgcolor="oldlace" width="100%">
+                            <p:selectOneMenu id="tz" value="#{userController.getSignedInUser().timezone}"
+                                             required="true" requiredMessage="Timezone is Required!">
+                                <f:selectItem itemLabel="Select Timezone" itemValue="" noSelectionOption="true"/>
+                                <f:selectItems value="#{userController.timezones}"/>
+                            </p:selectOneMenu>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </h:panelGroup>
+            <br/>
+            <br/>
+            <h:panelGroup>
+                <br/>
+                <div align="center">
+                    <!-- SAVE button -->
+                    <p:commandButton value="Save" icon="fas fa-save" styleClass="rounded-button"
+                                     ajax="false" actionListener="#{userController.updateAccount()}"
+                                     update="display,:ListForm:datalist,:growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
+                                     oncomplete="handleSubmit(args,'TimezoneDialog');"/>
+                    &nbsp;
+                    <!--
+                    CANCEL button: Call the cancel() method immediately without first rendering this Jakarta Faces page.
+                    The cancel() method will make the selected country object null and show the List page.
+                    -->
+                    <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                                     action="#{notificationController.cancel()}" ajax="false" immediate="true"
+                                     onclick="PF('TimezoneDialog').hide()"/>
+                </div>
+            </h:panelGroup>
+        </h:form>
+    </p:dialog>
+</ui:composition>
+</html>
