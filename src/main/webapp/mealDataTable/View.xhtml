@@ -28,7 +28,7 @@
         <h:form id="MealViewForm" class="ui-datatable-data">
             <div align="center">
                 <h:graphicImage
-                        value="#{mealController.selected.image_url}"
+                        value="#{mealController.selected.imageUrl}"
                         class="scalableImage"/>
                 <br/><br/>
                 <h:panelGroup id="display">
@@ -66,7 +66,7 @@
                                 <h:outputText value="Video:"/>
                             </td>
                             <td align="left" valign="middle" class="table-input-cell">
-                                <a href="#{mealController.selected.video_url}" target="_blank">
+                                <a href="#{mealController.selected.videoUrl}" target="_blank">
                                     <h:graphicImage url="#{resource['images:wwwIcon.png']}" width="30px"
                                                     class="smallImage"/></a>&nbsp;&nbsp;
                             </td>

@@ -72,7 +72,7 @@
                         ********************
                         -->
                         <p:column headerText="Image" style="width: 80px; text-align: center; vertical-align: top">
-                            <h:graphicImage value="#{aMeal.image_url}" height="100px"/>
+                            <h:graphicImage value="#{aMeal.imageUrl}" height="100px"/>
                         </p:column>
 
                         <!--
@@ -99,9 +99,9 @@
                         *     Video URL   *
                         *******************
                         -->
-                        <p:column headerText="Video" sortBy="#{aMeal.video_url}"
+                        <p:column headerText="Video" sortBy="#{aMeal.videoUrl}"
                                   style="width: 50px; text-align: right; vertical-align: top">
-                            <a href="#{aMeal.video_url}" target="_blank">
+                            <a href="#{aMeal.videoUrl}" target="_blank">
                                 <h:graphicImage url="#{resource['images:wwwIcon.png']}" width="30px"
                                                 class="smallImage"/>
                             </a>&nbsp;&nbsp;
