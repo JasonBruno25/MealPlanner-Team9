@@ -3,9 +3,11 @@
  * Copyright © 2025 Jayden Stanfield, Jason Bruno Terceros, and Osman Balci. All rights reserved.
  */
 package edu.vt.FacadeBeans;
+
 import edu.vt.EntityBeans.Meal;
 
 import java.util.List;
+
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -16,13 +18,13 @@ public class MealFacade extends AbstractFacade<Meal> {
     @PersistenceContext(unitName = "Meal-Team9PU")
     private EntityManager entityManager;
 
+    public MealFacade() {
+        super(Meal.class);
+    }
+
     @Override
     protected EntityManager getEntityManager() {
         return entityManager;
-    }
-
-    public MealFacade() {
-        super(Meal.class);
     }
 
     // Optional: convenience method similar to BusinessFacade.findByName()
