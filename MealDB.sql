@@ -46,6 +46,8 @@ CREATE TABLE Meal (
     video_url VARCHAR(512),
     ingredients VARCHAR(1024) NOT NULL,
     measures VARCHAR(1024) NOT NULL,
+    category VARCHAR(128) NOT NULL,
+    area VARCHAR(128) NOT NULL,
     user_id INT UNSIGNED NOT NULL,
     FOREIGN KEY (user_id) REFERENCES User(id) ON DELETE CASCADE
 );
