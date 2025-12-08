@@ -8,7 +8,7 @@
 Tables to be dropped must be listed in logical order based on dependency.
 UserFavorite and UserPhoto depend on User. Therefore, they must be dropped before User.
 */
-DROP TABLE IF EXISTS KrogerIngredient, Meal, UserNotificationSchedule, UserPhoto, User;
+DROP TABLE IF EXISTS KrogerIngredient, UserFavorite, Meal, UserNotificationSchedule, UserPhoto, User;
 
 CREATE TABLE User (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -51,6 +51,17 @@ CREATE TABLE Meal (
     user_id INT UNSIGNED NOT NULL,
     FOREIGN KEY (user_id) REFERENCES User(id) ON DELETE CASCADE
 );
+
+CREATE TABLE UserFavorite (
+    id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT NOT NULL,
+    user_id INT UNSIGNED NOT NULL,
+    meal_id INT UNSIGNED NOT NULL,
+    favorited_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uniq_user_meal (user_id, meal_id),
+    FOREIGN KEY (user_id) REFERENCES User(id) ON DELETE CASCADE,
+    FOREIGN KEY (meal_id) REFERENCES Meal(id) ON DELETE CASCADE
+);
+
 
 CREATE TABLE KrogerIngredient (
     id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT NOT NULL,
