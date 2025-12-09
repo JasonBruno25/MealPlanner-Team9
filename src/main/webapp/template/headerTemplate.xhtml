@@ -44,10 +44,10 @@
                 <td align="center" valign="middle">
                     <!-- Welcome the user if signed in -->
                     <c:if test="#{userController.userIsSignedIn() == true}">
-                        <span class="headerTitle">Hello, #{userController.signedInUser.firstName}</span>
+                        <span class="headerTitle">#{bundle.Greeting2}, #{userController.signedInUser.firstName}</span>
                     </c:if>
                     <c:if test="#{userController.userIsSignedIn() == false}">
-                        <span class="headerTitle">Hello, Guest</span>
+                        <span class="headerTitle">#{bundle.Greeting1}</span>
                     </c:if>
                 </td>
                 <!--
@@ -57,7 +57,7 @@
                 -->
                 <td align="right" valign="middle" style="width:100px;">
                     <div style="padding-right:10px">
-                        <p:commandButton id="dynaButton" value="Menu" type="button" icon="pi pi-bars"
+                        <p:commandButton id="dynaButton" value="#{bundle.Menu}" type="button" icon="pi pi-bars"
                                          styleClass="header-button"/>
                         <!--
                         *** PrimeFaces tieredMenu displays submenus in nested overlays ***
@@ -71,22 +71,22 @@
                                 }
                         -->
                         <p:tieredMenu overlay="true" trigger="dynaButton" my="left top" at="left bottom">
-                            <p:menuitem value="Home" outcome="/index" icon="fas fa-home"/>
-                            <p:menuitem value="Public Favorites" outcome="/mealDataTable/List" icon="fas fa-list"/>
+                            <p:menuitem value="#{bundle.Home}" outcome="/index" icon="fas fa-home"/>
+                            <p:menuitem value="#{bundle.PublicFavorites}" outcome="/mealDataTable/List" icon="fas fa-list"/>
 
-                            <p:submenu label="Search" icon="fas fa-search">
+                            <p:submenu label="#{bundle.Search}" icon="fas fa-search">
                                 <!-- Visible to everyone -->
-                                <p:menuitem value="Meal Database Search"
+                                <p:menuitem value="#{bundle.MealDatabaseSearch}"
                                             outcome="/databaseSearch/SearchMeal"
                                             icon="fas fa-database"/>
 
                                 <!-- Only visible when user is signed in -->
                                 <c:if test="#{userController.userIsSignedIn() == true}">
-                                    <p:menuitem value="Meal API Search"
+                                    <p:menuitem value="#{bundle.MealApiSearch}"
                                                 outcome="/apiSearch/MealApiSearch"
                                                 icon="fas fa-globe"/>
 
-                                    <p:menuitem value="Kroger Database Search"
+                                    <p:menuitem value="#{bundle.KrogerDatabaseSearch}"
                                                 outcome="/databaseSearch/SearchKroger"
                                                 icon="fas fa-shopping-cart"/>
                                 </c:if>
@@ -95,22 +95,22 @@
                             <!-- Menu Options IF a User is Signed In -->
                             <c:if test="#{userController.userIsSignedIn() == true}">
  
-                                <p:menuitem value="User Favorites" outcome="/userFavorites/List" icon="fas fa-heart"/>
+                                <p:menuitem value="#{bundle.UserFavorites}" outcome="/userFavorites/List" icon="fas fa-heart"/>
 
                                 <p:menuitem outcome="/userAccount/Profile">
                                     <p:graphicImage cache="false" styleClass="smallProfilePhoto"
                                                     value="#{userController.userPhoto()}"/>
-                                    &nbsp;My Account
+                                    &nbsp;#{bundle.MyAccount}
                                 </p:menuitem>
 
-                                <p:menuitem value="Sign Out" action="#{userController.logout()}"
+                                <p:menuitem value="#{bundle.SignOut}" action="#{userController.logout()}"
                                             icon="fas fa-sign-out-alt"/>
                             </c:if>
 
                             <!-- Menu Options IF No User is Signed In -->
                             <c:if test="#{userController.userIsSignedIn() == false}">
-                                <p:menuitem value="Sign In" outcome="/signIn/SignIn" icon="fas fa-sign-in-alt"/>
-                                <p:menuitem value="Create Account" outcome="/userAccount/CreateAccount"
+                                <p:menuitem value="#{bundle.SignIn}" outcome="/signIn/SignIn" icon="fas fa-sign-in-alt"/>
+                                <p:menuitem value="#{bundle.CreateAccount}" outcome="/userAccount/CreateAccount"
                                             icon="fas fa-user-plus"/>
                             </c:if>
                         </p:tieredMenu>

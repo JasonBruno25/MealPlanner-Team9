@@ -31,12 +31,12 @@ public final class Constants {
     //---------------
     // To run locally
     //---------------
-    public static final String PHOTOS_ABSOLUTE_PATH = "../DocRoot/MealPlannerUserPhotoStorage/";
+    // public static final String PHOTOS_ABSOLUTE_PATH = "../DocRoot/MealPlannerUserPhotoStorage/";
 
     //-----------------------------------------------------
     // Deploy
     //-----------------------------------------------------
-    // public static final String PHOTOS_ABSOLUTE_PATH = "/opt/wildfly/DocRoot/MealPlannerUserPhotoStorage/";
+    public static final String PHOTOS_ABSOLUTE_PATH = "/opt/wildfly/DocRoot/MealPlannerUserPhotoStorage/";
 
     //-----------------------------------------------------
     // Undertow example:
@@ -54,12 +54,12 @@ public final class Constants {
     //---------------
     // To run locally
     //---------------
-    public static final String PHOTOS_URI = "http://localhost:8080/mealplanneruserprofilephotos/";
+    // public static final String PHOTOS_URI = "http://localhost:8080/mealplanneruserprofilephotos/";
 
     //--------------------------------------------------------------------------------
     // Deploy
     //--------------------------------------------------------------------------------
-    // public static final String PHOTOS_URI = "https://wildfly.cs3754.licas.dev/mealplanneruserprofilephotos/";
+    public static final String PHOTOS_URI = "https://wildfly.cs3754.licas.dev/mealplanneruserprofilephotos/";
 
     /* 
     =============================================

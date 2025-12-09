@@ -11,7 +11,7 @@
       xmlns:f="jakarta.faces.core">
 
 <ui:composition>
-    <p:dialog id="TimezoneDlg" header="Timezone Edit" widgetVar="TimezoneDialog"
+    <p:dialog id="TimezoneDlg" header="#{bundle.ChangeTimezone}" widgetVar="TimezoneDialog"
               modal="true" position="center" appendTo="@(body)" width="auto" height="auto"
               showEffect="slide" hideEffect="fade" responsive="true" >
         <h:form id="TimezoneForm" class="ui-datatable-data">
@@ -20,12 +20,12 @@
                     <tbody>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                            <p:outputLabel value="Timezone" for="tz"/>
+                            <p:outputLabel value="#{bundle.Timezone}" for="tz"/>
                         </td>
                         <td align="left" valign="middle" bgcolor="oldlace" width="100%">
                             <p:selectOneMenu id="tz" value="#{notificationController.timezone}"
-                                             required="true" requiredMessage="Timezone is Required!">
-                                <f:selectItem itemLabel="Select Timezone" itemValue="" noSelectionOption="true"/>
+                                             required="true" requiredMessage="#{bundle.Timezone} is Required!">
+                                <f:selectItem itemLabel="#{bundle.SelectTimezone}" itemValue="" noSelectionOption="true"/>
                                 <f:selectItems value="#{notificationController.timezones}"/>
                             </p:selectOneMenu>
                         </td>
@@ -39,7 +39,7 @@
                 <br/>
                 <div align="center">
                     <!-- SAVE button -->
-                    <p:commandButton value="Save" icon="fas fa-save" styleClass="rounded-button"
+                    <p:commandButton value="#{bundle.Save}" icon="fas fa-save" styleClass="rounded-button"
                                      ajax="false" actionListener="#{userController.updateAccount()}"
                                      update="display,:ListForm:datalist,:growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
                                      oncomplete="handleSubmit(args,'TimezoneDialog');"/>
@@ -48,7 +48,7 @@
                     CANCEL button: Call the cancel() method immediately without first rendering this Jakarta Faces page.
                     The cancel() method will make the selected country object null and show the List page.
                     -->
-                    <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                    <p:commandButton value="#{bundle.Cancel}" icon="fas fa-ban" styleClass="ui-button-outlined"
                                      action="#{notificationController.cancel()}" ajax="false" immediate="true"
                                      onclick="PF('TimezoneDialog').hide()"/>
                 </div>

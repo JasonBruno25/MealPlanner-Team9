@@ -36,14 +36,14 @@
                     <br/>
                     <div style="padding-left: 15%">
                         <p:menu>
-                            <p:menuitem value="Edit Profile" action="#{userController.prepareForEdit()}"
+                            <p:menuitem value="#{bundle.EditProfile}" action="#{userController.prepareForEdit()}"
                                         ajax="false" icon="fas fa-edit"/>
-                            <p:menuitem value="Edit Notifications" outcome="/userNotifications/List"
+                            <p:menuitem value="#{bundle.EditNotifications}" outcome="/userNotifications/List"
                                         icon="fas fa-bell"/>
-                            <p:menuitem value="Change Photo" outcome="/userPhoto/ChangePhoto" icon="fas fa-camera"/>
-                            <p:menuitem value="Change Password" outcome="/userPasswordChange/EnterUsername"
+                            <p:menuitem value="#{bundle.ChangePhoto}" outcome="/userPhoto/ChangePhoto" icon="fas fa-camera"/>
+                            <p:menuitem value="#{bundle.ChangePassword}" outcome="/userPasswordChange/EnterUsername"
                                         icon="fas fa-key"/>
-                            <p:menuitem value="Delete Account" outcome="/userAccount/DeleteAccount"
+                            <p:menuitem value="#{bundle.DeleteAccount}" outcome="/userAccount/DeleteAccount"
                                         icon="fas fa-trash-alt"/>
                         </p:menu>
                     </div>
@@ -79,7 +79,7 @@
                         <tbody>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="First Name:"/>
+                                <h:outputText value="#{bundle.FirstName}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <h:outputText value="#{userController.signedInUser.firstName}"/>
@@ -87,7 +87,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Middle Name:"/>
+                                <h:outputText value="#{bundle.MiddleName}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <h:outputText value="#{userController.signedInUser.middleName}"/>
@@ -95,7 +95,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Last Name:"/>
+                                <h:outputText value="#{bundle.LastName}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <h:outputText value="#{userController.signedInUser.lastName}"/>
@@ -103,7 +103,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Address Line 1:"/>
+                                <h:outputText value="#{bundle.AddressLine1}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <h:outputText value="#{userController.signedInUser.address1}"/>
@@ -111,7 +111,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Address Line 2:"/>
+                                <h:outputText value="#{bundle.AddressLine2}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <h:outputText value="#{userController.signedInUser.address2}"/>
@@ -119,7 +119,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="City:"/>
+                                <h:outputText value="#{bundle.City}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <h:outputText value="#{userController.signedInUser.city}"/>
@@ -127,7 +127,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="State:"/>
+                                <h:outputText value="#{bundle.StateName}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <h:outputText value="#{userController.signedInUser.stateName}"/>
@@ -135,7 +135,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Zip Code"/>
+                                <h:outputText value="#{bundle.ZipCode}"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <h:outputText value="#{userController.signedInUser.zipcode}"/>
@@ -143,7 +143,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Email:"/>
+                                <h:outputText value="#{bundle.Email}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <h:outputText value="#{userController.signedInUser.email}"/>
@@ -151,7 +151,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Username:"/>
+                                <h:outputText value="#{bundle.Username}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <h:outputText value="#{userController.signedInUser.username}"/>
@@ -159,10 +159,10 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Account:"/>
+                                <h:outputText value="#{bundle.MyAccount}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
-                                <p:commandButton value="Settings" type="button" onclick="PF('sidebar').show()"
+                                <p:commandButton value="#{bundle.Settings}" type="button" onclick="PF('sidebar').show()"
                                                  icon="fas fa-cog" styleClass="ui-button-outlined"/>
                             </td>
                         </tr>
@@ -172,7 +172,7 @@
             </h:form>
         </c:if>
         <c:if test="#{userController.userIsSignedIn() == false}">
-            <div align="center"><h1>Something went wrong!</h1></div>
+            <div align="center"><h1>Something went wrong! Please sign in</h1></div>
         </c:if>
     </ui:define>
 </ui:composition>
