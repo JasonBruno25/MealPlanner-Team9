@@ -13,7 +13,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 @Entity
-@Table(name = "UserNotificationSchedule ")
+@Table(name = "UserNotificationSchedule")
 @NamedQueries({
         @NamedQuery(name = "UserNotificationSchedule.findByUserPrimaryKey", query = "SELECT p FROM UserNotificationSchedule p WHERE p.userId.id = :primaryKey")
         , @NamedQuery(name = "UserNotificationSchedule.findAll", query = "SELECT u FROM UserNotificationSchedule u")
