@@ -127,7 +127,7 @@ public class NotificationController implements Serializable {
      * Create new
      */
     public void create() {
-        persist(JsfUtil.PersistAction.CREATE, "New NotificationTask.java was Successfully Created!");
+        persist(JsfUtil.PersistAction.CREATE, "New Notification was Successfully Created!");
 
         if (!JsfUtil.isValidationFailed()) {
             // No Jakarta Faces validation error. The CREATE operation is successfully performed.
@@ -140,7 +140,7 @@ public class NotificationController implements Serializable {
      * UPDATE
      */
     public void update() {
-        persist(PersistAction.UPDATE, "NotificationTask.java was Successfully Updated!");
+        persist(PersistAction.UPDATE, "Notification was Successfully Updated!");
 
         if (!JsfUtil.isValidationFailed()) {
             // No Jakarta Faces validation error. The CREATE operation is successfully performed.
@@ -153,7 +153,7 @@ public class NotificationController implements Serializable {
      * Delete selected from database
      */
     public void destroy() {
-        persist(PersistAction.DELETE, "NotificationTask.java was Successfully Deleted!");
+        persist(PersistAction.DELETE, "Notification was Successfully Deleted!");
 
         if (!JsfUtil.isValidationFailed()) {
             // No Jakarta Faces validation error. The DELETE operation is successfully performed.
