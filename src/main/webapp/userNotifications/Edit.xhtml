@@ -11,16 +11,16 @@
       xmlns:f="jakarta.faces.core">
 
 <ui:composition>
-    <p:dialog id="CreateDlg" header="Create Notification" widgetVar="CreateDialog"
+    <p:dialog id="EditDlg" header="Edit Notification" widgetVar="EditDialog"
               modal="true" position="center" appendTo="@(body)" width="auto" height="auto"
               showEffect="slide" hideEffect="fade" responsive="true" >
-        <h:form id="CreateForm" class="ui-datatable-data">
+        <h:form id="EditForm" class="ui-datatable-data">
             <h:panelGroup id="display">
                 <table border="0" align="center" cellpadding="5" cellspacing="0">
                     <tbody>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                            <p:outputLabel value="Day" for="day"/>
+                            <p:outputLabel value="#{bundle.Day}" for="day"/>
                         </td>
                         <td align="left" valign="middle" bgcolor="oldlace" width="100%">
                             <p:selectOneMenu id="day" value="#{notificationController.selected.day}"
@@ -66,7 +66,7 @@
                     <p:commandButton value="Save" icon="fas fa-save" styleClass="rounded-button"
                                      ajax="false" actionListener="#{notificationController.create()}"
                                      update="display,:ListForm:datalist,:growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
-                                     oncomplete="handleSubmit(args,'CreateDialog');"/>
+                                     oncomplete="handleSubmit(args,'EditDialog');"/>
                     &nbsp;
                     <!--
                     CANCEL button: Call the cancel() method immediately without first rendering this Jakarta Faces page.
@@ -74,7 +74,7 @@
                     -->
                     <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
                                      action="#{notificationController.cancel()}" ajax="false" immediate="true"
-                                     onclick="PF('CreateDialog').hide()"/>
+                                     onclick="PF('EditDialog').hide()"/>
                 </div>
             </h:panelGroup>
         </h:form>

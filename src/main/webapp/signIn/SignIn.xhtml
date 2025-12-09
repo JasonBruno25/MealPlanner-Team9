@@ -14,13 +14,13 @@
 <ui:composition template="/template/siteTemplate.xhtml">
     <ui:define name="title">
         <!-- Set the page title -->
-        <h:outputText value="Sign In"/>
+        <h:outputText value="#{bundle.SignIn}"/>
     </ui:define>
 
     <!-- Create the content for this page below -->
     <ui:define name="editableContent">
         <div align="center">
-            <h1>Sign In</h1>
+            <h1>#{bundle.SignIn}</h1>
             <br/>
             <h:form>
                 <!--
@@ -32,21 +32,21 @@
                     <tbody>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                            <p:outputLabel value="Username:" for="username"/>
+                            <p:outputLabel value="#{bundle.Username}:" for="username"/>
                         </td>
                         <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                             <p:inputText id="username" value="#{loginManager.username}" style="width: 290px"
-                                         required="true" requiredMessage="Username is required.">
+                                         required="true" requiredMessage="#{bundle.Username} is required.">
                             </p:inputText>
                         </td>
                     </tr>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                            <p:outputLabel value="Password:" for="password"/>
+                            <p:outputLabel value="#{bundle.Password}:" for="password"/>
                         </td>
                         <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                             <p:password id="password" value="#{loginManager.password}" style="width: 290px"
-                                        required="true" requiredMessage="Username is required.">
+                                        required="true" requiredMessage="#{bundle.Password} is required.">
                             </p:password>
                         </td>
                     </tr>
@@ -71,13 +71,13 @@
                 ==========================
                 -->
                 <p:menubar>
-                    <p:menuitem value="Sign In" action="#{loginManager.loginUser()}" ajax="false"
+                    <p:menuitem value="#{bundle.SignIn}" action="#{loginManager.loginUser()}" ajax="false"
                                 icon="fas fa-sign-in-alt"/>
-                    <p:menuitem value="Create Account" outcome="/userAccount/CreateAccount" icon="fas fa-user-plus"/>
-                    <p:menuitem value="Forgot Password" outcome="/userPasswordChange/EnterUsername" icon="fas fa-key"/>
-                    <p:menuitem value="Recover Your Account" outcome="/userAccountRecovery/RecoverAccount"
+                    <p:menuitem value="#{bundle.CreateAccount}" outcome="/userAccount/CreateAccount" icon="fas fa-user-plus"/>
+                    <p:menuitem value="#{bundle.ForgotPassword}" outcome="/userPasswordChange/EnterUsername" icon="fas fa-key"/>
+                    <p:menuitem value="#{bundle.RecoverAccount}" outcome="/userAccountRecovery/RecoverAccount"
                                 icon="fas fa-retweet"/>
-                    <p:menuitem value="Cancel" outcome="/index" icon="fas fa-ban"/>
+                    <p:menuitem value="#{bundle.Cancel}" outcome="/index" icon="fas fa-ban"/>
                 </p:menubar>
             </h:form>
         </div>
