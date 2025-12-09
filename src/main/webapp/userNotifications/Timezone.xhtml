@@ -23,10 +23,10 @@
                             <p:outputLabel value="Timezone" for="tz"/>
                         </td>
                         <td align="left" valign="middle" bgcolor="oldlace" width="100%">
-                            <p:selectOneMenu id="tz" value="#{userController.getSignedInUser().timezone}"
+                            <p:selectOneMenu id="tz" value="#{notificationController.timezone}"
                                              required="true" requiredMessage="Timezone is Required!">
                                 <f:selectItem itemLabel="Select Timezone" itemValue="" noSelectionOption="true"/>
-                                <f:selectItems value="#{userController.timezones}"/>
+                                <f:selectItems value="#{notificationController.timezones}"/>
                             </p:selectOneMenu>
                         </td>
                     </tr>

@@ -38,8 +38,13 @@ public class UserNotificationSchedule implements Serializable {
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
-    @Column(name = "days")
-    private String days;
+    @Column(name = "day")
+    private String day;
+
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "minute")
+    private Integer minute;
 
     // user_id INT UNSIGNED NOT NULL,
     @JoinColumn(name = "user_id", referencedColumnName = "id")
@@ -68,12 +73,20 @@ public class UserNotificationSchedule implements Serializable {
         this.hour = hour;
     }
 
-    public String getDays() {
-        return days;
+    public String getDay() {
+        return day;
     }
 
-    public void setDays(String days) {
-        this.days = days;
+    public void setDay(String day) {
+        this.day = day;
+    }
+
+    public Integer getMinute() {
+        return minute;
+    }
+
+    public void setMinute(Integer minute) {
+        this.minute = minute;
     }
 
     public User getUserId() {

@@ -7,33 +7,27 @@ package edu.vt.controllers;
 
 import edu.vt.EntityBeans.User;
 import edu.vt.EntityBeans.UserNotificationSchedule;
-import edu.vt.EntityBeans.UserPhoto;
 import edu.vt.FacadeBeans.UserFacade;
 import edu.vt.FacadeBeans.UserNotificationScheduleFacade;
-import edu.vt.FacadeBeans.UserPhotoFacade;
 import edu.vt.controllers.util.JsfUtil;
 import edu.vt.controllers.util.JsfUtil.PersistAction;
 import edu.vt.globals.Constants;
-import edu.vt.globals.Methods;
-import edu.vt.globals.Password;
 
 import java.io.Serializable;
-import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 
+import edu.vt.services.NotificationSchedulerService;
 import jakarta.ejb.EJB;
 import jakarta.ejb.EJBException;
-import java.io.IOException;
 
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.enterprise.context.SessionScoped;
-import jakarta.faces.context.ExternalContext;
 import jakarta.faces.context.FacesContext;
 
 
@@ -43,10 +37,22 @@ public class NotificationController implements Serializable {
     private List<UserNotificationSchedule> scheduleList;
     private UserNotificationSchedule selected;
 
+    private String timezone;
+
     private static final String[] dayNames = Constants.SHORT_DAY_NAMES;
+    private static final List<String> timezones = ZoneId.getAvailableZoneIds().stream().sorted().toList();
 
     @EJB
     private UserNotificationScheduleFacade userNotificationScheduleFacade;
+
+    @EJB
+    private UserFacade userFacade;
+
+    @Inject
+    NotificationSchedulerService notificationSchedulerService;
+
+    @Inject
+    UserController userController;
 
     public void unselect() {
         this.selected = null;
@@ -79,6 +85,29 @@ public class NotificationController implements Serializable {
         return dayNames;
     }
 
+    public List<String> getTimezones() {
+        return timezones;
+    }
+
+    public String getTimezone() {
+        if (timezone == null) {
+            timezone = userController.getSignedInUser().getTimezone();
+        }
+
+        return timezone;
+    }
+
+    public void setTimezone(String timezone) {
+        this.timezone = timezone;
+
+        // Update the timezone for the user
+        userController.getSignedInUser().setTimezone(timezone);
+        userFacade.edit(userController.getSignedInUser());
+
+        // Update all the user's requests to their new timezone
+        notificationSchedulerService.updateTimezone(userController.getSignedInUser().getId());
+    }
+
     public void prepareCreate() {
         selected = new UserNotificationSchedule();
 
@@ -98,7 +127,7 @@ public class NotificationController implements Serializable {
      * Create new
      */
     public void create() {
-        persist(JsfUtil.PersistAction.CREATE, "New Notification was Successfully Created!");
+        persist(JsfUtil.PersistAction.CREATE, "New NotificationTask.java was Successfully Created!");
 
         if (!JsfUtil.isValidationFailed()) {
             // No Jakarta Faces validation error. The CREATE operation is successfully performed.
@@ -111,7 +140,7 @@ public class NotificationController implements Serializable {
      * UPDATE
      */
     public void update() {
-        persist(PersistAction.UPDATE, "Notification was Successfully Updated!");
+        persist(PersistAction.UPDATE, "NotificationTask.java was Successfully Updated!");
 
         if (!JsfUtil.isValidationFailed()) {
             // No Jakarta Faces validation error. The CREATE operation is successfully performed.
@@ -124,7 +153,7 @@ public class NotificationController implements Serializable {
      * Delete selected from database
      */
     public void destroy() {
-        persist(PersistAction.DELETE, "Notification was Successfully Deleted!");
+        persist(PersistAction.DELETE, "NotificationTask.java was Successfully Deleted!");
 
         if (!JsfUtil.isValidationFailed()) {
             // No Jakarta Faces validation error. The DELETE operation is successfully performed.
@@ -150,7 +179,7 @@ public class NotificationController implements Serializable {
                      object in the database regardless of whether the object is a newly
                      created object (CREATE) or an edited (updated) object (EDIT or UPDATE).
                      */
-                    userNotificationScheduleFacade.edit(selected);
+                    notificationSchedulerService.scheduleTask(userNotificationScheduleFacade.edit(selected));
                 } else {
                     /*
                      -----------------------------------------
@@ -160,6 +189,7 @@ public class NotificationController implements Serializable {
                      object in the database.
                      */
                     userNotificationScheduleFacade.remove(selected);
+                    notificationSchedulerService.cancelTask(selected.getId());
                 }
                 JsfUtil.addSuccessMessage(successMessage);
             } catch (EJBException ex) {

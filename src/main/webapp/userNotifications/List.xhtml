@@ -48,8 +48,8 @@
                                  rowsPerPageTemplate="5,10,20,30,50,70,90"
                                  emptyMessage="No notifications schedules found!" >
 
-                        <p:ajax event="rowSelect"   update="timezoneButton createButton editButton deleteButton"/>
-                        <p:ajax event="rowUnselect" update="timezoneButton createButton editButton deleteButton"/>
+                        <p:ajax event="rowSelect"   update="timezoneButton createButton editButton deleteButton backButton"/>
+                        <p:ajax event="rowUnselect" update="timezoneButton createButton editButton deleteButton backButton"/>
 
                         <!--
                         *************************
@@ -65,18 +65,27 @@
                         ********************
                         ********************
                         -->
-                        <p:column headerText="Day" sortBy="#{element.days}"
+                        <p:column headerText="Day" sortBy="#{element.day}"
                                   style="vertical-align: top">
-                            <h:outputText value="#{element.days}"/>
+                            <h:outputText value="#{element.day}"/>
                         </p:column>
 
                         <!--
                         ********************
                         ********************
                         -->
-                        <p:column headerText="Hour (24hr)" sortBy="#{element.hour }"
+                        <p:column headerText="Hour (24hr)" sortBy="#{element.hour}"
                                   style="vertical-align: top">
                             <h:outputText value="#{element.hour}"/>
+                        </p:column>
+
+                        <!--
+                        ********************
+                        ********************
+                        -->
+                        <p:column headerText="Minute" sortBy="#{element.minute}"
+                                  style="vertical-align: top">
+                            <h:outputText value="#{element.minute}"/>
                         </p:column>
 
                         <!--
@@ -110,8 +119,12 @@
                                                  disabled="#{empty notificationController.selected}">
 
                                     <p:confirm header="Deletion Confirmation"
-                                               message="Are you sure you want to permanently delete the selected notification #{notificationController.selected.days} #{notificationController.selected.hour} from the database?"/>
+                                               message="Are you sure you want to permanently delete the selected notification #{notificationController.selected.day} #{notificationController.selected.hour}:#{notificationController.selected.minute} from the database?"/>
                                 </p:commandButton>
+                                &nbsp;
+
+                                <p:button id="backButton" icon="fas fa-arrow-left" styleClass="ui-button-outlined"
+                                          outcome="/userAccount/Profile" value="Go Back"/>
                                 &nbsp;
 
                                 <p:confirmDialog id="confirmDialogBox" global="true" showEffect="fade" hideEffect="fade" responsive="true" width="350"
