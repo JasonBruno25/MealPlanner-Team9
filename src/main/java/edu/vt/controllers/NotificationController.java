@@ -122,11 +122,15 @@ public class NotificationController implements Serializable {
         return "/userNotifications/List?faces-redirect=true";
     }
 
-
     /**
      * Create new
      */
     public void create() {
+        if (userNotificationScheduleFacade.alreadyExists(selected.getDay(), selected.getHour(), selected.getMinute(), userController.getSignedInUser())) {
+            JsfUtil.addErrorMessage("Notification already exists!");
+            return;
+        }
+
         persist(JsfUtil.PersistAction.CREATE, "New Notification was Successfully Created!");
 
         if (!JsfUtil.isValidationFailed()) {

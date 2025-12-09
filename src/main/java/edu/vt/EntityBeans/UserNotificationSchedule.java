@@ -18,6 +18,7 @@ import jakarta.validation.constraints.Size;
         @NamedQuery(name = "UserNotificationSchedule.findByUserPrimaryKey", query = "SELECT p FROM UserNotificationSchedule p WHERE p.userId.id = :primaryKey")
         , @NamedQuery(name = "UserNotificationSchedule.findAll", query = "SELECT u FROM UserNotificationSchedule u")
         , @NamedQuery(name = "UserNotificationSchedule.findById", query = "SELECT u FROM UserNotificationSchedule u WHERE u.id = :id")
+        , @NamedQuery(name = "UserNotificationSchedule.findExact", query = "SELECT u FROM UserNotificationSchedule u WHERE u.day = :day AND u.hour = :hour AND u.minute = :minute AND u.userId = :userId")
 })
 public class UserNotificationSchedule implements Serializable {
     @Serial

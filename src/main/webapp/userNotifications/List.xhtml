@@ -33,7 +33,7 @@
 
         <div align="center">
             <h:form id="ListForm">
-                <p:panel header="Notification Schedule">
+                <p:panel header="Notification Schedule (#{notificationController.timezone})">
                     <p:dataTable id="datalist"
                                  value="#{notificationController.scheduleList}"
                                  var="element"
