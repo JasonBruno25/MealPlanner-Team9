@@ -288,6 +288,8 @@ public class MealApiController implements Serializable {
         favorite.setVideoUrl(selected.getVideoUrl());
         favorite.setIngredients(selected.getIngredients());
         favorite.setMeasures(selected.getMeasures());
+        favorite.setCategory(selected.getCategory());
+        favorite.setArea(selected.getArea());
         favorite.setUserId(userId);
 
         try {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!--
-  - Created by Jayden Stanfield and Osman Balci on 2025.11.04
+  - Created by Jayden Stanfield and Osman Balci on 2025.12.02
   - Copyright © 2025 Osman Balci. All rights reserved.
   -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
@@ -15,148 +15,83 @@
     <!--
     ==========================================================
     |  Clicking the VIEW button displays this Dialog window  |
-    |  for the user to view the selected business's data.   |
+    |  for the user to view the selected meal's data.        |
     ==========================================================
-    height="400" makes the dialog window to be vertically scrollable
-    width="50%" and responsive="true" make the dialog window horizontally responsive
+    height="400" makes the dialog vertically scrollable
+    width="50%" and responsive="true" make the dialog horizontally responsive
     class="scalableImage" makes the displayed image responsive
     -->
-    <p:dialog id="BusinessViewDlg" header="View Business" widgetVar="BusinessViewDialog"
+    <p:dialog id="MealViewDlg2" header="View Meal" widgetVar="MealViewDialog2"
               modal="true" position="center" appendTo="@(body)" width="50%" height="400"
               showEffect="slide" hideEffect="fade" responsive="true">
 
-        <h:form id="BusinessViewForm" class="ui-datatable-data">
+        <h:form id="MealViewForm" class="ui-datatable-data">
             <div align="center">
                 <h:graphicImage
-                        value="#{businessController.selected.image_url}"
+                        value="#{mealController.selected.imageUrl}"
                         class="scalableImage"/>
                 <br/><br/>
                 <h:panelGroup id="display">
                     <table border="1" align="center" cellpadding="5" cellspacing="0">
                         <tbody>
                         <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                                 <p:outputLabel value="Name:"/>
                             </td>
-                            <td align="left" valign="middle"  bgcolor="oldlace">
-                                <h:outputText value="#{businessController.selected.name}"/>
+                            <td align="left" valign="middle" class="table-input-cell">
+                                <h:outputText value="#{mealController.selected.name}"/>
                             </td>
                         </tr>
+
                         <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Rating:"/>
+                            <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
+                                <h:outputText value="Ingredients:"/>
                             </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
-                                <h:outputText value="#{businessController.selected.rating}"/>
+                            <td align="left" valign="middle" class="table-input-cell">
+                                <h:outputText value="#{mealController.selected.ingredients}"/>
                             </td>
                         </tr>
+
                         <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Review Count:"/>
+                            <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
+                                <h:outputText value="Measurements:"/>
                             </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
-                                <h:outputText value="#{businessController.selected.review_count}"/>
+                            <td align="left" valign="middle" class="table-input-cell">
+                                <h:outputText value="#{mealController.selected.measures}"/>
                             </td>
                         </tr>
+
                         <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Phone:"/>
+                            <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
+                                <h:outputText value="Video:"/>
                             </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
-                                <h:outputText value="#{businessController.selected.phone}"/>
+                            <td align="left" valign="middle" class="table-input-cell">
+                                <a href="#{mealController.selected.videoUrl}" target="_blank">
+                                    <h:graphicImage url="#{resource['images:wwwIcon.png']}" width="30px"
+                                                    class="smallImage"/></a>&nbsp;&nbsp;
                             </td>
                         </tr>
+
                         <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Website:"/>
+                            <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
+                                <h:outputText value="User Id:"/>
                             </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
-                                <a href="#{businessController.selected.website_url}" target="_blank">
-                                    <h:graphicImage url="#{resource['images:wwwIcon.png']}" width="30px" class="smallImage"/></a>&nbsp;&nbsp;
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Address 1:"/>
-                            </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
-                                <h:outputText value="#{businessController.selected.address1}"/>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Address 2:"/>
-                            </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
-                                <h:outputText value="#{businessController.selected.address2}"/>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Address 3:"/>
-                            </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
-                                <h:outputText value="#{businessController.selected.address3}"/>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="City:"/>
-                            </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
-                                <h:outputText value="#{businessController.selected.city}"/>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="State:"/>
-                            </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
-                                <h:outputText value="#{businessController.selected.state}"/>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Zip Code:"/>
-                            </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
-                                <h:outputText value="#{businessController.selected.zip_code}"/>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Country:"/>
-                            </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
-                                <h:outputText value="#{businessController.selected.country}"/>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Latitude:"/>
-                            </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
-                                <h:outputText value="#{businessController.selected.latitude}"/>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Longitude:"/>
-                            </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
-                                <h:outputText value="#{businessController.selected.longitude}"/>
+                            <td align="left" valign="middle" class="table-input-cell">
+                                <h:outputText value="#{mealController.selected.userId}"/>
                             </td>
                         </tr>
                         </tbody>
                     </table>
                 </h:panelGroup>
             </div>
+
             <br/><br/>
+
             <h:panelGroup>
                 <div align="center">
                     <!-- CLOSE button -->
                     <p:commandButton value="Close" icon="fas fa-window-close" styleClass="ui-button-outlined"
-                                     onclick="PF('BusinessViewDialog').hide()"/>
+                                     onclick="PF('MealViewDialog').hide()"/>
                 </div>
             </h:panelGroup>
         </h:form>

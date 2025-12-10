@@ -170,6 +170,20 @@ public class MealController implements Serializable {
         return favorites;
     }
 
+    public String toEmbedUrl(String url) {
+        if (url == null) {
+            return "";
+        }
+
+        int startIndex = url.indexOf("v=");
+        if (startIndex == -1) {
+            return "";
+        }
+        startIndex += 2;
+
+        return "https://www.youtube.com/embed/" + url.substring(startIndex);
+    }
+
 
     /*
     ================
