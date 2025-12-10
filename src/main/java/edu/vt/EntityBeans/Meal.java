@@ -56,12 +56,12 @@ public class Meal implements Serializable {
     private String name;
 
     @Basic(optional = false)
-    @Size(max = 512)
+    @Size(max = 2048)
     @Column(name = "image_url")
     private String imageUrl;
 
     @Basic(optional = false)
-    @Size(max = 512)
+    @Size(max = 2048)
     @Column(name = "video_url")
     private String videoUrl;
 

@@ -48,9 +48,9 @@
                                  emptyMessage="You have no favorite meals yet.">
 
                         <p:ajax event="rowSelect"
-                                update="viewButton deleteButton playButton groceryButton addPublicFavButton"/>
+                                update="createButton viewButton editButton deleteButton playButton groceryButton addPublicFavButton"/>
                         <p:ajax event="rowUnselect"
-                                update="viewButton deleteButton playButton groceryButton addPublicFavButton"/>
+                                update="createButton viewButton editButton deleteButton playButton groceryButton addPublicFavButton"/>
 
                         <f:facet name="header">
                             <div align="center">
@@ -118,10 +118,24 @@
 
                         <f:facet name="footer">
                             <div align="center">
+                                <!-- CREATE button -->
+                                <p:commandButton id="createButton" value="Create" icon="fas fa-plus"
+                                                 styleClass="rounded-button"
+                                                 actionListener="#{mealController.prepareCreate}"
+                                                 update=":MealCreateDlg" oncomplete="PF('MealCreateDialog').show()"/>
+                                &nbsp;
+
                                 <!-- VIEW button -->
                                 <p:commandButton id="viewButton" value="View" icon="fas fa-eye"
                                                  styleClass="rounded-button" update=":MealViewDlg2"
                                                  oncomplete="PF('MealViewDialog2').show()"
+                                                 disabled="#{empty mealController.selected}"/>
+                                &nbsp;
+
+                                <!-- EDIT button -->
+                                <p:commandButton id="editButton" value="Edit" icon="fas fa-edit"
+                                                 styleClass="rounded-button" update=":MealEditDlg"
+                                                 oncomplete="PF('MealEditDialog').show()"
                                                  disabled="#{empty mealController.selected}"/>
                                 &nbsp;
 
@@ -184,7 +198,9 @@
         </div>
 
         <!-- YouTube dialog still included -->
+        <ui:include src="/userFavorites/Create.xhtml"/>
         <ui:include src="/userFavorites/View.xhtml"/>
+        <ui:include src="/userFavorites/Edit.xhtml"/>
         <ui:include src="/userFavorites/userFavoritesYoutubePlayer.xhtml"/>
 
     </ui:define>

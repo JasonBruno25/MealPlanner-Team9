@@ -18,7 +18,7 @@ import jakarta.transaction.Transactional;
 
 @Dependent
 public class NotificationTask implements Runnable {
-    private static final String bodyTemplate = "<h1>%s</h1><hr/><h2>Area</h2><p>%s</p><hr/><h2>Category</h2><p>%s</p><hr/><img src=\"%s\" alt=\"Picture of meal.\"/><hr/><h2>Ingredients</h2><p>%s</p><hr/><h2>Instructions</h2><p>%s</p>";
+    private static final String bodyTemplate = "<h1>%s</h1><hr/><h2>Area</h2><p>%s</p><hr/><h2>Category</h2><p>%s</p><hr/><img src=\"%s\" alt=\"Picture of meal.\"/><hr/><h2>Ingredients</h2><p>%s</p><hr/><h2>Instructions</h2><p>%s</p>%s";
 
     private Integer userId;
     private Integer scheduleId;
@@ -62,6 +62,12 @@ public class NotificationTask implements Runnable {
 
             String[] ingredients = meal.getIngredients().split(", ");
             String[] measures = meal.getMeasures().split(", ");
+            
+            String videoLink = "";
+            
+            if (meal.getVideoUrl() != null) {
+                videoLink = "<hr/><h2><a href=\"" + meal.getVideoUrl() + "\">YouTube Tutorial: " + meal.getVideoUrl() + "</a></h2>";
+            }
 
             StringBuilder sb = new StringBuilder();
             for (int i = 0; i < ingredients.length && i < measures.length; i++) {
@@ -76,7 +82,7 @@ public class NotificationTask implements Runnable {
 
             // Send email
             String userEmail = user.getEmail();
-            String finalBody = String.format(bodyTemplate, meal.getName(), meal.getArea(), meal.getCategory(), meal.getImageUrl(), mealIngredientsAndMeasures, meal.getInstructions());
+            String finalBody = String.format(bodyTemplate, meal.getName(), meal.getArea(), meal.getCategory(), meal.getImageUrl(), mealIngredientsAndMeasures, meal.getInstructions(), videoLink);
             emailService.sendEmail(userEmail, "Your CloudMeal Pick!", finalBody);
 
             System.out.println("Reminder sent for user " + userId + " at email " + userEmail);

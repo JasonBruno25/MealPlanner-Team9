@@ -73,4 +73,6 @@ CREATE TABLE UserNotificationSchedule (
     FOREIGN KEY (user_id) REFERENCES User(id) ON DELETE CASCADE
 );
 
+/* Create public user */
 INSERT INTO `User` VALUES (0,'public','','','','','','','','','','','','',0,'',NULL,'Etc/Utc');
+UPDATE User SET id=0 WHERE username='public';

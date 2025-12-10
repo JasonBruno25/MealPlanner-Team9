@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  - Created by Jayden Stanfield and Osman Balci on 2025.12.02
+  - Copyright © 2025 Osman Balci. All rights reserved.
+  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core">
+
+<ui:composition>
+    <!--
+    ==========================================================
+    |  Clicking the EDIT button displays this Dialog window  |
+    |  for the user to update the selected meal's data.      |
+    ==========================================================
+    -->
+    <p:dialog id="MealEditDlg" header="Edit Meal" widgetVar="MealEditDialog"
+              modal="true" position="center" appendTo="@(body)" width="50%" height="400"
+              showEffect="slide" hideEffect="fade" responsive="true">
+
+        <h:form id="MealEditForm" class="ui-datatable-data">
+            <h:panelGroup id="display">
+                <table border="0" align="center" cellpadding="5" cellspacing="0">
+                    <tbody>
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
+                            <p:outputLabel value="Name:" for="name"/>
+                        </td>
+                        <td align="left" valign="middle" class="table-input-cell">
+                            <p:inputText id="name" value="#{mealController.selected.name}" style="width:100%"
+                                         required="true" requiredMessage="Meal name is required!"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
+                            <p:outputLabel value="Area:" for="area"/>
+                        </td>
+                        <td align="left" valign="middle" class="table-input-cell">
+                            <p:inputTextarea id="area" value="#{mealController.selected.area}"
+                                             style="width:100%" rows="4"
+                                             required="true" requiredMessage="Area is required!"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
+                            <p:outputLabel value="Category:" for="category"/>
+                        </td>
+                        <td align="left" valign="middle" class="table-input-cell">
+                            <p:inputTextarea id="category" value="#{mealController.selected.category}"
+                                             style="width:100%" rows="4"
+                                             required="true" requiredMessage="Category is required!"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
+                            <p:outputLabel value="Image URL:" for="imageUrl"/>
+                        </td>
+                        <td align="left" valign="middle" class="table-input-cell">
+                            <p:inputText id="imageUrl" value="#{mealController.selected.imageUrl}" style="width:100%"
+                                         required="true" requiredMessage="Image URL is required!"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
+                            <p:outputLabel value="Video URL:" for="videoUrl"/>
+                        </td>
+                        <td align="left" valign="middle" class="table-input-cell">
+                            <p:inputText id="videoUrl" value="#{mealController.selected.videoUrl}"
+                                         style="width:100%"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
+                            <p:outputLabel value="Ingredients:" for="ingredients"/>
+                        </td>
+                        <td align="left" valign="middle" class="table-input-cell">
+                            <p:inputTextarea id="ingredients" value="#{mealController.selected.ingredients}"
+                                             style="width:100%" rows="4"
+                                             required="true" requiredMessage="Ingredients are required!"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
+                            <p:outputLabel value="Measurements:" for="measures"/>
+                        </td>
+                        <td align="left" valign="middle" class="table-input-cell">
+                            <p:inputTextarea id="measures" value="#{mealController.selected.measures}"
+                                             style="width:100%" rows="4"
+                                             required="true" requiredMessage="Measurements are required!"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
+                            <p:outputLabel value="Instructions:" for="instructions"/>
+                        </td>
+                        <td align="left" valign="middle" class="table-input-cell">
+                            <p:inputTextarea id="instructions" value="#{mealController.selected.instructions}"
+                                             style="width:100%" rows="4"
+                                             required="true" requiredMessage="Instructions are required!"/>
+                        </td>
+                    </tr>
+
+                    </tbody>
+                </table>
+            </h:panelGroup>
+
+            <br/><br/>
+
+            <h:panelGroup>
+                <div align="center">
+                    <!-- SAVE button -->
+                    <p:commandButton value="Save" icon="fas fa-save" styleClass="rounded-button"
+                                     ajax="false" actionListener="#{mealController.update}"
+                                     update="display,:MealListForm:datalist,:growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
+                                     oncomplete="handleSubmit(args, 'MealEditDialog');"/>
+                    &nbsp;
+                    <!-- CANCEL button -->
+                    <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                                     immediate="true" onclick="PF('MealEditDialog').hide()"/>
+                </div>
+            </h:panelGroup>
+        </h:form>
+    </p:dialog>
+</ui:composition>
+</html>

@@ -21,7 +21,6 @@ import edu.vt.FacadeBeans.KrogerIngredientFacade;
 import java.io.Serializable;
 import java.util.Comparator;
 import java.util.List;
-import java.util.concurrent.ConcurrentSkipListMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -33,9 +32,6 @@ import java.util.ArrayList;
 @Named("mealController")
 @SessionScoped
 public class MealController implements Serializable {
-
-    private static final int GUEST_USER_ID = 2; //user: Guest123 password: Guest123!
-
     /*
     ===============================
     Instance Variables (Properties)
@@ -211,9 +207,6 @@ public class MealController implements Serializable {
 
     public void prepareCreate() {
         selected = new Meal();
-        selected.setInstructions("lorem ipsum");
-        selected.setCategory("afdgdhgfjghkhjk");
-        selected.setArea("Earth");
         listOfKrogerIngredients = null;
     }
 
@@ -224,11 +217,23 @@ public class MealController implements Serializable {
             // Real user signed in
             uid = userController.getSignedInUser().getId();
         } else {
-            // No user signed in → use Guest (id = 2)
-            uid = GUEST_USER_ID;
+            // No user signed in → use public
+            uid = Constants.PUBLIC_USER_ID;
         }
 
         selected.setUserId(uid);
+
+        Methods.preserveMessages();
+        persist(PersistAction.CREATE, "New meal is successfully created!");
+        if (!JsfUtil.isValidationFailed()) {
+            selected = null;
+            listOfPublicMeals = null;
+            listOfKrogerIngredients = null;
+        }
+    }
+
+    public void createPublic() {
+        selected.setUserId(Constants.PUBLIC_USER_ID);
 
         Methods.preserveMessages();
         persist(PersistAction.CREATE, "New meal is successfully created!");
@@ -397,7 +402,7 @@ public class MealController implements Serializable {
         if (userController != null && userController.getSignedInUser() != null) {
             userId = userController.getSignedInUser().getId();
         } else {
-            userId = GUEST_USER_ID;
+            userId = Constants.PUBLIC_USER_ID;
         }
 
         Meal favorite = new Meal();

@@ -43,6 +43,28 @@
                     </tr>
 
                     <tr>
+                        <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
+                            <p:outputLabel value="Area:" for="area"/>
+                        </td>
+                        <td align="left" valign="middle" class="table-input-cell">
+                            <p:inputTextarea id="area" value="#{mealController.selected.area}"
+                                             style="width:100%" rows="4"
+                                             required="true" requiredMessage="Area is required!"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
+                            <p:outputLabel value="Category:" for="category"/>
+                        </td>
+                        <td align="left" valign="middle" class="table-input-cell">
+                            <p:inputTextarea id="category" value="#{mealController.selected.category}"
+                                             style="width:100%" rows="4"
+                                             required="true" requiredMessage="Category is required!"/>
+                        </td>
+                    </tr>
+
+                    <tr>
                         <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                             <p:outputLabel value="Image URL:" for="imageUrl"/>
                         </td>
@@ -83,6 +105,17 @@
                                              required="true" requiredMessage="Measurements are required!"/>
                         </td>
                     </tr>
+
+                    <tr>
+                        <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
+                            <p:outputLabel value="Instructions:" for="instructions"/>
+                        </td>
+                        <td align="left" valign="middle" class="table-input-cell">
+                            <p:inputTextarea id="instructions" value="#{mealController.selected.instructions}"
+                                             style="width:100%" rows="4"
+                                             required="true" requiredMessage="Instructions are required!"/>
+                        </td>
+                    </tr>
                     </tbody>
                 </table>
             </h:panelGroup>
@@ -93,7 +126,7 @@
                 <div align="center">
                     <!-- SAVE button -->
                     <p:commandButton value="Save" icon="fas fa-save" styleClass="rounded-button"
-                                     ajax="false" actionListener="#{mealController.create}"
+                                     ajax="false" actionListener="#{mealController.createPublic}"
                                      update="display,:MealListForm:datalist,:growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
                                      oncomplete="handleSubmit(args,'MealCreateDialog');"/>
                     &nbsp;
