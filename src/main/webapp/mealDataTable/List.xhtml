@@ -31,9 +31,17 @@
         <div align="center">
             <h:form id="MealListForm">
                 <p:panel header="List of Meals">
-                    <p:dataTable id="datalist" value="#{mealController.listOfMeals}" var="aMeal"
-                                 widgetVar="mealDataTable" selectionMode="single" selection="#{mealController.selected}"
-                                 reflow="true" showGridlines="true" paginator="true" rowKey="#{aMeal.id}" rows="5"
+                    <p:dataTable id="datalist"
+                                 value="#{mealController.listOfMeals}"
+                                 var="aMeal"
+                                 widgetVar="mealDataTable"
+                                 selectionMode="single"
+                                 selection="#{mealController.selected}"
+                                 reflow="true"
+                                 showGridlines="true"
+                                 paginator="true"
+                                 rowKey="#{aMeal.id}"
+                                 rows="5"
                                  rowsPerPageTemplate="5,10,20,30,50,70,90"
                                  emptyMessage="No meal found for the search query entered!">
 

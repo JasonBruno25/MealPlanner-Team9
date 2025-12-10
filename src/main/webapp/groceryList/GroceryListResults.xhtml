@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  - Created by David Villon on 2025.12.7
+  - Copyright © 2025 David Villon. All rights reserved.
+  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="jakarta.tags.core">
+
+<ui:composition template="/template/siteTemplate.xhtml">
+    <ui:define name="title">
+        <h:outputText value="Grocery List"/>
+    </ui:define>
+
+    <ui:define name="editableContent">
+
+        <div align="center">
+            <h:form id="GroceryListForm" prependId="false">
+                <p:panel header="Grocery List for #{mealApiController.selected.name}">
+                    <!-- Hidden fields to hold browser coordinates -->
+                    <h:inputHidden id="latitude" value="#{krogerApiController.latitude}"/>
+                    <h:inputHidden id="longitude" value="#{krogerApiController.longitude}"/>
+
+                    <!-- Remote command to update store based on lat/long -->
+                    <p:remoteCommand name="rcUpdateStoreFromCoords"
+                                     action="#{mealApiController.updateStoreAndRebuildGroceryList()}"
+                                     process="@this latitude longitude"
+                                     update="groceryDataView :growlInfoMessage :growlWarningMessage :growlErrorMessage :growlFatalMessage"/>
+
+
+                    <p:dataView id="groceryDataView"
+                                value="#{krogerApiController.listOfProductsFound}"
+                                var="ingredient"
+                                widgetVar="groceryDataView"
+                                selectionMode="single"
+                                selection="#{krogerApiController.selected}"
+                                rowKey="#{ingredient.id}"
+                                paginator="true"
+                                rows="6"
+                                rowsPerPageTemplate="3,6,9,12,15,18,21,24"
+                                layout="grid"
+                                gridIcon="pi pi-th-large"
+                                listIcon="pi pi-bars"
+                                emptyMessage="No grocery items found for this meal!">
+
+                        <!--
+                        *************************
+                        *   Data View Header   *
+                        *************************
+                        -->
+                        <f:facet name="header">
+                            <div align="center">
+
+                                <!-- Current Store Header -->
+                                <h:panelGroup rendered="#{not empty krogerApiController.selectedStoreName}">
+                                    <h:outputText
+                                            value="Current Store: #{krogerApiController.selectedStoreName}, #{krogerApiController.selectedStoreAddress}"
+                                            style="font-weight:bold; font-size:14pt; color:#333;"/>
+                                    <br/>
+                                    <h:outputText
+                                            value="* Product availability, inventory, and pricing come from the selected store location."
+                                            style="font-size:10pt; color:#666;"/>
+                                    <br/>
+                                </h:panelGroup>
+
+                                <!-- If user has no store yet -->
+                                <h:panelGroup rendered="#{empty krogerApiController.selectedStoreName}">
+                                    <h:outputText
+                                            value="No store selected. Please use 'Use My Location' to load the best store."
+                                            style="font-size:12pt; color:#666;"/>
+                                    <br/>
+                                </h:panelGroup>
+
+                                <br/>
+                                <!-- Use My Location button  -->
+                                <p:commandButton id="useLocationButton" type="button" value="Use My Location"
+                                                 icon="pi pi-map-marker"
+                                                 styleClass="rounded-button"
+                                                 onclick="requestUserLocation();"/>
+                            </div>
+                        </f:facet>
+
+                        <!--
+                        *************************
+                        *   Grid View   *
+                        *************************
+                        -->
+                        <p:dataViewGridItem>
+                            <p:panel styleClass="grocery-card" style="text-align:left">
+                                <h:panelGrid columns="1" style="width: 100%">
+                                    <!-- Image -->
+                                    <h:panelGroup style="text-align:center; padding-bottom:10px">
+                                        <h:graphicImage value="#{ingredient.imageUrl}"
+                                                        styleClass="grocery-card-img"/>
+                                    </h:panelGroup>
+                                </h:panelGrid>
+
+                                <!-- Name / brand -->
+                                <h:panelGroup>
+                                    <h:outputText value="#{ingredient.name}" styleClass="grocery-card-title"/>
+                                    <h:outputText value="#{ingredient.brand}" rendered="#{not empty ingredient.brand}"/>
+                                    <br/>
+                                </h:panelGroup>
+
+                                <!-- Fulfillment + inventory -->
+                                <h:panelGroup style="font-size: 0.9rem; padding-top:6px">
+                                    <h:outputText value="Fulfillment: "/>
+                                    <h:outputText value="In-Store " rendered="#{ingredient.instore}"/>
+                                    <h:outputText value="Delivery " rendered="#{ingredient.delivery}"/>
+                                    <h:outputText value="Curbside " rendered="#{ingredient.curbside}"/>
+                                    <h:outputText value="Ship-to-Home " rendered="#{ingredient.shipToHome}"/>
+                                    <br/>
+                                    <h:outputText
+                                            value="Inventory: #{empty ingredient.stockLevel ? 'Unknown' : ingredient.stockLevel}"/>
+                                    <br/>
+                                </h:panelGroup>
+
+                                <!-- Price -->
+                                <h:panelGroup styleClass="price-container">
+                                    <h:panelGroup styleClass="price-row">
+                                        <h:outputText value="$"
+                                                      rendered="#{not empty ingredient.price}"
+                                                      styleClass="price-amount"/>
+                                        <h:outputText value="#{ingredient.price}"
+                                                      rendered="#{not empty ingredient.price}"
+                                                      styleClass="price-amount">
+                                            <f:convertNumber minFractionDigits="2"
+                                                             maxFractionDigits="2"/>
+                                        </h:outputText>
+                                        <h:outputText value="Price Unavailable"
+                                                      rendered="#{empty ingredient.price}"
+                                                      styleClass="price-missing"/>
+                                    </h:panelGroup>
+
+                                    <br/>
+
+                                    <!-- Buy at Kroger button -->
+                                    <p:button value="Buy at Kroger" icon="fas fa-external-link-alt"
+                                              styleClass="rounded-button"
+                                              href="#{ingredient.productUrl}" target="_blank"/>
+
+                                </h:panelGroup>
+
+                            </p:panel>
+
+                        </p:dataViewGridItem>
+                        <br/><br/>
+
+                        <!--
+                        *************************
+                        *   List View   *
+                        *************************
+                        -->
+                        <p:dataViewListItem>
+                            <div align="center" style="width: 80%">
+                                <p:panel style="text-align:left; width:100%">
+                                    <h:panelGrid columns="1" style="width:100%">
+                                        <h:panelGrid columns="3" style="width:100%"
+                                                     columnClasses="columnImage,columnMiddlePart,columnPrice">
+                                            <!-- Image -->
+                                            <h:panelGroup>
+                                                <p:graphicImage value="#{ingredient.imageUrl}" width="92px"
+                                                                style="float:left"/>
+                                            </h:panelGroup>
+
+                                            <!-- Middle info -->
+                                            <h:panelGroup>
+                                                <strong>
+                                                    <h:outputText value="#{ingredient.name}"/>
+                                                </strong>
+                                                <br/>
+                                                <h:outputText value="#{ingredient.brand}"
+                                                              rendered="#{not empty ingredient.brand}"/>
+                                                <br/><br/>
+                                                <h:outputText value="Fulfillment: "/>
+                                                <h:outputText value="In-Store " rendered="#{ingredient.instore}"/>
+                                                <h:outputText value="Delivery " rendered="#{ingredient.delivery}"/>
+                                                <h:outputText value="Curbside " rendered="#{ingredient.curbside}"/>
+                                                <h:outputText value="Ship-to-Home "
+                                                              rendered="#{ingredient.shipToHome}"/>
+                                                <br/>
+                                                <h:outputText
+                                                        value="Inventory: #{empty ingredient.stockLevel ? 'Unknown' : ingredient.stockLevel}"/>
+                                            </h:panelGroup>
+
+                                            <!-- Right column: Price -->
+                                            <h:panelGroup styleClass="price-column">
+                                                <h:outputText value="$"
+                                                              rendered="#{not empty ingredient.price}"
+                                                              styleClass="price-amount"/>
+                                                <h:outputText value="#{ingredient.price}"
+                                                              rendered="#{not empty ingredient.price}"
+                                                              styleClass="price-amount">
+                                                    <f:convertNumber minFractionDigits="2"
+                                                                     maxFractionDigits="2"/>
+                                                </h:outputText>
+                                                <h:outputText value="Price Unavailable"
+                                                              rendered="#{empty ingredient.price}"
+                                                              styleClass="price-missing"/>
+
+                                                <br/><br/>
+
+                                                <!-- Buy Button -->
+                                                <div style="width:100%; text-align:right; padding-top:12px;">
+                                                    <p:button value="Buy at Kroger" icon="fas fa-external-link-alt"
+                                                              styleClass="rounded-button"
+                                                              href="#{ingredient.productUrl}" target="_blank"/>
+                                                </div>
+                                            </h:panelGroup>
+                                        </h:panelGrid>
+
+                                    </h:panelGrid>
+                                </p:panel>
+                            </div>
+                        </p:dataViewListItem>
+
+                        <f:facet name="footer">
+                            <div align="center">
+
+                                <p:button id="backButton" icon="fas fa-arrow-left" styleClass="ui-button-outlined"
+                                          outcome="/apiSearch/MealApiSearchResults" value="Back to Meal"/>
+
+                                <br/><br/>
+                            </div>
+
+                            <!-- Totals bar -->
+                            <div class="grocery-totals-bar">
+                                <span>
+                                    <strong>Total Ingredients: </strong>
+                                    <h:outputText
+                                            value="#{krogerApiController.totalIngredients}"/>
+                                </span>
+                                <span>
+                                    <h:outputText value="Estimated Total: $" styleClass="price-amount"/>
+                                    <h:outputText value="#{krogerApiController.estimatedTotal}"
+                                                  styleClass="price-amount">
+                                        <f:convertNumber minFractionDigits="2"
+                                                         maxFractionDigits="2"/>
+                                    </h:outputText>
+                                </span>
+                            </div>
+                        </f:facet>
+                    </p:dataView>
+                </p:panel>
+            </h:form>
+        </div>
+        <ui:include src="/apiSearch/MealApiYoutubePlayer.xhtml"/>
+    </ui:define>
+</ui:composition>
+</html>
