@@ -122,6 +122,7 @@
                                                  update=":MealViewForm" oncomplete="PF('MealViewDialog').show()"
                                                  disabled="#{empty mealController.selected}"/>
                                 &nbsp;
+                                <!--
                                 <p:commandButton id="addButton" value="Add to Kroger" icon="fas fa-plus"
                                                  styleClass="rounded-button" actionListener="#{mealController.addToKrogerList}"
                                                  update="datalist,:growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
@@ -142,6 +143,8 @@
                                     </div>
                                 </p:confirmDialog>
                                 &nbsp;
+                                -->
+
                                 <p:button outcome="/databaseSearch/SearchMeal" value="Go Back" icon="fas fa-arrow-left"
                                           styleClass="ui-button-outlined"/>
                             </div>
