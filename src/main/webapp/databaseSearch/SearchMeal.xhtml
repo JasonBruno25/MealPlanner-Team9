@@ -33,7 +33,7 @@
                     </tr>
                     <tr>
                         <td align="center" nowrap="nowrap">1</td>
-                        <td align="center">Search meal name or ingredients individually.</td>
+                        <td align="center">Search meal name, ingredients, category, or area individually.</td>
                         <td align="center" nowrap="nowrap">
                             <p:commandButton value="Search Type 1" icon="fas fa-search" styleClass="rounded-button"
                                              update=":DBSearchDlg1" oncomplete="PF('DBSearchDialog1').show()"/>
@@ -53,6 +53,22 @@
                         <td align="center" nowrap="nowrap">
                             <p:commandButton value="Search Type 3" icon="fas fa-search" styleClass="rounded-button"
                                              update=":DBSearchDlg3" oncomplete="PF('DBSearchDialog3').show()"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" nowrap="nowrap">4</td>
+                        <td align="center">Meal name contains mealNameQ AND area contains areaQ.</td>
+                        <td align="center" nowrap="nowrap">
+                            <p:commandButton value="Search Type 4" icon="fas fa-search" styleClass="rounded-button"
+                                             update=":DBSearchDlg4" oncomplete="PF('DBSearchDialog4').show()"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" nowrap="nowrap">5</td>
+                        <td align="center">Meal name contains mealNameQ AND category contains categoryQ</td>
+                        <td align="center" nowrap="nowrap">
+                            <p:commandButton value="Search Type 5" icon="fas fa-search" styleClass="rounded-button"
+                                             update=":DBSearchDlg5" oncomplete="PF('DBSearchDialog5').show()"/>
                         </td>
                     </tr>
                     </tbody>
@@ -76,6 +92,8 @@
                                                   noSelectionOption="true"/>
                                     <f:selectItem itemLabel="Meal Name" itemValue="Meal Name"/>
                                     <f:selectItem itemLabel="Ingredients" itemValue="Ingredients"/>
+                                    <f:selectItem itemLabel="Category" itemValue="Category"/>
+                                    <f:selectItem itemLabel="Area" itemValue="Area"/>
                                 </p:selectOneMenu>
                                 <br/><br/>
                                 <p:inputText id="searchString" value="#{mealController.searchString}"
@@ -108,12 +126,12 @@
                 <p:panel>
                     <h:panelGroup>
                         <div align="center">
-                            <p:outputLabel value="Meal Name Search String " for="name2"/>
+                            <p:outputLabel value="Meal Name " for="name2"/>
                             <br/><br/>
                             <p:inputText id="name2" value="#{mealController.mealNameQ}"
                                          required="true" requiredMessage="Meal Name Search String is required!"/>
                             <br/><br/>
-                            <p:outputLabel value="Ingredients Search String " for="ingredients2"/>
+                            <p:outputLabel value="Ingredients " for="ingredients2"/>
                             <br/><br/>
                             <p:inputText id="ingredients2" value="#{mealController.ingredientsQ}"
                                          required="true" requiredMessage="Ingredients Search String is required!"/>
@@ -141,12 +159,12 @@
                 <p:panel>
                     <h:panelGroup>
                         <div align="center">
-                            <p:outputLabel value="Ingredient Type Search String " for="ingredient3"/>
+                            <p:outputLabel value="Ingredient Type " for="ingredient3"/>
                             <br/><br/>
                             <p:inputText id="ingredient3" value="#{mealController.ingredientTypeQ}"
                                          required="true" requiredMessage="Ingredient Type Search String is required!"/>
                             <br/><br/>
-                            <p:outputLabel value="Measures Search String " for="measures3"/>
+                            <p:outputLabel value="Measures " for="measures3"/>
                             <br/><br/>
                             <p:inputText id="measures3" value="#{mealController.measuresQ}"
                                          required="true" requiredMessage="Measures Search String is required!"/>
@@ -165,6 +183,74 @@
                 </p:panel>
             </h:form>
         </p:dialog>
+
+        <!-- Type 4 Search Dialog -->
+        <p:dialog id="DBSearchDlg4" header="Type 4 Search - Meal Name AND Area" widgetVar="DBSearchDialog4"
+                  modal="true" position="center" appendTo="@(body)"
+                  showEffect="slide" hideEffect="fade" responsive="true">
+            <h:form id="MealSearchForm4">
+                <p:panel>
+                    <h:panelGroup>
+                        <div align="center">
+                            <p:outputLabel value="Meal Name " for="name4"/>
+                            <br/><br/>
+                            <p:inputText id="name4" value="#{mealController.mealNameQ}"
+                                         required="true" requiredMessage="Meal Name Search String is required!"/>
+                            <br/><br/>
+                            <p:outputLabel value="Area " for="area4"/>
+                            <br/><br/>
+                            <p:inputText id="area4" value="#{mealController.areaQ}"
+                                         required="true" requiredMessage="Area Search String is required!"/>
+                        </div>
+                    </h:panelGroup>
+                    <br/><br/>
+                    <h:panelGroup>
+                        <div align="center">
+                            <p:commandButton value="Submit" icon="fas fa-arrow-up" styleClass="rounded-button"
+                                             ajax="false" action="#{mealController.search(4)}"/>
+                            &nbsp;
+                            <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                                             onclick="PF('DBSearchDialog4').hide()"/>
+                        </div>
+                    </h:panelGroup>
+                </p:panel>
+            </h:form>
+        </p:dialog>
+
+        <!-- Type 5 Search Dialog -->
+        <p:dialog id="DBSearchDlg5" header="Type 5 Search - Meal Name AND Category" widgetVar="DBSearchDialog5"
+                  modal="true" position="center" appendTo="@(body)"
+                  showEffect="slide" hideEffect="fade" responsive="true">
+            <h:form id="MealSearchForm5">
+                <p:panel>
+                    <h:panelGroup>
+                        <div align="center">
+                            <p:outputLabel value="Meal Name " for="name5"/>
+                            <br/><br/>
+                            <p:inputText id="name5" value="#{mealController.mealNameQ}"
+                                         required="true" requiredMessage="Meal Name Search String is required!"/>
+                            <br/><br/>
+                            <p:outputLabel value="Category " for="category5"/>
+                            <br/><br/>
+                            <p:inputText id="category5" value="#{mealController.categoryQ}"
+                                         required="true" requiredMessage="Category Search String is required!"/>
+                        </div>
+                    </h:panelGroup>
+                    <br/><br/>
+                    <h:panelGroup>
+                        <div align="center">
+                            <p:commandButton value="Submit" icon="fas fa-arrow-up" styleClass="rounded-button"
+                                             ajax="false" action="#{mealController.search(5)}"/>
+                            &nbsp;
+                            <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                                             onclick="PF('DBSearchDialog5').hide()"/>
+                        </div>
+                    </h:panelGroup>
+                </p:panel>
+            </h:form>
+        </p:dialog>
+
+
     </ui:define>
 </ui:composition>
 </html>
