@@ -326,6 +326,10 @@ public class MealController implements Serializable {
     }
 
     public String getIngredientsAndMeasures(Meal meal) {
+        if (meal == null) {
+            return "";
+        }
+
         if (meal.getIngredients().isEmpty() || meal.getMeasures().isEmpty()) {
             return "";
         }
@@ -343,6 +347,14 @@ public class MealController implements Serializable {
         sb.delete(sb.length() - 2, sb.length());
 
         return sb.toString();
+    }
+
+    public String[] getInstructionStepsSimple() {
+        if (selected == null || selected.getInstructions() == null) {
+            return new String[0];
+        }
+
+        return selected.getInstructions().split("\\.");
     }
 
     // Helper method for total price calculation

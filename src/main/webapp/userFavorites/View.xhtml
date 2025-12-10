@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!--
-  - Created by Jayden Stanfield and Osman Balci on 2025.12.02
+  - Created by David Villon and Osman Balci on 2025.12.09
   - Copyright © 2025 Osman Balci. All rights reserved.
   -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
@@ -9,6 +9,7 @@
       xmlns:ui="jakarta.faces.facelets"
       xmlns:h="jakarta.faces.html"
       xmlns:f="jakarta.faces.core"
+      xmlns:c="jakarta.tags.core"
       xmlns:p="http://primefaces.org/ui">
 
 <ui:composition>
@@ -21,7 +22,7 @@
     width="50%" and responsive="true" make the dialog horizontally responsive
     class="scalableImage" makes the displayed image responsive
     -->
-    <p:dialog id="MealViewDlg2" header="View Meal" widgetVar="MealViewDialog2"
+    <p:dialog id="MealViewDlg" header="View Meal" widgetVar="MealViewDialog"
               modal="true" position="center" appendTo="@(body)" width="50%" height="400"
               showEffect="slide" hideEffect="fade" responsive="true">
 
@@ -34,6 +35,7 @@
                 <h:panelGroup id="display">
                     <table border="1" align="center" cellpadding="5" cellspacing="0">
                         <tbody>
+                        <!-- Name -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                                 <p:outputLabel value="Name:"/>
@@ -43,24 +45,57 @@
                             </td>
                         </tr>
 
+                        <!-- Category -->
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
+                                <h:outputText value="Category:"/>
+                            </td>
+                            <td align="left" valign="middle" class="table-input-cell">
+                                <h:outputText value="#{mealController.selected.category}"/>
+                            </td>
+                        </tr>
+
+                        <!-- Area -->
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
+                                <h:outputText value="Area:"/>
+                            </td>
+                            <td align="left" valign="middle" class="table-input-cell">
+                                <h:outputText value="#{mealController.selected.area}"/>
+                            </td>
+                        </tr>
+
+                        <!-- Ingredients + Measures -->
                         <tr>
                             <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
                                 <h:outputText value="Ingredients:"/>
                             </td>
-                            <td align="left" valign="middle" class="table-input-cell">
-                                <h:outputText value="#{mealController.selected.ingredients}"/>
+                            <td align="left" valign="top" class="table-input-cell">
+                                <h:outputText
+                                        value="#{mealController.getIngredientsAndMeasures(mealController.selected)}"/>
                             </td>
                         </tr>
 
+                        <!-- Instructions -->
                         <tr>
                             <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Measurements:"/>
+                                <h:outputText value="Instructions:"/>
                             </td>
-                            <td align="left" valign="middle" class="table-input-cell">
-                                <h:outputText value="#{mealController.selected.measures}"/>
+                            <td align="left" valign="top" class="table-input-cell" style="padding-left: 15px;">
+                                <ol style="margin:0; padding-left:18px;">
+                                    <c:forEach var="step"
+                                               items="#{mealController.instructionStepsSimple}">
+                                        <c:if test="#{not empty step}">
+                                            <li>
+                                                <h:outputText value="#{step.trim()}."/>
+                                            </li>
+                                        </c:if>
+                                    </c:forEach>
+                                </ol>
                             </td>
                         </tr>
 
+                        <!-- Video -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
                                 <h:outputText value="Video:"/>
@@ -69,15 +104,6 @@
                                 <a href="#{mealController.selected.videoUrl}" target="_blank">
                                     <h:graphicImage url="#{resource['images:wwwIcon.png']}" width="30px"
                                                     class="smallImage"/></a>&nbsp;&nbsp;
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="User Id:"/>
-                            </td>
-                            <td align="left" valign="middle" class="table-input-cell">
-                                <h:outputText value="#{mealController.selected.userId}"/>
                             </td>
                         </tr>
                         </tbody>

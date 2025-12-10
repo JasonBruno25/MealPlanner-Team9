@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  - Created by David Villon and Osman Balci on 2025.12.09
+  - Copyright © 2025 Osman Balci. All rights reserved.
+  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:c="jakarta.tags.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<ui:composition>
+    <!--
+    ==========================================================
+    |  Clicking the VIEW button displays this Dialog window  |
+    |  for the user to view the selected meal's data.        |
+    ==========================================================
+    height="400" makes the dialog vertically scrollable
+    width="50%" and responsive="true" make the dialog horizontally responsive
+    class="scalableImage" makes the displayed image responsive
+    -->
+    <p:dialog id="MealViewDlg" header="View Meal" widgetVar="MealViewDialog"
+              modal="true" position="center" appendTo="@(body)" width="50%" height="400"
+              showEffect="slide" hideEffect="fade" responsive="true">
+
+        <h:form id="MealViewForm" class="ui-datatable-data">
+            <div align="center">
+                <h:graphicImage
+                        value="#{mealApiController.selected.imageUrl}"
+                        class="scalableImage"/>
+                <br/><br/>
+                <h:panelGroup id="display">
+                    <table border="1" align="center" cellpadding="5" cellspacing="0">
+                        <tbody>
+                        <!-- Name -->
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
+                                <p:outputLabel value="Name:"/>
+                            </td>
+                            <td align="left" valign="middle" class="table-input-cell">
+                                <h:outputText value="#{mealApiController.selected.name}"/>
+                            </td>
+                        </tr>
+
+                        <!-- Category -->
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
+                                <h:outputText value="Category:"/>
+                            </td>
+                            <td align="left" valign="middle" class="table-input-cell">
+                                <h:outputText value="#{mealApiController.selected.category}"/>
+                            </td>
+                        </tr>
+
+                        <!-- Area -->
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
+                                <h:outputText value="Area:"/>
+                            </td>
+                            <td align="left" valign="middle" class="table-input-cell">
+                                <h:outputText value="#{mealApiController.selected.area}"/>
+                            </td>
+                        </tr>
+
+                        <!-- Ingredients + Measures -->
+                        <tr>
+                            <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
+                                <h:outputText value="Ingredients:"/>
+                            </td>
+                            <td align="left" valign="top" class="table-input-cell">
+                                <h:outputText
+                                        value="#{mealApiController.getIngredientsAndMeasures(mealApiController.selected)}"/>
+                            </td>
+                        </tr>
+
+                        <!-- Instructions -->
+                        <tr>
+                            <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
+                                <h:outputText value="Instructions:"/>
+                            </td>
+                            <td align="left" valign="top" class="table-input-cell" style="padding-left: 15px;">
+                                <ol style="margin:0; padding-left:18px;">
+                                    <c:forEach var="step"
+                                               items="#{mealApiController.instructionStepsSimple}">
+                                        <c:if test="#{not empty step}">
+                                            <li>
+                                                <h:outputText value="#{step.trim()}."/>
+                                            </li>
+                                        </c:if>
+                                    </c:forEach>
+                                </ol>
+                            </td>
+                        </tr>
+
+                        <!-- Video -->
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
+                                <h:outputText value="Video:"/>
+                            </td>
+                            <td align="left" valign="middle" class="table-input-cell">
+                                <a href="#{mealApiController.selected.videoUrl}" target="_blank">
+                                    <h:graphicImage url="#{resource['images:wwwIcon.png']}" width="30px"
+                                                    class="smallImage"/></a>&nbsp;&nbsp;
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </h:panelGroup>
+            </div>
+
+            <br/><br/>
+
+            <h:panelGroup>
+                <div align="center">
+                    <!-- CLOSE button -->
+                    <p:commandButton value="Close" icon="fas fa-window-close" styleClass="ui-button-outlined"
+                                     onclick="PF('MealViewDialog').hide()"/>
+                </div>
+            </h:panelGroup>
+        </h:form>
+    </p:dialog>
+</ui:composition>
+</html>

@@ -47,9 +47,9 @@
                                  emptyMessage="No meal found for the search query entered!">
 
                         <p:ajax event="rowSelect"
-                                update="playButton groceryButton addUserFavButton addPublicFavButton"/>
+                                update="viewButton playButton groceryButton addUserFavButton addPublicFavButton"/>
                         <p:ajax event="rowUnselect"
-                                update="playButton groceryButton addUserFavButton addPublicFavButton"/>
+                                update="viewButton playButton groceryButton addUserFavButton addPublicFavButton"/>
 
                         <f:facet name="header">
                             <div align="center">
@@ -102,6 +102,12 @@
                         <f:facet name="footer">
                             <div align="center">
 
+                                <!-- VIEW button -->
+                                <p:commandButton id="viewButton" value="View" icon="fas fa-eye"
+                                                 styleClass="rounded-button" update=":MealViewDlg"
+                                                 oncomplete="PF('MealViewDialog').show()"
+                                                 disabled="#{empty mealApiController.selected}"/>
+                                &nbsp;
                                 <p:commandButton id="playButton" value="Watch Tutorial" icon="fas fa-play"
                                                  styleClass="rounded-button"
                                                  update=":YoutubePlayForm" oncomplete="PF('YoutubePlayDialog').show()"
@@ -136,6 +142,7 @@
                 </p:panel>
             </h:form>
         </div>
+        <ui:include src="/apiSearch/MealApiSearchView.xhtml"/>
         <ui:include src="/apiSearch/MealApiYoutubePlayer.xhtml"/>
     </ui:define>
 </ui:composition>
