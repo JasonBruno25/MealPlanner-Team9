@@ -25,7 +25,7 @@
             <div align="center" style="width:50%; margin:0 auto;">
                 <h:form>
                     <br/><br/>
-                    <h1>Are You Sure to Permanently Delete Your Account?</h1>
+                    <h1>#{bundle.AccountDeletionConfirmationMessage}</h1>
                     <br/>
                     <!-- fieldset is an HTML tag that draws a box around the content enclosed within it -->
                     <fieldset>
@@ -63,7 +63,7 @@
                     |         CANCEL Button        |
                     ================================
                     -->
-                    <p:button outcome="/userAccount/Profile" value="Cancel" icon="fas fa-ban"
+                    <p:button outcome="/userAccount/Profile" value="#{bundle.Cancel}" icon="fas fa-ban"
                               styleClass="ui-button-outlined"/>
                     <br/>
                 </h:form>

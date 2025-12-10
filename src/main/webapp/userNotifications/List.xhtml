@@ -16,7 +16,7 @@
 <ui:composition template="/template/siteTemplate.xhtml">
     <!-- Set page title -->
     <ui:define name="title">
-        <h:outputText value="Notification Schedule"/>
+        <h:outputText value="#{bundle.NotificationSchedule}"/>
     </ui:define>
 
     <!-- Page's conntent -->
@@ -33,7 +33,7 @@
 
         <div align="center">
             <h:form id="ListForm">
-                <p:panel header="Notification Schedule">
+                <p:panel header="#{bundle.NotificationSchedule} (#{notificationController.timezone})">
                     <p:dataTable id="datalist"
                                  value="#{notificationController.scheduleList}"
                                  var="element"
@@ -46,10 +46,10 @@
                                  rowKey="#{element.id}"
                                  rows="5"
                                  rowsPerPageTemplate="5,10,20,30,50,70,90"
-                                 emptyMessage="No notifications schedules found!" >
+                                 emptyMessage="#{bundle.NoNotificationsFound}" >
 
-                        <p:ajax event="rowSelect"   update="timezoneButton createButton editButton deleteButton"/>
-                        <p:ajax event="rowUnselect" update="timezoneButton createButton editButton deleteButton"/>
+                        <p:ajax event="rowSelect"   update="timezoneButton createButton editButton deleteButton backButton"/>
+                        <p:ajax event="rowUnselect" update="timezoneButton createButton editButton deleteButton backButton"/>
 
                         <!--
                         *************************
@@ -65,18 +65,27 @@
                         ********************
                         ********************
                         -->
-                        <p:column headerText="Day" sortBy="#{element.days}"
+                        <p:column headerText="#{bundle.Day}" sortBy="#{element.day}"
                                   style="vertical-align: top">
-                            <h:outputText value="#{element.days}"/>
+                            <h:outputText value="#{element.day}"/>
                         </p:column>
 
                         <!--
                         ********************
                         ********************
                         -->
-                        <p:column headerText="Hour (24hr)" sortBy="#{element.hour }"
+                        <p:column headerText="#{bundle.Hour24}" sortBy="#{element.hour}"
                                   style="vertical-align: top">
                             <h:outputText value="#{element.hour}"/>
+                        </p:column>
+
+                        <!--
+                        ********************
+                        ********************
+                        -->
+                        <p:column headerText="#{bundle.Minute}" sortBy="#{element.minute}"
+                                  style="vertical-align: top">
+                            <h:outputText value="#{element.minute}"/>
                         </p:column>
 
                         <!--
@@ -87,31 +96,35 @@
                         <f:facet name="footer">
                             <div align="center">
                                 <!-- Timezone button: id is used since it is referenced to be activated or deactivated -->
-                                <p:commandButton id="timezoneButton" value="Change Timezone" icon="fas fa-clock" styleClass="rounded-button"
+                                <p:commandButton id="timezoneButton" value="#{bundle.ChangeTimezone}" icon="fas fa-clock" styleClass="rounded-button"
                                                  update=":TimezoneDlg" oncomplete="PF('TimezoneDialog').show()"/>
                                 &nbsp;
 
                                 <!-- CREATE button: id is used since it is referenced to be activated or deactivated -->
-                                <p:commandButton id="createButton" value="Create" icon="fas fa-plus" styleClass="rounded-button"
+                                <p:commandButton id="createButton" value="#{bundle.Create}" icon="fas fa-plus" styleClass="rounded-button"
                                                  actionListener="#{notificationController.prepareCreate()}"
                                                  update=":CreateForm" oncomplete="PF('CreateDialog').show()"/>
                                 &nbsp;
 
                                 <!-- EDIT button: id is used since it is referenced to be activated or deactivated -->
-                                <p:commandButton id="editButton" value="Edit" icon="fas fa-edit" styleClass="rounded-button"
+                                <p:commandButton id="editButton" value="#{bundle.Edit}" icon="fas fa-edit" styleClass="rounded-button"
                                                  disabled="#{empty notificationController.selected}"
                                                  update=":EditDlg" oncomplete="PF('EditDialog').show()"/>
                                 &nbsp;
 
-                                <p:commandButton id="deleteButton" value="Delete" icon="fas fa-trash-alt"
+                                <p:commandButton id="deleteButton" value="#{bundle.Delete}" icon="fas fa-trash-alt"
                                                  actionListener="#{notificationController.destroy()}"
                                                  styleClass="rounded-button"
                                                  update="display,:ListForm:datalist,:growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
                                                  disabled="#{empty notificationController.selected}">
 
                                     <p:confirm header="Deletion Confirmation"
-                                               message="Are you sure you want to permanently delete the selected notification #{notificationController.selected.days} #{notificationController.selected.hour} from the database?"/>
+                                               message="Are you sure you want to permanently delete the selected notification #{notificationController.selected.day} #{notificationController.selected.hour}:#{notificationController.selected.minute} from the database?"/>
                                 </p:commandButton>
+                                &nbsp;
+
+                                <p:button id="backButton" icon="fas fa-arrow-left" styleClass="ui-button-outlined"
+                                          outcome="/userAccount/Profile" value="#{bundle.GoBack}"/>
                                 &nbsp;
 
                                 <p:confirmDialog id="confirmDialogBox" global="true" showEffect="fade" hideEffect="fade" responsive="true" width="350"
@@ -131,8 +144,8 @@
             </h:form>
         </div>
 
-        <ui:include src="Create.xhtml" />
         <ui:include src="Edit.xhtml" />
+        <ui:include src="Create.xhtml" />
         <ui:include src="Timezone.xhtml" />
 
     </ui:define>

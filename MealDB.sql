@@ -1,7 +1,7 @@
 # -------------------------------------------------------
 # SQL script to create Meal Planner Database (MealDB)
 # tables.
-# Created by Osman Balci
+# Created by Osman Balci and Mikhail Schneide
 # -------------------------------------------------------
 
 /*
@@ -65,8 +65,9 @@ CREATE TABLE KrogerIngredient (
 
 CREATE TABLE UserNotificationSchedule (
     id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT NOT NULL,
+    day VARCHAR(128) NOT NULL,
     hour INT UNSIGNED NOT NULL,
-    days VARCHAR(128) NOT NULL,
+    minute INT UNSIGNED NOT NULL,
     user_id INT UNSIGNED NOT NULL,
     FOREIGN KEY (user_id) REFERENCES User(id) ON DELETE CASCADE
 );

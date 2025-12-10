@@ -65,8 +65,6 @@ public class UserController implements Serializable {
     private String cellPhoneNumber = "";
     private String cellPhoneCarrier = "";
 
-    private static final List<String> timezones = ZoneId.getAvailableZoneIds().stream().sorted().toList();
-
     /*
     The @EJB annotation directs the EJB Container Manager to inject (store) the object reference of the
     UserFacade bean into the instance variable 'userFacade' after it is instantiated at runtime.
@@ -237,10 +235,6 @@ public class UserController implements Serializable {
 
     public void setCellPhoneCarrier(String cellPhoneCarrier) {
         this.cellPhoneCarrier = cellPhoneCarrier;
-    }
-
-    public List<String> getTimezones() {
-        return timezones;
     }
 
     /*

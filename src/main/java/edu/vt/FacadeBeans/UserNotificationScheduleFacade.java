@@ -39,4 +39,13 @@ public class UserNotificationScheduleFacade extends AbstractFacade<UserNotificat
                 .getResultList();
     }
 
+    public Boolean alreadyExists(String day, Integer hour, Integer minute, User user) {
+        return entityManager.createNamedQuery("UserNotificationSchedule.findExact")
+                .setParameter("day", day)
+                .setParameter("hour", hour)
+                .setParameter("minute", minute)
+                .setParameter("userId", user)
+                .getResultList().size() > 0;
+    }
+
 }

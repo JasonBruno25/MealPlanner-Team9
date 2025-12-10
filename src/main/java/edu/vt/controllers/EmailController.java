@@ -5,7 +5,9 @@
 package edu.vt.controllers;
 
 import edu.vt.globals.Methods;
+import edu.vt.services.EmailService;
 import jakarta.enterprise.context.RequestScoped;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.mail.Message;
 import jakarta.mail.MessagingException;
@@ -44,9 +46,8 @@ public class EmailController {
     private String emailSubject;        // Subject line of the email message
     private String emailBody;           // Email content created in HTML format
 
-    Properties emailServerProperties;   // java.util.Properties
-    Session emailSession;               // jakarta.mail.Session
-    MimeMessage htmlEmailMessage;       // jakarta.mail.internet.MimeMessage
+    @Inject
+    EmailService emailService;
 
     /*
      *********************************
@@ -89,66 +90,16 @@ public class EmailController {
     // Create Email Session and Transport Email in HTML Format
     //========================================================
     public void sendEmail() throws AddressException, MessagingException {
-
-        // Email message content cannot be empty
         if (emailBody.isEmpty()) {
             Methods.showMessage("Error", "Please enter your email message!", "");
             return;
         }
 
-        // Set Email Server Properties
-        emailServerProperties = System.getProperties();
-        emailServerProperties.put("mail.smtp.port", "587");
-        emailServerProperties.put("mail.smtp.auth", "true");
-        emailServerProperties.put("mail.smtp.starttls.enable", "true");
-
         try {
-            // Create an email session using the email server properties set above
-            emailSession = Session.getDefaultInstance(emailServerProperties, null);
-
-            /*
-            Create a Multi-purpose Internet Mail Extensions (MIME) style email
-            message from the MimeMessage class under the email session created.
-             */
-            htmlEmailMessage = new MimeMessage(emailSession);
-
-            // Set the email TO field to emailTo, which can contain only one email address
-            htmlEmailMessage.addRecipient(Message.RecipientType.TO, new InternetAddress(emailTo));
-
-            if (emailCc != null && !emailCc.isEmpty()) {
-                /*
-                Using the setRecipients method (as opposed to addRecipient),
-                the CC field is set to contain multiple email addresses
-                separated by comma with no spaces in the emailCc string given.
-                 */
-                htmlEmailMessage.setRecipients(Message.RecipientType.CC, emailCc);
-            }
-            // It is okay for emailCc to be empty or null since the CC is optional
-
-            // Set the email subject line
-            htmlEmailMessage.setSubject(emailSubject);
-
-            // Set the email body to the HTML type text
-            htmlEmailMessage.setContent(emailBody, "text/html");
-
-            // Create a transport object that implements the Simple Mail Transfer Protocol (SMTP)
-            Transport transport = emailSession.getTransport("smtp");
-
-            /*
-            Connect to Gmail's SMTP server using the username and password provided.
-            For the Gmail's SMTP server to accept the unsecure connection, the
-            CloudSDatVT@gmail.com account's "Allow less secure apps" option is set to ON.
-             */
-            transport.connect("smtp.gmail.com", "CloudSDatVT@gmail.com", "mgfkorlebrcljhjl");
-
-            // Send the htmlEmailMessage created to the specified list of addresses (recipients)
-            transport.sendMessage(htmlEmailMessage, htmlEmailMessage.getAllRecipients());
-
-            // Close this service and terminate its connection
-            transport.close();
+            // Call email service
+            emailService.sendEmail(emailTo, emailSubject, emailBody);
 
             Methods.showMessage("Information", "Success!", "Email Message is Sent!");
-
         } catch (AddressException ae) {
             Methods.showMessage("Fatal Error", "Email Address Exception Occurred!",
                     "See: " + ae.getMessage());
@@ -159,5 +110,4 @@ public class EmailController {
                     "See: " + me.getMessage());
         }
     }
-
 }

@@ -11,34 +11,46 @@
       xmlns:f="jakarta.faces.core">
 
 <ui:composition>
-    <p:dialog id="EditDlg" header="Edit Notification" widgetVar="EditDialog"
+    <p:dialog id="CreateDlg" header="#{bundle.CreateNotification}" widgetVar="CreateDialog"
               modal="true" position="center" appendTo="@(body)" width="auto" height="auto"
               showEffect="slide" hideEffect="fade" responsive="true" >
-        <h:form id="EditForm" class="ui-datatable-data">
+        <h:form id="CreateForm" class="ui-datatable-data">
             <h:panelGroup id="display">
                 <table border="0" align="center" cellpadding="5" cellspacing="0">
                     <tbody>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                            <p:outputLabel value="Day" for="day"/>
+                            <p:outputLabel value="#{bundle.Day}" for="day"/>
                         </td>
                         <td align="left" valign="middle" bgcolor="oldlace" width="100%">
-                            <p:selectOneMenu id="day" value="#{notificationController.selected.days}"
-                                             required="true" requiredMessage="Day is Required!">
-                                <f:selectItem itemLabel="Select Day" itemValue="" noSelectionOption="true"/>
+                            <p:selectOneMenu id="day" value="#{notificationController.selected.day}"
+                                             required="true" requiredMessage="#{bundle.Day} is Required!">
+                                <f:selectItem itemLabel="#{bundle.SelectDay}" itemValue="" noSelectionOption="true"/>
                                 <f:selectItems value="#{notificationController.dayNames}"/>
                             </p:selectOneMenu>
                         </td>
                     </tr>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                            <p:outputLabel value="Hour" for="hour"/>
+                            <p:outputLabel value="#{bundle.Hour}" for="hour"/>
                         </td>
                         <td align="left" valign="middle" bgcolor="oldlace" width="100%">
                             <p:inputNumber id="hour" value="#{notificationController.selected.hour}"
                                            decimalPlaces="0" thousandSeparator=""
-                                           required="true" requiredMessage="Hour is Required!" >
+                                           required="true" requiredMessage="#{bundle.Hour} is Required!" >
                                 <f:validateDoubleRange minimum="0" maximum="23"/>
+                            </p:inputNumber>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="#{bundle.Minute}" for="minute"/>
+                        </td>
+                        <td align="left" valign="middle" bgcolor="oldlace" width="100%">
+                            <p:inputNumber id="minute" value="#{notificationController.selected.minute}"
+                                           decimalPlaces="0" thousandSeparator=""
+                                           required="true" requiredMessage="#{bundle.Minute} is Required!" >
+                                <f:validateDoubleRange minimum="0" maximum="59"/>
                             </p:inputNumber>
                         </td>
                     </tr>
@@ -51,18 +63,18 @@
                 <br/>
                 <div align="center">
                     <!-- SAVE button -->
-                    <p:commandButton value="Save" icon="fas fa-save" styleClass="rounded-button"
+                    <p:commandButton value="#{bundle.Save}" icon="fas fa-save" styleClass="rounded-button"
                                      ajax="false" actionListener="#{notificationController.create()}"
                                      update="display,:ListForm:datalist,:growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
-                                     oncomplete="handleSubmit(args,'EditDialog');"/>
+                                     oncomplete="handleSubmit(args,'CreateDialog');"/>
                     &nbsp;
                     <!--
                     CANCEL button: Call the cancel() method immediately without first rendering this Jakarta Faces page.
                     The cancel() method will make the selected country object null and show the List page.
                     -->
-                    <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                    <p:commandButton value="#{bundle.Cancel}" icon="fas fa-ban" styleClass="ui-button-outlined"
                                      action="#{notificationController.cancel()}" ajax="false" immediate="true"
-                                     onclick="PF('EditDialog').hide()"/>
+                                     onclick="PF('CreateDialog').hide()"/>
                 </div>
             </h:panelGroup>
         </h:form>

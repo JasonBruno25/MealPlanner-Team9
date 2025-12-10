@@ -35,11 +35,11 @@
                         -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <p:outputLabel value="First Name:" for="firstName"/>
+                                <p:outputLabel value="#{bundle.FirstName}:" for="firstName"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <p:inputText id="firstName" value="#{userController.signedInUser.firstName}"
-                                             required="true" requiredMessage="First Name is required!">
+                                             required="true" requiredMessage="#{bundle.FirstName} is required!">
                                     <f:validateLength minimum="2"/>
                                 </p:inputText>
                             </td>
@@ -51,7 +51,7 @@
                         -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <p:outputLabel value="Middle Name:" for="middleName"/>
+                                <p:outputLabel value="#{bundle.MiddleName}:" for="middleName"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <p:inputText id="middleName" value="#{userController.signedInUser.middleName}"
@@ -66,11 +66,11 @@
                         -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <p:outputLabel value="Last Name:" for="lastName"/>
+                                <p:outputLabel value="#{bundle.LastName}:" for="lastName"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <p:inputText id="lastName" value="#{userController.signedInUser.lastName}"
-                                             required="true" requiredMessage="Last Name is required!">
+                                             required="true" requiredMessage="#{bundle.LastName} is required!">
                                     <f:validateLength minimum="2"/>
                                 </p:inputText>
                             </td>
@@ -82,12 +82,12 @@
                         -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <p:outputLabel value="Address Line 1:" for="address1"/>
+                                <p:outputLabel value="#{bundle.AddressLine1}:" for="address1"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <p:inputText id="address1" value="#{userController.signedInUser.address1}"
                                              style="width:100%"
-                                             required="true" requiredMessage="Address Line 1 is required!">
+                                             required="true" requiredMessage="#{bundle.AddressLine1} is required!">
                                     <f:validateLength minimum="2"/>
                                 </p:inputText>
                             </td>
@@ -99,7 +99,7 @@
                         -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <p:outputLabel value="Address Line 2:" for="address2"/>
+                                <p:outputLabel value="#{bundle.AddressLine2}:" for="address2"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <p:inputText id="address2" value="#{userController.signedInUser.address2}"
@@ -113,11 +113,11 @@
                         -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <p:outputLabel value="City:" for="city"/>
+                                <p:outputLabel value="#{bundle.City}:" for="city"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <p:inputText id="city" value="#{userController.signedInUser.city}"
-                                             required="true" requiredMessage="City name is required!">
+                                             required="true" requiredMessage="#{bundle.City} is required!">
                                     <f:validateLength minimum="2"/>
                                 </p:inputText>
                             </td>
@@ -129,7 +129,7 @@
                         -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <p:outputLabel value="State Name:" for="stateName"/>
+                                <p:outputLabel value="#{bundle.StateName}:" for="stateName"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <p:selectOneMenu id="stateName" value="#{userController.signedInUser.stateName}">
@@ -145,11 +145,11 @@
                         -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <p:outputLabel value="Zip Code:" for="zipcode"/>
+                                <p:outputLabel value="#{bundle.ZipCode}:" for="zipcode"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <p:inputText id="zipcode" value="#{userController.signedInUser.zipcode}"
-                                             required="true" requiredMessage="Zip Code is requied!">
+                                             required="true" requiredMessage="#{bundle.ZipCode} is requied!">
                                     <f:validateLength minimum="5"/>
                                     <f:validator validatorId="zipCodeValidator"/>
                                 </p:inputText>
@@ -162,11 +162,11 @@
                         -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <p:outputLabel value="Email:" for="email"/>
+                                <p:outputLabel value="#{bundle.Email}:" for="email"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <p:inputText id="email" value="#{userController.signedInUser.email}"
-                                             required="true" requiredMessage="Email address is required!">
+                                             required="true" requiredMessage="#{bundle.Email} is required!">
                                     <f:validateLength minimum="2"/>
                                     <f:validator validatorId="emailValidator"/>
                                 </p:inputText>
@@ -180,7 +180,7 @@
                         -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Username:"/>
+                                <h:outputText value="#{bundle.Username}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                 <h:outputText value="#{userController.signedInUser.username}"/>
@@ -199,7 +199,7 @@
                             <tbody>
                             <tr>
                                 <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                    <p:outputLabel value="Two-Factor Authentication via Email:" for="twoFAEmail"/>
+                                    <p:outputLabel value="#{bundle.TwoFAEmail}:" for="twoFAEmail"/>
                                 </td>
                                 <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                     <p:toggleSwitch id="twoFAEmail" value="#{userController.twoFAonViaEmail}">
@@ -209,7 +209,7 @@
                             </tr>
                             <tr>
                                 <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                    <p:outputLabel value="Two-Factor Authentication via SMS:" for="twoFAsms"/>
+                                    <p:outputLabel value="#{bundle.TwoFASMS}:" for="twoFAsms"/>
                                 </td>
                                 <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                     <p:toggleSwitch id="twoFAsms" value="#{userController.twoFAonViaSMS}">
@@ -219,7 +219,7 @@
                             </tr>
                             <tr>
                                 <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                    <p:outputLabel for="cellPhoneNumber" value="Cell Phone Number:"/>
+                                    <p:outputLabel for="cellPhoneNumber" value="#{bundle.CellPhoneNumber}:"/>
                                 </td>
                                 <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                     <!--
@@ -232,13 +232,13 @@
                             </tr>
                             <tr>
                                 <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                    <p:outputLabel for="carrier" value="Cell Phone Carrier:"/>
+                                    <p:outputLabel for="carrier" value="#{bundle.CellPhoneCarrier}:"/>
                                 </td>
                                 <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                                     <p:selectOneMenu id="carrier"
                                                      value="#{userController.signedInUser.cellPhoneCarrier}">
 
-                                        <f:selectItem itemLabel="Select a Carrier" itemValue=""
+                                        <f:selectItem itemLabel="#{bundle.SelectCarrier}" itemValue=""
                                                       noSelectionOption="true"/>
                                         <f:selectItem itemLabel="AT&amp;T Mobility" itemValue="mms.att.net"/>
                                         <f:selectItem itemLabel="Boost Mobile" itemValue="myboostmobile.com"/>
@@ -266,7 +266,7 @@
                     |          SAVE Button         |
                     ================================
                     -->
-                    <p:commandButton id="submit" value="Save" icon="fas fa-save" styleClass="rounded-button"
+                    <p:commandButton id="submit" value="#{bundle.Save}" icon="fas fa-save" styleClass="rounded-button"
                                      ajax="false" action="#{userController.updateAccount()}"/>
                     &nbsp;
                     <!--
@@ -274,14 +274,14 @@
                     |         CANCEL Button        |
                     ================================
                     -->
-                    <p:button outcome="/userAccount/Profile" value="Cancel"
+                    <p:button outcome="/userAccount/Profile" value="#{bundle.Cancel}"
                               icon="fas fa-ban" styleClass="ui-button-outlined"/>
                     <br/><br/>
                 </h:form>
             </div>
         </c:if>
         <c:if test="#{userController.userIsSignedIn() == false}">
-            <div align="center"><h1>Cybercriminal Activity is Detected and Rejected!</h1></div>
+            <div align="center"><h1>Something went wrong! Please sign in</h1></div>
         </c:if>
     </ui:define>
 </ui:composition>

@@ -13,11 +13,12 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 @Entity
-@Table(name = "UserNotificationSchedule ")
+@Table(name = "UserNotificationSchedule")
 @NamedQueries({
         @NamedQuery(name = "UserNotificationSchedule.findByUserPrimaryKey", query = "SELECT p FROM UserNotificationSchedule p WHERE p.userId.id = :primaryKey")
         , @NamedQuery(name = "UserNotificationSchedule.findAll", query = "SELECT u FROM UserNotificationSchedule u")
         , @NamedQuery(name = "UserNotificationSchedule.findById", query = "SELECT u FROM UserNotificationSchedule u WHERE u.id = :id")
+        , @NamedQuery(name = "UserNotificationSchedule.findExact", query = "SELECT u FROM UserNotificationSchedule u WHERE u.day = :day AND u.hour = :hour AND u.minute = :minute AND u.userId = :userId")
 })
 public class UserNotificationSchedule implements Serializable {
     @Serial
@@ -38,8 +39,13 @@ public class UserNotificationSchedule implements Serializable {
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
-    @Column(name = "days")
-    private String days;
+    @Column(name = "day")
+    private String day;
+
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "minute")
+    private Integer minute;
 
     // user_id INT UNSIGNED NOT NULL,
     @JoinColumn(name = "user_id", referencedColumnName = "id")
@@ -68,12 +74,20 @@ public class UserNotificationSchedule implements Serializable {
         this.hour = hour;
     }
 
-    public String getDays() {
-        return days;
+    public String getDay() {
+        return day;
     }
 
-    public void setDays(String days) {
-        this.days = days;
+    public void setDay(String day) {
+        this.day = day;
+    }
+
+    public Integer getMinute() {
+        return minute;
+    }
+
+    public void setMinute(Integer minute) {
+        this.minute = minute;
     }
 
     public User getUserId() {
