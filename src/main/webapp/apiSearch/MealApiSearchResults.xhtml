@@ -3,7 +3,8 @@
   - Created by Christian Uceda on 2025.12.4
   - Copyright © 2025 Christian Uceda. All rights reserved.
   -->
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:ui="jakarta.faces.facelets"
       xmlns:h="jakarta.faces.html"
@@ -13,7 +14,7 @@
 
 <ui:composition template="/template/siteTemplate.xhtml">
     <ui:define name="title">
-        <h:outputText value="Meal Search Results" />
+        <h:outputText value="Meal Search Results"/>
     </ui:define>
 
     <ui:define name="editableContent">
@@ -25,7 +26,7 @@
 
         <!-- If the user refreshes the page, then unselect the current meal -->
         <f:metadata>
-            <f:viewAction action="#{mealApiController.unselect()}" rendered="#{facesContext.postback}" />
+            <f:viewAction action="#{mealApiController.unselect()}" rendered="#{facesContext.postback}"/>
         </f:metadata>
 
         <div align="center">
@@ -43,10 +44,27 @@
                                  rowKey="#{aMeal.id}"
                                  rows="5"
                                  rowsPerPageTemplate="5,10,15,20,30,40,50"
-                                 emptyMessage="No meal found for the search query entered!" >
+                                 emptyMessage="No meal found for the search query entered!">
 
-                        <p:ajax event="rowSelect"   update="addButton playButton"/>
-                        <p:ajax event="rowUnselect" update="addButton playButton"/>
+                        <p:ajax event="rowSelect"
+                                update="playButton groceryButton addUserFavButton addPublicFavButton"/>
+                        <p:ajax event="rowUnselect"
+                                update="playButton groceryButton addUserFavButton addPublicFavButton"/>
+
+                        <f:facet name="header">
+                            <div align="center">
+                                <p:inputText id="globalFilter"
+                                             onkeyup="PF('mealsDataTable').filter()"
+                                             filterMatchMode="contains"
+                                             style="width: 250px"
+                                             placeholder="Enter Global Search Query"/>
+                                &nbsp;
+                                <p:commandButton type="button" value="Clear All Filters"
+                                                 styleClass="ui-button-outlined"
+                                                 icon="fas fa-undo"
+                                                 onclick="PF('mealsDataTable').clearFilters()"/>
+                            </div>
+                        </f:facet>
 
                         <p:column headerText="Name" sortBy="#{aMeal.name}"
                                   filterBy="#{aMeal.name}" filterMatchMode="contains"
@@ -77,22 +95,41 @@
 
                         <p:column headerText="Ingredients"
                                   style="vertical-align: top; width: 200px">
-                            <h:outputText class="scrollableTextBox" value="#{mealApiController.getIngredientsAndMeasures(aMeal)}"/>
+                            <h:outputText class="scrollableTextBox"
+                                          value="#{mealApiController.getIngredientsAndMeasures(aMeal)}"/>
                         </p:column>
 
                         <f:facet name="footer">
                             <div align="center">
-                                <p:commandButton id="addButton" value="Add to Favorites" icon="fas fa-plus" styleClass="rounded-button"
-                                                 action="#{mealApiController.addToFavorites()}"
-                                                 update=":growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
-                                                 disabled="#{empty mealApiController.selected}"/>
-                                &nbsp;
-                                <p:commandButton id="playButton" value="Watch Tutorial" icon="fas fa-play" styleClass="rounded-button"
+
+                                <p:commandButton id="playButton" value="Watch Tutorial" icon="fas fa-play"
+                                                 styleClass="rounded-button"
                                                  update=":YoutubePlayForm" oncomplete="PF('YoutubePlayDialog').show()"
                                                  disabled="#{empty mealApiController.selected || empty mealApiController.toEmbedUrl(mealApiController.selected.videoUrl)}"/>
                                 &nbsp;
+                                <p:commandButton id="groceryButton" value="View Grocery List" icon="pi pi-shopping-cart"
+                                                 styleClass="rounded-button"
+                                                 ajax="false"
+                                                 action="#{mealApiController.buildGroceryListFromSearch}"
+                                                 disabled="#{empty mealApiController.selected}"/>
+                                &nbsp;
+                                <p:commandButton id="addUserFavButton" value="Add to My Favorites"
+                                                 icon="fas fa-user-plus"
+                                                 styleClass="rounded-button"
+                                                 action="#{mealApiController.addToUserFavorites()}"
+                                                 update=":growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
+                                                 disabled="#{empty mealApiController.selected}"/>
+                                &nbsp;
+                                <p:commandButton id="addPublicFavButton" value="Add to Public Favorites"
+                                                 icon="fas fa-globe"
+                                                 styleClass="rounded-button"
+                                                 action="#{mealApiController.addToPublicFavorites()}"
+                                                 update=":growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
+                                                 disabled="#{empty mealApiController.selected}"/>
+                                &nbsp;
                                 <p:button id="backButton" icon="fas fa-arrow-left" styleClass="ui-button-outlined"
                                           outcome="/apiSearch/MealApiSearch" value="Go Back"/>
+
                             </div>
                         </f:facet>
                     </p:dataTable>

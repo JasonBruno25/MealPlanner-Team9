@@ -8,9 +8,14 @@ import edu.vt.EntityBeans.Meal;
 
 import java.util.List;
 
+import edu.vt.EntityBeans.User;
+import jakarta.ejb.EJBTransactionRolledbackException;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
+import jakarta.transaction.TransactionalException;
+import jakarta.validation.constraints.Null;
 
 @Stateless
 public class MealFacade extends AbstractFacade<Meal> {
@@ -131,5 +136,28 @@ public class MealFacade extends AbstractFacade<Meal> {
         return getEntityManager().createQuery(
                         "SELECT m FROM Meal m ORDER BY m.name")
                 .getResultList();
+    }
+
+    public Meal getRandomByUser(Integer userId) {
+        try {
+            return (Meal) getEntityManager().createNamedQuery("Meal.getRandomByUserId")
+                    .setParameter("userId", userId)
+                    .setMaxResults(1)
+                    .getSingleResult();
+        } catch (NoResultException e) {
+            // Not found
+            return null;
+        }
+    }
+
+    public Meal getRandomPublic() {
+        try {
+            return (Meal) getEntityManager().createNamedQuery("Meal.getRandomPublic")
+                    .setMaxResults(1)
+                    .getSingleResult();
+        } catch (NoResultException e) {
+            // Not found
+            return null;
+        }
     }
 }

@@ -31,14 +31,24 @@
         <div align="center">
             <h:form id="MealListForm">
                 <p:panel header="List of Meals">
-                    <p:dataTable id="datalist" value="#{mealController.listOfMeals}" var="aMeal"
-                                 widgetVar="mealDataTable" selectionMode="single" selection="#{mealController.selected}"
-                                 reflow="true" showGridlines="true" paginator="true" rowKey="#{aMeal.id}" rows="5"
+                    <p:dataTable id="datalist"
+                                 value="#{mealController.listOfPublicMeals}"
+                                 var="aMeal"
+                                 widgetVar="mealDataTable"
+                                 selectionMode="single"
+                                 selection="#{mealController.selected}"
+                                 reflow="true"
+                                 showGridlines="true"
+                                 paginator="true"
+                                 rowKey="#{aMeal.id}"
+                                 rows="5"
                                  rowsPerPageTemplate="5,10,20,30,50,70,90"
                                  emptyMessage="No meal found for the search query entered!">
 
-                        <p:ajax event="rowSelect" update="createButton viewButton editButton deleteButton"/>
-                        <p:ajax event="rowUnselect" update="createButton viewButton editButton deleteButton"/>
+                        <p:ajax event="rowSelect"
+                                update="createButton viewButton editButton deleteButton playButton addMyFavButton"/>
+                        <p:ajax event="rowUnselect"
+                                update="createButton viewButton editButton deleteButton playButton addMyFavButton"/>
 
                         <!--
                         *************************
@@ -62,17 +72,44 @@
                         ********************
                         -->
                         <p:column headerText="Name" sortBy="#{aMeal.name}" filterBy="#{aMeal.name}"
-                                  filterMatchMode="contains" style="width: 300px; vertical-align: top">
+                                  filterMatchMode="contains" style="vertical-align:top; width: 100px">
                             <h:outputText value="#{aMeal.name}"/>
                         </p:column>
 
                         <!--
                         ********************
-                        *      Image       *
+                        *      Photo       *
                         ********************
                         -->
-                        <p:column headerText="Image" style="width: 80px; text-align: center; vertical-align: top">
-                            <h:graphicImage value="#{aMeal.imageUrl}" height="100px"/>
+                        <p:column headerText="Photo" style="width: 80px; text-align: center; vertical-align: top">
+                            <h:graphicImage value="#{aMeal.imageUrl}" width="80px"/>
+                        </p:column>
+
+                        <!--
+                        ********************
+                        *       Category       *
+                        ********************
+                        -->
+                        <p:column headerText="Category" sortBy="#{aMeal.category}" filterBy="#{aMeal.category}"
+                                  filterMatchMode="contains"
+                                  style="vertical-align: top; text-align: center; width: 100px">
+                            <h:outputText value="#{aMeal.category}"/>
+                        </p:column>
+
+                        <!--
+                        ********************
+                        *       Area       *
+                        ********************
+                        -->
+                        <p:column headerText="Area" sortBy="#{aMeal.area}" filterBy="#{aMeal.area}"
+                                  filterMatchMode="contains" style="vertical-align: top; width: 100px">
+                            <h:outputText value="#{aMeal.area}"/>
+                        </p:column>
+
+                        <!-- Instructions -->
+                        <p:column headerText="Instructions"
+                                  style="vertical-align: top; width: 200px">
+                            <h:outputText class="scrollableTextBox" value="#{aMeal.instructions}"/>
                         </p:column>
 
                         <!--
@@ -80,31 +117,11 @@
                         *  Ingredients with Measurements     *
                         ***************************************
                         -->
-                        <p:column headerText="Ingredients with Measurements"
-                                  style="text-align: left; vertical-align: top">
+                        <p:column headerText="Ingredients"
+                                  style="vertical-align: top; width: 200px">
                             <div class="scrollableTextBox">
-                                <!-- Adjust formatting if you later add a combined property -->
-                                <strong>Ingredients:</strong>
-                                <br/>
-                                <h:outputText value="#{aMeal.ingredients}" escape="false"/>
-                                <br/><br/>
-                                <strong>Measurements:</strong>
-                                <br/>
-                                <h:outputText value="#{aMeal.measures}" escape="false"/>
+                                <h:outputText value="#{mealController.getIngredientsAndMeasures(aMeal)}"/>
                             </div>
-                        </p:column>
-
-                        <!--
-                        *******************
-                        *     Video URL   *
-                        *******************
-                        -->
-                        <p:column headerText="Video" sortBy="#{aMeal.videoUrl}"
-                                  style="width: 50px; text-align: right; vertical-align: top">
-                            <a href="#{aMeal.videoUrl}" target="_blank">
-                                <h:graphicImage url="#{resource['images:wwwIcon.png']}" width="30px"
-                                                class="smallImage"/>
-                            </a>&nbsp;&nbsp;
                         </p:column>
 
                         <!--
@@ -147,6 +164,20 @@
                                                message="Are you sure you want to permanently delete the selected meal #{mealController.selected.name} from the database?"/>
                                 </p:commandButton>
 
+                                &nbsp;
+                                <p:commandButton id="playButton" value="Watch Tutorial" icon="fas fa-play"
+                                                 styleClass="rounded-button"
+                                                 update=":YoutubePlayForm" oncomplete="PF('YoutubePlayDialog').show()"
+                                                 disabled="#{empty mealController.selected || empty mealController.toEmbedUrl(mealController.selected.videoUrl)}"/>
+
+                                &nbsp;
+                                <p:commandButton id="addMyFavButton" value="Add to My Favorites"
+                                                 icon="fas fa-user-plus"
+                                                 styleClass="rounded-button"
+                                                 action="#{mealController.addToUserFavorites()}"
+                                                 update=":growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
+                                                 disabled="#{empty mealController.selected}"/>
+
                                 <p:confirmDialog id="confirmDialogBox" global="true" showEffect="fade" hideEffect="fade"
                                                  responsive="true" width="350">
                                     <div align="center">
@@ -169,6 +200,7 @@
         <ui:include src="/mealDataTable/Create.xhtml"/>
         <ui:include src="/mealDataTable/View.xhtml"/>
         <ui:include src="/mealDataTable/Edit.xhtml"/>
+        <ui:include src="/mealDataTable/YoutubePlayer.xhtml"/>
 
     </ui:define>
 </ui:composition>

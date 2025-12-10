@@ -13,18 +13,32 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.inject.Inject;
+import edu.vt.pojo.KrogerApi;
+import edu.vt.EntityBeans.Meal;
+import edu.vt.FacadeBeans.MealFacade;
+import jakarta.ejb.EJB;
+
 @SessionScoped
 @Named("mealApiController")
 public class MealApiController implements Serializable {
     private final String[] listOfCategories = Constants.MEAL_CATEGORIES;
     private final String[] listOfAreas = Constants.MEAL_AREAS;
-
+    @Inject
+    private KrogerApiController krogerApiController;
     private List<MealApi> listOfMealsFound;
     private MealApi selected;
-
     private String searchName;
     private String searchCategory;
     private String searchArea;
+
+    private String previousPage = "";
+
+    @EJB
+    private MealFacade mealFacade;
+
+    @Inject
+    private UserController userController;
 
     public String[] getListOfCategories() {
         return listOfCategories;
@@ -72,6 +86,14 @@ public class MealApiController implements Serializable {
 
     public void setSearchArea(String searchArea) {
         this.searchArea = searchArea;
+    }
+
+    public String getPreviousPage() {
+        return previousPage;
+    }
+
+    public void setPreviousPage(String previousPage) {
+        this.previousPage = previousPage;
     }
 
     public void unselect() {
@@ -152,8 +174,7 @@ public class MealApiController implements Serializable {
 
             try {
                 searchResultsJsonData = Methods.readUrlContent(searchApiUrl);
-            }
-            catch (Exception e) {
+            } catch (Exception e) {
                 Methods.showMessage("Information", "Api Unreachable!",
                         "Unable to obtain data from API URL " + searchApiUrl);
             }
@@ -180,8 +201,7 @@ public class MealApiController implements Serializable {
 
                     try {
                         idResultJsonData = Methods.readUrlContent(idApiUrl);
-                    }
-                    catch (Exception e) {
+                    } catch (Exception e) {
                         Methods.showMessage("Information", "API Unreachable!",
                                 "Unable to obtain data from API URL " + idApiUrl);
                     }
@@ -213,28 +233,28 @@ public class MealApiController implements Serializable {
                         ingredients += ingredient.trim() + ", ";
                     }
                     String measure = mealJsonObject.optString("strMeasure" + i, "");
-                    if(!measure.trim().isEmpty()) {
+                    if (!measure.trim().isEmpty()) {
                         measures += measure.trim() + ", ";
                     }
                 }
 
                 // Drop the last two characters ", "
-                String lastTwo = ingredients.substring(ingredients.length()-2);
+                String lastTwo = ingredients.substring(ingredients.length() - 2);
                 if (lastTwo.equals(", ")) {
-                    ingredients = ingredients.substring(0, ingredients.length()-2);
+                    ingredients = ingredients.substring(0, ingredients.length() - 2);
                 }
 
                 // Drop the last two characters ", "
-                lastTwo = measures.substring(measures.length()-2);
+                lastTwo = measures.substring(measures.length() - 2);
                 if (lastTwo.equals(", ")) {
-                    measures = measures.substring(0, measures.length()-2);
+                    measures = measures.substring(0, measures.length() - 2);
                 }
 
                 MealApi mealFound = new MealApi(id, name, category, area, instructions, imageUrl, videoUrl, ingredients, measures);
                 listOfMealsFound.add(mealFound);
                 index++;
             }
-        } catch(IOException e) {
+        } catch (IOException e) {
             Methods.showMessage("Information", "Unrecognized Search Query!",
                     "The Meal DB API provides no data for the search query entered!");
 
@@ -248,8 +268,127 @@ public class MealApiController implements Serializable {
         return "/apiSearch/MealApiSearchResults?faces-redirect=true";
     }
 
-    // TODO: Link this to user favorites
-    public void addToFavorites() {
+    public void addToUserFavorites() {
+        Methods.preserveMessages();
 
+        if (selected == null) {
+            Methods.showMessage("Information", "No Meal Selected!",
+                    "Please select a meal from the list first.");
+            return;
+        }
+
+        Integer userId = userController.getSignedInUser().getId();
+
+        Meal favorite = new Meal();
+        favorite.setName(selected.getName());
+        favorite.setImageUrl(selected.getImageUrl());
+        favorite.setVideoUrl(selected.getVideoUrl());
+        favorite.setInstructions(selected.getInstructions());
+        favorite.setIngredients(selected.getIngredients());
+        favorite.setMeasures(selected.getMeasures());
+        favorite.setCategory(selected.getCategory());
+        favorite.setArea(selected.getArea());
+        favorite.setUserId(userId);
+
+        try {
+            mealFacade.create(favorite);
+            Methods.showMessage("Information", "Added to My Favorites!",
+                    selected.getName() + " was added to your favorites.");
+        } catch (Exception e) {
+            Methods.showMessage("Fatal Error", "Unable to Save Favorite!",
+                    "An error occurred while saving your favorite meal.");
+        }
+    }
+
+    public void addToPublicFavorites() {
+        Methods.preserveMessages();
+
+        if (selected == null) {
+            Methods.showMessage("Information", "No Meal Selected!",
+                    "Please select a meal from the list first.");
+            return;
+        }
+
+        Meal favorite = new Meal();
+        favorite.setName(selected.getName());
+        favorite.setImageUrl(selected.getImageUrl());
+        favorite.setVideoUrl(selected.getVideoUrl());
+        favorite.setInstructions(selected.getInstructions());
+        favorite.setIngredients(selected.getIngredients());
+        favorite.setMeasures(selected.getMeasures());
+        favorite.setCategory(selected.getCategory());
+        favorite.setArea(selected.getArea());
+        favorite.setUserId(Constants.PUBLIC_USER_ID);
+
+        try {
+            mealFacade.create(favorite);
+            Methods.showMessage("Information", "Added to Public Favorites!",
+                    selected.getName() + " was added to the public favorites list.");
+        } catch (Exception e) {
+            Methods.showMessage("Fatal Error", "Unable to Save Public Favorite!",
+                    "An error occurred while saving the public favorite meal.");
+        }
+    }
+
+    public String buildGroceryListFromSearch() {
+        previousPage = "/apiSearch/MealApiSearchResults";
+        return buildGroceryListForSelectedMeal();
+    }
+
+    public String buildGroceryListForSelectedMeal() {
+        buildGroceryListInternal();
+
+        return "/groceryList/GroceryListResults.xhtml?faces-redirect=true";
+    }
+
+    private void buildGroceryListInternal() {
+        if (selected == null) {
+            return;
+        }
+
+        krogerApiController.unselect();
+        krogerApiController.setListOfProductsFound(new ArrayList<>());
+
+        String ingredientsStr = selected.getIngredients();
+        if (ingredientsStr == null || ingredientsStr.isBlank()) {
+            return;
+        }
+
+        String[] ingredients = ingredientsStr.split(",\\s*");
+
+        try {
+            String accessToken = krogerApiController.getKrogerAccessToken();
+            String locationId = krogerApiController.getUserLocationId();
+            if (locationId == null || locationId.isBlank()) {
+                locationId = Constants.KROGER_DEFAULT_LOCATION_ID;
+            }
+
+            for (String ingredientName : ingredients) {
+                if (ingredientName == null || ingredientName.isBlank()) {
+                    continue;
+                }
+
+                try {
+                    KrogerApi product =
+                            krogerApiController.findBestProductForIngredient(
+                                    ingredientName, accessToken, locationId);
+                    if (product != null) {
+                        krogerApiController.getListOfProductsFound().add(product);
+                    }
+                } catch (Exception e) {
+                    Methods.showMessage("Warning", "Ingredient Skipped",
+                            "An error occurred while searching for: " + ingredientName + ". It was skipped in the grocery list.");
+                }
+            }
+        } catch (Exception e) {
+            Methods.showMessage("Fatal Error", "Grocery List Error",
+                    "An error occurred while building your grocery list. Please try again later.");
+        }
+    }
+
+
+    public void updateStoreAndRebuildGroceryList() {
+        krogerApiController.updateUserStoreFromCoordinates();
+        buildGroceryListInternal();
     }
 }

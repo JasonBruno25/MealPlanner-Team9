@@ -7,15 +7,7 @@ package edu.vt.EntityBeans;
 import java.io.Serial;
 import java.io.Serializable;
 
-import jakarta.persistence.Basic;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.NamedQueries;
-import jakarta.persistence.NamedQuery;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
@@ -37,8 +29,9 @@ representing the Meal table in the MealDB database.
         , @NamedQuery(name = "Meal.findByIngredients", query = "SELECT m FROM Meal m WHERE m.ingredients = :ingredients")
         , @NamedQuery(name = "Meal.findByMeasures", query = "SELECT m FROM Meal m WHERE m.measures = :measures")
         , @NamedQuery(name = "Meal.findByUserId", query = "SELECT m FROM Meal m WHERE m.userId = :userId")
+        , @NamedQuery(name = "Meal.getRandomByUserId", query = "SELECT m FROM Meal m WHERE m.userId = :userId ORDER BY FUNCTION('RAND')")
+        , @NamedQuery(name = "Meal.getRandomPublic", query = "SELECT m FROM Meal m WHERE m.userId = 0 ORDER BY FUNCTION('RAND')")
 })
-
 public class Meal implements Serializable {
 
     /*
@@ -63,14 +56,20 @@ public class Meal implements Serializable {
     private String name;
 
     @Basic(optional = false)
-    @Size(max = 512)
+    @Size(max = 2048)
     @Column(name = "image_url")
     private String imageUrl;
 
     @Basic(optional = false)
-    @Size(max = 512)
+    @Size(max = 2048)
     @Column(name = "video_url")
     private String videoUrl;
+
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 4096)
+    @Column(name = "instructions")
+    private String instructions;
 
     @Basic(optional = false)
     @NotNull
@@ -86,14 +85,21 @@ public class Meal implements Serializable {
 
     @Basic(optional = false)
     @NotNull
+    @Size(min = 1, max = 128)
+    @Column(name = "category")
+    private String category;
+
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 128)
+    @Column(name = "area")
+    private String area;
+
+    @Basic(optional = false)
+    @NotNull
     @Column(name = "user_id")
     private Integer userId;
 
-    //==================================================================
-    // Class constructors for instantiating a Meal entity object to
-    // represent a row in the Meal table in the MealDB database.
-    //==================================================================
-    // A constructor method is invoked to instantiate an object from the Meal class
     public Meal() {
     }
 
@@ -101,13 +107,16 @@ public class Meal implements Serializable {
         this.id = id;
     }
 
-    public Meal(Integer id, String name, String imageUrl, String videoUrl, String ingredients, String measures, Integer userId) {
+    public Meal(Integer id, String name, String imageUrl, String videoUrl,
+                String ingredients, String measures, String category, String area, Integer userId) {
         this.id = id;
         this.name = name;
         this.imageUrl = imageUrl;
         this.videoUrl = videoUrl;
         this.ingredients = ingredients;
         this.measures = measures;
+        this.category = category;
+        this.area = area;
         this.userId = userId;
     }
 
@@ -148,6 +157,14 @@ public class Meal implements Serializable {
         this.videoUrl = videoUrl;
     }
 
+    public String getInstructions() {
+        return instructions;
+    }
+
+    public void setInstructions(String instructions) {
+        this.instructions = instructions;
+    }
+
     public String getIngredients() {
         return ingredients;
     }
@@ -162,6 +179,22 @@ public class Meal implements Serializable {
 
     public void setMeasures(String measures) {
         this.measures = measures;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public String getArea() {
+        return area;
+    }
+
+    public void setArea(String area) {
+        this.area = area;
     }
 
     public Integer getUserId() {
