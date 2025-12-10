@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  - Created by Jayden Stanfield and Osman Balci on 2025.12.09
+  - Copyright © 2025 Osman Balci. All rights reserved.
+  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui">
+
+<ui:composition template="/template/siteTemplate.xhtml">
+    <ui:define name="title">Generate Grocery List</ui:define>
+
+    <ui:define name="editableContent">
+        <div align="center">
+            <p:panel header="Grocery List">
+                <h:outputText value="This page will generate a grocery list from your favorite meals." />
+            </p:panel>
+        </div>
+    </ui:define>
+</ui:composition>
+
+</html>

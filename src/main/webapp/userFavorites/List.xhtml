@@ -1,23 +1,155 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  - Created by Jayden Stanfield and Osman Balci on 2025.12.09
+  - Copyright © 2025 Osman Balci. All rights reserved.
+-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
       xmlns:h="jakarta.faces.html"
-      xmlns:ui="jakarta.faces.facelets">
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="jakarta.tags.core">
 
 <ui:composition template="/template/siteTemplate.xhtml">
-
     <ui:define name="title">
-        <h:outputText value="User Favorites"/>
+        <h:outputText value="My Favorite Meals" />
     </ui:define>
 
     <ui:define name="editableContent">
-        <div align="center">
-            <h1>User Favorites</h1>
-            <br/>
-            <h:outputText value="This is a stub page for User Favorites. Implementation coming soon."/>
-        </div>
-    </ui:define>
 
+        <!-- Use mealController instead of userFavoriteController -->
+        <c:if test="#{facesContext.validationFailed}">
+            ${mealController.unselect()}
+        </c:if>
+
+        <f:metadata>
+            <f:viewAction action="#{mealController.unselect()}"
+                          rendered="#{facesContext.postback}" />
+        </f:metadata>
+
+        <div align="center">
+            <h:form id="UserFavoriteListForm">
+                <p:panel header="My Favorite Meals">
+
+                    <p:dataTable id="datalist"
+                                 value="#{mealController.listOfFavoriteMealsForCurrentUser}"
+                                 var="fav"
+                                 widgetVar="favoriteDataTable"
+                                 selectionMode="single"
+                                 selection="#{mealController.selected}"
+                                 reflow="true"
+                                 showGridlines="true"
+                                 paginator="true"
+                                 rowKey="#{fav.id}"
+                                 rows="5"
+                                 rowsPerPageTemplate="5,10,20,30,50,70,90"
+                                 emptyMessage="You have no favorite meals yet.">
+
+                        <f:facet name="header">
+                            <div align="center">
+                                <p:inputText id="globalFilter"
+                                             onkeyup="PF('favoriteDataTable').filter()"
+                                             filterMatchMode="contains"
+                                             style="width: 250px"
+                                             placeholder="Enter Global Search Query" />
+                                &nbsp;
+                                <p:commandButton type="button" value="Clear All Filters"
+                                                 styleClass="ui-button-outlined"
+                                                 icon="fas fa-undo"
+                                                 onclick="PF('favoriteDataTable').clearFilters()" />
+                            </div>
+                        </f:facet>
+
+                        <!-- Name -->
+                        <p:column headerText="Name"
+                                  sortBy="#{fav.name}"
+                                  filterBy="#{fav.name}"
+                                  filterMatchMode="contains"
+                                  style="vertical-align:top;">
+                            <h:outputText value="#{fav.name}" />
+                        </p:column>
+
+                        <!-- Photo -->
+                        <p:column headerText="Photo" style="width:80px; text-align:center;">
+                            <h:graphicImage value="#{fav.imageUrl}" height="100px"/>
+                        </p:column>
+
+                        <!-- Measurements -->
+                        <p:column headerText="Measurements"
+                                  style="text-align:left; vertical-align:top;">
+                            <div class="scrollableTextBox">
+                                <h:outputText value="#{fav.measures}" />
+                            </div>
+                        </p:column>
+
+                        <!-- Ingredients -->
+                        <p:column headerText="Ingredients"
+                                  style="text-align:left; vertical-align:top;">
+                            <div class="scrollableTextBox">
+                                <h:outputText value="#{fav.ingredients}" />
+                            </div>
+                        </p:column>
+
+                        <f:facet name="footer">
+                            <div align="center">
+
+                                <!-- Remove Favorite (now calls mealController.destroy) -->
+                                <p:commandButton id="deleteButton" value="Remove"
+                                                 icon="fas fa-trash-alt"
+                                                 styleClass="rounded-button"
+                                                 actionListener="#{mealController.destroy}"
+                                                 update="datalist,:growlInfoMessage,:growlErrorMessage"
+                                                 disabled="#{empty mealController.selected}">
+                                    <p:confirm header="Removal Confirmation"
+                                               message="Remove #{mealController.selected.name} from your favorites?" />
+                                </p:commandButton>
+
+                                &nbsp;&nbsp;
+
+                                <!-- Watch Tutorial (optional: still using YouTube dialog) -->
+                                <p:commandButton id="playButton" value="Watch Tutorial"
+                                                 icon="fas fa-play"
+                                                 styleClass="rounded-button"
+                                                 update=":YoutubePlayDlg"
+                                                 oncomplete="PF('YoutubePlayDialog').show()"
+                                                 disabled="#{empty mealController.selected or empty mealController.selected.videoUrl}" />
+
+                                &nbsp;&nbsp;
+
+                                <!-- Generate Grocery List -->
+                                <p:commandButton value="Generate Grocery List"
+                                                 icon="fas fa-shopping-cart"
+                                                 styleClass="rounded-button ui-button-success"
+                                                 onclick="window.location='userFavorites/Grocery.xhtml'; return false;" />
+
+                            </div>
+
+                            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade"
+                                             responsive="true" width="350">
+                                <div align="center">
+                                    <p:commandButton value="No" type="button"
+                                                     styleClass="ui-confirmdialog-no"
+                                                     icon="fas fa-window-close" />
+                                    &nbsp;
+                                    <p:commandButton value="Yes" type="button"
+                                                     class="ui-confirmdialog-yes ui-button-danger"
+                                                     icon="fas fa-check-square" />
+                                </div>
+                            </p:confirmDialog>
+
+                        </f:facet>
+
+                    </p:dataTable>
+
+                </p:panel>
+            </h:form>
+        </div>
+
+        <!-- YouTube dialog still included -->
+        <ui:include src="/userFavorites/userFavoritesYoutubePlayer.xhtml" />
+
+    </ui:define>
 </ui:composition>
 </html>

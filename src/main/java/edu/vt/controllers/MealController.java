@@ -25,6 +25,8 @@ import java.util.logging.Logger;
 import jakarta.ejb.EJB;
 import jakarta.ejb.EJBException;
 
+import java.util.ArrayList;
+
 @Named("mealController")
 @SessionScoped
 public class MealController implements Serializable {
@@ -150,6 +152,24 @@ public class MealController implements Serializable {
         }
         return listOfKrogerIngredients;
     }
+
+    //List of meals favorited by the signed-in user
+    public List<Meal> getListOfFavoriteMealsForCurrentUser() {
+        // No signed-in user, return empty list
+        if (userController == null || userController.getSignedInUser() == null) {
+            return new ArrayList<>();
+        }
+
+        Integer uid = userController.getSignedInUser().getId();
+        List<Meal> favorites = mealFacade.findByUserId(uid);
+
+        if (favorites != null) {
+            favorites.sort(Comparator.comparing(Meal::getName));
+        }
+
+        return favorites;
+    }
+
 
     /*
     ================
