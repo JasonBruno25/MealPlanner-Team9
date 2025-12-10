@@ -9,6 +9,7 @@ import edu.vt.FacadeBeans.MealFacade;
 import edu.vt.controllers.util.JsfUtil;
 import edu.vt.controllers.util.JsfUtil.PersistAction;
 import edu.vt.globals.Methods;
+import edu.vt.pojo.MealApi;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -65,6 +66,9 @@ public class MealController implements Serializable {
 
     @Inject
     private UserController userController;
+
+    @Inject
+    private MealApiController mealApiController;
 
     /*
     =========================
@@ -304,4 +308,31 @@ public class MealController implements Serializable {
         }
         return 0.0;
     }
+
+    public String buildGroceryListForFavoriteMeal() {
+        Methods.preserveMessages();
+
+        if (selected == null) {
+            Methods.showMessage("Information", "No Favorite Selected!",
+                    "Please select a meal from your favorites first.");
+            return "";
+        }
+
+        MealApi favoriteMeal = new MealApi(
+                null,
+                selected.getName(),
+                null,                         // category (not stored for favorites)
+                null,                          // area
+                null,                          // instructions
+                selected.getImageUrl(),
+                selected.getVideoUrl(),
+                selected.getIngredients(),
+                selected.getMeasures()
+        );
+
+        mealApiController.setSelected(favoriteMeal);
+
+        return mealApiController.buildGroceryListForSelectedMeal();
+    }
+
 }

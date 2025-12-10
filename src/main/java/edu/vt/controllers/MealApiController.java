@@ -18,27 +18,20 @@ import edu.vt.pojo.KrogerApi;
 import edu.vt.EntityBeans.Meal;
 import edu.vt.FacadeBeans.MealFacade;
 import jakarta.ejb.EJB;
-import jakarta.inject.Inject;
-
 
 @SessionScoped
 @Named("mealApiController")
 public class MealApiController implements Serializable {
+    private static final int GUEST_USER_ID = 0;
     private final String[] listOfCategories = Constants.MEAL_CATEGORIES;
     private final String[] listOfAreas = Constants.MEAL_AREAS;
-
     @Inject
     private KrogerApiController krogerApiController;
-
     private List<MealApi> listOfMealsFound;
     private MealApi selected;
-
     private String searchName;
     private String searchCategory;
     private String searchArea;
-
-    private static final int GUEST_USER_ID = 0;
-
     @EJB
     private MealFacade mealFacade;
 
@@ -265,7 +258,6 @@ public class MealApiController implements Serializable {
         return "/apiSearch/MealApiSearchResults?faces-redirect=true";
     }
 
-    // TODO: Link this to user favorites
     public void addToFavorites() {
         Methods.preserveMessages();
 
