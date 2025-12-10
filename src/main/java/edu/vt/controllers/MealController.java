@@ -169,6 +169,9 @@ public class MealController implements Serializable {
 
     public void prepareCreate() {
         selected = new Meal();
+        selected.setInstructions("lorem ipsum");
+        selected.setCategory("afdgdhgfjghkhjk");
+        selected.setArea("Earth");
         listOfKrogerIngredients = null;
     }
 

@@ -44,6 +44,7 @@ CREATE TABLE Meal (
     name VARCHAR(128) NOT NULL,
     image_url VARCHAR(512),
     video_url VARCHAR(512),
+    instructions VARCHAR(4096) NOT NULL,
     ingredients VARCHAR(1024) NOT NULL,
     measures VARCHAR(1024) NOT NULL,
     category VARCHAR(128) NOT NULL,
