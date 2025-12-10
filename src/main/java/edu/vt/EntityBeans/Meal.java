@@ -100,7 +100,8 @@ public class Meal implements Serializable {
     @Column(name = "user_id")
     private Integer userId;
 
-    public Meal() {}
+    public Meal() {
+    }
 
     public Meal(Integer id) {
         this.id = id;
@@ -202,20 +203,6 @@ public class Meal implements Serializable {
 
     public void setUserId(Integer userId) {
         this.userId = userId;
-    }
-
-    public String getCategory() {
-        return category;
-    }
-    public void setCategory(String category) {
-        this.category = category;
-    }
-
-    public String getArea() {
-        return area;
-    }
-    public void setArea(String area) {
-        this.area = area;
     }
 
     /*
