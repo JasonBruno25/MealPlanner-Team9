@@ -15,6 +15,11 @@ import java.util.List;
 
 import jakarta.inject.Inject;
 import edu.vt.pojo.KrogerApi;
+import edu.vt.EntityBeans.Meal;
+import edu.vt.FacadeBeans.MealFacade;
+import jakarta.ejb.EJB;
+import jakarta.inject.Inject;
+
 
 @SessionScoped
 @Named("mealApiController")
@@ -31,6 +36,14 @@ public class MealApiController implements Serializable {
     private String searchName;
     private String searchCategory;
     private String searchArea;
+
+    private static final int GUEST_USER_ID = 0;
+
+    @EJB
+    private MealFacade mealFacade;
+
+    @Inject
+    private UserController userController;
 
     public String[] getListOfCategories() {
         return listOfCategories;
@@ -254,6 +267,40 @@ public class MealApiController implements Serializable {
 
     // TODO: Link this to user favorites
     public void addToFavorites() {
+        Methods.preserveMessages();
+
+        if (selected == null) {
+            Methods.showMessage("Information", "No Meal Selected!",
+                    "Please select a meal from the list first.");
+            return;
+        }
+
+        // Determine which user owns this favorite
+        Integer userId;
+        if (userController != null && userController.getSignedInUser() != null) {
+            userId = userController.getSignedInUser().getId();
+        } else {
+            // Fall back to Guest user if no one is signed in
+            userId = GUEST_USER_ID;
+        }
+
+        // Create a new Meal entity representing this favorite
+        Meal favorite = new Meal();
+        favorite.setName(selected.getName());
+        favorite.setImageUrl(selected.getImageUrl());
+        favorite.setVideoUrl(selected.getVideoUrl());
+        favorite.setIngredients(selected.getIngredients());
+        favorite.setMeasures(selected.getMeasures());
+        favorite.setUserId(userId);
+
+        try {
+            mealFacade.create(favorite);
+            Methods.showMessage("Information", "Added to Favorites!",
+                    selected.getName() + " was added to your favorites.");
+        } catch (Exception e) {
+            Methods.showMessage("Fatal Error", "Unable to Save Favorite!",
+                    "An error occurred while saving your favorite meal.");
+        }
 
     }
 
