@@ -86,28 +86,37 @@ public class Meal implements Serializable {
 
     @Basic(optional = false)
     @NotNull
+    @Size(min = 1, max = 128)
+    @Column(name = "category")
+    private String category;
+
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 128)
+    @Column(name = "area")
+    private String area;
+
+    @Basic(optional = false)
+    @NotNull
     @Column(name = "user_id")
     private Integer userId;
 
-    //==================================================================
-    // Class constructors for instantiating a Meal entity object to
-    // represent a row in the Meal table in the MealDB database.
-    //==================================================================
-    // A constructor method is invoked to instantiate an object from the Meal class
-    public Meal() {
-    }
+    public Meal() {}
 
     public Meal(Integer id) {
         this.id = id;
     }
 
-    public Meal(Integer id, String name, String imageUrl, String videoUrl, String ingredients, String measures, Integer userId) {
+    public Meal(Integer id, String name, String imageUrl, String videoUrl,
+                String ingredients, String measures, String category, String area, Integer userId) {
         this.id = id;
         this.name = name;
         this.imageUrl = imageUrl;
         this.videoUrl = videoUrl;
         this.ingredients = ingredients;
         this.measures = measures;
+        this.category = category;
+        this.area = area;
         this.userId = userId;
     }
 
@@ -170,6 +179,20 @@ public class Meal implements Serializable {
 
     public void setUserId(Integer userId) {
         this.userId = userId;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public String getArea() {
+        return area;
+    }
+    public void setArea(String area) {
+        this.area = area;
     }
 
     /*

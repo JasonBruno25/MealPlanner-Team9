@@ -84,6 +84,26 @@
                         </p:column>
 
                         <!--
+                        ********************
+                        *       Category       *
+                        ********************
+                        -->
+                        <p:column headerText="Category" sortBy="#{aMeal.category}" filterBy="#{aMeal.category}"
+                                  filterMatchMode="contains" style="width: 80px; vertical-align: top">
+                            <h:outputText value="#{aMeal.category}"/>
+                        </p:column>
+
+                        <!--
+                        ********************
+                        *       Area       *
+                        ********************
+                        -->
+                        <p:column headerText="Area" sortBy="#{aMeal.area}" filterBy="#{aMeal.area}"
+                                  filterMatchMode="contains" style="width: 80px; vertical-align: top">
+                            <h:outputText value="#{aMeal.area}"/>
+                        </p:column>
+
+                        <!--
                         ***************************************
                         *  Ingredients with Measurements     *
                         ***************************************
