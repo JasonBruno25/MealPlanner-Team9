@@ -76,17 +76,17 @@
 
                             <p:submenu label="Search" icon="fas fa-search">
                                 <!-- Visible to everyone -->
-                                <p:menuitem value="Meal Database Search"
+                                <p:menuitem value="Meal Database"
                                             outcome="/databaseSearch/SearchMeal"
                                             icon="fas fa-database"/>
 
                                 <!-- Only visible when user is signed in -->
                                 <c:if test="#{userController.userIsSignedIn() == true}">
-                                    <p:menuitem value="Meal API Search"
+                                    <p:menuitem value="Meal API"
                                                 outcome="/apiSearch/MealApiSearch"
                                                 icon="fas fa-globe"/>
 
-                                    <p:menuitem value="Kroger Database Search"
+                                    <p:menuitem value="Kroger Database"
                                                 outcome="/databaseSearch/SearchKroger"
                                                 icon="fas fa-shopping-cart"/>
                                 </c:if>
@@ -94,7 +94,7 @@
 
                             <!-- Menu Options IF a User is Signed In -->
                             <c:if test="#{userController.userIsSignedIn() == true}">
- 
+
                                 <p:menuitem value="User Favorites" outcome="/userFavorites/List" icon="fas fa-heart"/>
 
                                 <p:menuitem outcome="/userAccount/Profile">
