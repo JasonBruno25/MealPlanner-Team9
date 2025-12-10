@@ -22,7 +22,6 @@ import jakarta.ejb.EJB;
 @SessionScoped
 @Named("mealApiController")
 public class MealApiController implements Serializable {
-    private static final int GUEST_USER_ID = 0;
     private final String[] listOfCategories = Constants.MEAL_CATEGORIES;
     private final String[] listOfAreas = Constants.MEAL_AREAS;
     @Inject
@@ -32,6 +31,9 @@ public class MealApiController implements Serializable {
     private String searchName;
     private String searchCategory;
     private String searchArea;
+
+    private String previousPage = "";
+
     @EJB
     private MealFacade mealFacade;
 
@@ -84,6 +86,14 @@ public class MealApiController implements Serializable {
 
     public void setSearchArea(String searchArea) {
         this.searchArea = searchArea;
+    }
+
+    public String getPreviousPage() {
+        return previousPage;
+    }
+
+    public void setPreviousPage(String previousPage) {
+        this.previousPage = previousPage;
     }
 
     public void unselect() {
@@ -258,7 +268,7 @@ public class MealApiController implements Serializable {
         return "/apiSearch/MealApiSearchResults?faces-redirect=true";
     }
 
-    public void addToFavorites() {
+    public void addToUserFavorites() {
         Methods.preserveMessages();
 
         if (selected == null) {
@@ -267,20 +277,13 @@ public class MealApiController implements Serializable {
             return;
         }
 
-        // Determine which user owns this favorite
-        Integer userId;
-        if (userController != null && userController.getSignedInUser() != null) {
-            userId = userController.getSignedInUser().getId();
-        } else {
-            // Fall back to Guest user if no one is signed in
-            userId = GUEST_USER_ID;
-        }
+        Integer userId = userController.getSignedInUser().getId();
 
-        // Create a new Meal entity representing this favorite
         Meal favorite = new Meal();
         favorite.setName(selected.getName());
         favorite.setImageUrl(selected.getImageUrl());
         favorite.setVideoUrl(selected.getVideoUrl());
+        favorite.setInstructions(selected.getInstructions());
         favorite.setIngredients(selected.getIngredients());
         favorite.setMeasures(selected.getMeasures());
         favorite.setCategory(selected.getCategory());
@@ -289,17 +292,52 @@ public class MealApiController implements Serializable {
 
         try {
             mealFacade.create(favorite);
-            Methods.showMessage("Information", "Added to Favorites!",
+            Methods.showMessage("Information", "Added to My Favorites!",
                     selected.getName() + " was added to your favorites.");
         } catch (Exception e) {
             Methods.showMessage("Fatal Error", "Unable to Save Favorite!",
                     "An error occurred while saving your favorite meal.");
         }
+    }
 
+    public void addToPublicFavorites() {
+        Methods.preserveMessages();
+
+        if (selected == null) {
+            Methods.showMessage("Information", "No Meal Selected!",
+                    "Please select a meal from the list first.");
+            return;
+        }
+
+        Meal favorite = new Meal();
+        favorite.setName(selected.getName());
+        favorite.setImageUrl(selected.getImageUrl());
+        favorite.setVideoUrl(selected.getVideoUrl());
+        favorite.setInstructions(selected.getInstructions());
+        favorite.setIngredients(selected.getIngredients());
+        favorite.setMeasures(selected.getMeasures());
+        favorite.setCategory(selected.getCategory());
+        favorite.setArea(selected.getArea());
+        favorite.setUserId(Constants.PUBLIC_USER_ID);
+
+        try {
+            mealFacade.create(favorite);
+            Methods.showMessage("Information", "Added to Public Favorites!",
+                    selected.getName() + " was added to the public favorites list.");
+        } catch (Exception e) {
+            Methods.showMessage("Fatal Error", "Unable to Save Public Favorite!",
+                    "An error occurred while saving the public favorite meal.");
+        }
+    }
+
+    public String buildGroceryListFromSearch() {
+        previousPage = "/apiSearch/MealApiSearchResults";
+        return buildGroceryListForSelectedMeal();
     }
 
     public String buildGroceryListForSelectedMeal() {
         buildGroceryListInternal();
+
         return "/groceryList/GroceryListResults.xhtml?faces-redirect=true";
     }
 

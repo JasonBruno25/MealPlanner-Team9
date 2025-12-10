@@ -8,6 +8,7 @@ import edu.vt.EntityBeans.Meal;
 import edu.vt.FacadeBeans.MealFacade;
 import edu.vt.controllers.util.JsfUtil;
 import edu.vt.controllers.util.JsfUtil.PersistAction;
+import edu.vt.globals.Constants;
 import edu.vt.globals.Methods;
 import edu.vt.pojo.MealApi;
 import jakarta.enterprise.context.SessionScoped;
@@ -20,6 +21,7 @@ import edu.vt.FacadeBeans.KrogerIngredientFacade;
 import java.io.Serializable;
 import java.util.Comparator;
 import java.util.List;
+import java.util.concurrent.ConcurrentSkipListMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -33,12 +35,14 @@ import java.util.ArrayList;
 public class MealController implements Serializable {
 
     private static final int GUEST_USER_ID = 2; //user: Guest123 password: Guest123!
+
     /*
     ===============================
     Instance Variables (Properties)
     ===============================
      */
-    private List<Meal> listOfMeals = null;
+    private List<Meal> listOfPublicMeals = null;
+
     private List<KrogerIngredient> listOfKrogerIngredients = null;
     private List<Meal> searchItems = null;
     private Meal selected;
@@ -137,14 +141,14 @@ public class MealController implements Serializable {
         listOfKrogerIngredients = null;
     }
 
-    public List<Meal> getListOfMeals() {
-        if (listOfMeals == null) {
-            listOfMeals = mealFacade.findAllMeals();
-            if (listOfMeals != null) {
-                listOfMeals.sort(Comparator.comparing(Meal::getName));
-            }
+    public List<Meal> getListOfPublicMeals() {
+
+        listOfPublicMeals = mealFacade.findByUserId(Constants.PUBLIC_USER_ID);
+        if (listOfPublicMeals != null) {
+            listOfPublicMeals.sort(Comparator.comparing(Meal::getName));
         }
-        return listOfMeals;
+
+        return listOfPublicMeals;
     }
 
     public List<KrogerIngredient> getListOfKrogerIngredients() {
@@ -230,7 +234,7 @@ public class MealController implements Serializable {
         persist(PersistAction.CREATE, "New meal is successfully created!");
         if (!JsfUtil.isValidationFailed()) {
             selected = null;
-            listOfMeals = null;
+            listOfPublicMeals = null;
             listOfKrogerIngredients = null;
         }
     }
@@ -240,7 +244,7 @@ public class MealController implements Serializable {
         persist(PersistAction.UPDATE, "Meal was Successfully Updated!");
         if (!JsfUtil.isValidationFailed()) {
             selected = null;
-            listOfMeals = null;
+            listOfPublicMeals = null;
             listOfKrogerIngredients = null;
         }
     }
@@ -250,7 +254,7 @@ public class MealController implements Serializable {
         persist(PersistAction.DELETE, "Meal was Successfully Deleted!");
         if (!JsfUtil.isValidationFailed()) {
             selected = null;
-            listOfMeals = null;
+            listOfPublicMeals = null;
             listOfKrogerIngredients = null;
         }
     }
@@ -316,6 +320,26 @@ public class MealController implements Serializable {
         return searchItems;
     }
 
+    public String getIngredientsAndMeasures(Meal meal) {
+        if (meal.getIngredients().isEmpty() || meal.getMeasures().isEmpty()) {
+            return "";
+        }
+
+        String[] ingredients = meal.getIngredients().split(", ");
+        String[] measures = meal.getMeasures().split(", ");
+
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < ingredients.length && i < measures.length; i++) {
+            sb.append(ingredients[i]);
+            sb.append(" (");
+            sb.append(measures[i]);
+            sb.append("), ");
+        }
+        sb.delete(sb.length() - 2, sb.length());
+
+        return sb.toString();
+    }
+
     // Helper method for total price calculation
     public Double getTotalIngredientPrice() {
         if (selected != null && listOfKrogerIngredients != null) {
@@ -338,18 +362,92 @@ public class MealController implements Serializable {
         MealApi favoriteMeal = new MealApi(
                 null,
                 selected.getName(),
-                null,                         // category (not stored for favorites)
-                null,                          // area
-                null,                          // instructions
+                selected.getCategory(),
+                selected.getArea(),
+                selected.getInstructions(),
                 selected.getImageUrl(),
                 selected.getVideoUrl(),
                 selected.getIngredients(),
                 selected.getMeasures()
         );
 
+        mealApiController.setPreviousPage("/userFavorites/List");
         mealApiController.setSelected(favoriteMeal);
 
         return mealApiController.buildGroceryListForSelectedMeal();
     }
 
+    public void addToUserFavorites() {
+        Methods.preserveMessages();
+
+        if (selected == null) {
+            Methods.showMessage("Information", "No Meal Selected!",
+                    "Please select a meal from the list first.");
+            return;
+        }
+
+        // User not signed in
+        if (userController == null || userController.getSignedInUser() == null) {
+            Methods.showMessage("Information", "Unable to Add!",
+                    "To add a meal to your favorites, a user must have signed in!");
+            return;
+        }
+
+        Integer userId;
+        if (userController != null && userController.getSignedInUser() != null) {
+            userId = userController.getSignedInUser().getId();
+        } else {
+            userId = GUEST_USER_ID;
+        }
+
+        Meal favorite = new Meal();
+        favorite.setName(selected.getName());
+        favorite.setImageUrl(selected.getImageUrl());
+        favorite.setVideoUrl(selected.getVideoUrl());
+        favorite.setInstructions(selected.getInstructions());
+        favorite.setIngredients(selected.getIngredients());
+        favorite.setMeasures(selected.getMeasures());
+        favorite.setCategory(selected.getCategory());
+        favorite.setArea(selected.getArea());
+        favorite.setUserId(userId);
+
+        try {
+            mealFacade.create(favorite);
+            Methods.showMessage("Information", "Added to My Favorites!",
+                    selected.getName() + " was added to your favorites.");
+        } catch (Exception e) {
+            Methods.showMessage("Fatal Error", "Unable to Save Favorite!",
+                    "An error occurred while saving your favorite meal.");
+        }
+    }
+
+    public void addToPublicFavorites() {
+        Methods.preserveMessages();
+
+        if (selected == null) {
+            Methods.showMessage("Information", "No Meal Selected!",
+                    "Please select a meal from the list first.");
+            return;
+        }
+
+        Meal favorite = new Meal();
+        favorite.setName(selected.getName());
+        favorite.setImageUrl(selected.getImageUrl());
+        favorite.setVideoUrl(selected.getVideoUrl());
+        favorite.setInstructions(selected.getInstructions());
+        favorite.setIngredients(selected.getIngredients());
+        favorite.setMeasures(selected.getMeasures());
+        favorite.setCategory(selected.getCategory());
+        favorite.setArea(selected.getArea());
+        favorite.setUserId(Constants.PUBLIC_USER_ID);
+
+        try {
+            mealFacade.create(favorite);
+            Methods.showMessage("Information", "Added to Public Favorites!",
+                    selected.getName() + " was added to the public favorites list.");
+        } catch (Exception e) {
+            Methods.showMessage("Fatal Error", "Unable to Save Public Favorite!",
+                    "An error occurred while saving the public favorite meal.");
+        }
+    }
 }

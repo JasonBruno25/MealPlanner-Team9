@@ -47,8 +47,10 @@
                                  rowsPerPageTemplate="5,10,20,30,50,70,90"
                                  emptyMessage="You have no favorite meals yet.">
 
-                        <p:ajax event="rowSelect" update="deleteButton playButton groceryButton"/>
-                        <p:ajax event="rowUnselect" update="deleteButton playButton groceryButton"/>
+                        <p:ajax event="rowSelect"
+                                update="viewButton deleteButton playButton groceryButton addPublicFavButton"/>
+                        <p:ajax event="rowUnselect"
+                                update="viewButton deleteButton playButton groceryButton addPublicFavButton"/>
 
                         <f:facet name="header">
                             <div align="center">
@@ -70,13 +72,13 @@
                                   sortBy="#{fav.name}"
                                   filterBy="#{fav.name}"
                                   filterMatchMode="contains"
-                                  style="vertical-align:top;">
+                                  style="vertical-align:top; width: 100px">
                             <h:outputText value="#{fav.name}"/>
                         </p:column>
 
                         <!-- Photo -->
-                        <p:column headerText="Photo" style="width:80px; text-align:center;">
-                            <h:graphicImage value="#{fav.imageUrl}" height="100px"/>
+                        <p:column headerText="Photo" style="vertical-align: top; text-align: center; width: 80px">
+                            <h:graphicImage value="#{fav.imageUrl}" width="80px"/>
                         </p:column>
 
                         <!--
@@ -85,7 +87,8 @@
                         ********************
                         -->
                         <p:column headerText="Category" sortBy="#{fav.category}" filterBy="#{fav.category}"
-                                  filterMatchMode="contains" style="width: 80px; vertical-align: top">
+                                  filterMatchMode="contains"
+                                  style="vertical-align: top; text-align: center; width: 100px">
                             <h:outputText value="#{fav.category}"/>
                         </p:column>
 
@@ -95,23 +98,21 @@
                         ********************
                         -->
                         <p:column headerText="Area" sortBy="#{fav.area}" filterBy="#{fav.area}"
-                                  filterMatchMode="contains" style="width: 80px; vertical-align: top">
+                                  filterMatchMode="contains" style="vertical-align: top; width: 100px">
                             <h:outputText value="#{fav.area}"/>
                         </p:column>
 
-                        <!-- Measurements -->
-                        <p:column headerText="Measurements"
-                                  style="text-align:left; vertical-align:top;">
-                            <div class="scrollableTextBox">
-                                <h:outputText value="#{fav.measures}"/>
-                            </div>
+                        <!-- Instructions -->
+                        <p:column headerText="Instructions"
+                                  style="vertical-align: top; width: 200px">
+                            <h:outputText class="scrollableTextBox" value="#{fav.instructions}"/>
                         </p:column>
 
                         <!-- Ingredients -->
                         <p:column headerText="Ingredients"
-                                  style="text-align:left; vertical-align:top;">
+                                  style="vertical-align: top; width: 200px">
                             <div class="scrollableTextBox">
-                                <h:outputText value="#{fav.ingredients}"/>
+                                <h:outputText value="#{mealController.getIngredientsAndMeasures(fav)}"/>
                             </div>
                         </p:column>
 
@@ -135,9 +136,8 @@
                                                message="Remove #{mealController.selected.name} from your favorites?"/>
                                 </p:commandButton>
 
-                                &nbsp;&nbsp;
+                                &nbsp;
 
-                                <!-- Watch Tutorial (optional: still using YouTube dialog) -->
                                 <p:commandButton id="playButton" value="Watch Tutorial"
                                                  icon="fas fa-play"
                                                  styleClass="rounded-button"
@@ -145,11 +145,19 @@
                                                  oncomplete="PF('YoutubePlayDialog').show()"
                                                  disabled="#{empty mealController.selected or empty mealController.selected.videoUrl}"/>
 
-                                &nbsp;&nbsp;
+                                &nbsp;
                                 <p:commandButton id="groceryButton" value="View Grocery List" icon="pi pi-shopping-cart"
                                                  styleClass="rounded-button"
                                                  ajax="false"
                                                  action="#{mealController.buildGroceryListForFavoriteMeal()}"
+                                                 disabled="#{empty mealController.selected}"/>
+
+                                &nbsp;
+                                <p:commandButton id="addPublicFavButton" value="Add to Public Favorites"
+                                                 icon="fas fa-globe"
+                                                 styleClass="rounded-button"
+                                                 action="#{mealController.addToPublicFavorites()}"
+                                                 update=":growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
                                                  disabled="#{empty mealController.selected}"/>
 
                             </div>
@@ -177,7 +185,7 @@
 
         <!-- YouTube dialog still included -->
         <ui:include src="/userFavorites/View.xhtml"/>
-        <ui:include src="/userFavorites/userFavoritesYoutubePlayer.xhtml" />
+        <ui:include src="/userFavorites/userFavoritesYoutubePlayer.xhtml"/>
 
     </ui:define>
 </ui:composition>
