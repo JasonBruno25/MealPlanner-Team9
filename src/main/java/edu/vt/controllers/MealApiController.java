@@ -101,6 +101,10 @@ public class MealApiController implements Serializable {
     }
 
     public String getIngredientsAndMeasures(MealApi meal) {
+        if (meal == null) {
+            return "";
+        }
+
         if (meal.getIngredients().isEmpty() || meal.getMeasures().isEmpty()) {
             return "";
         }
@@ -132,6 +136,14 @@ public class MealApiController implements Serializable {
         startIndex += 2;
 
         return "https://www.youtube.com/embed/" + url.substring(startIndex);
+    }
+
+    public String[] getInstructionStepsSimple() {
+        if (selected == null || selected.getInstructions() == null) {
+            return new String[0];
+        }
+
+        return selected.getInstructions().split("\\.");
     }
 
     public String performSearch(Integer searchType) {
