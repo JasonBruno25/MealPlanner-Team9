@@ -14,7 +14,20 @@ public final class Constants {
     Constants.CONSTANTNAME, i.e., ClassName.ClassVariableNameInCaps
 
     Constants are specified in capital letters.
+     */
 
+    // ------------------------------
+    // Kroger Developer API Config
+    // ------------------------------
+    public static final String KROGER_CLIENT_ID = "cloudmeals-bbc9f3tc";
+    public static final String KROGER_CLIENT_SECRET = "vy2P8vcw23rDOYlzBnsDAsGev8c9zOG2DikJvWlu";
+    public static final String KROGER_TOKEN_URL = "https://api-ce.kroger.com/v1/connect/oauth2/token";
+    public static final String KROGER_SCOPE = "product.compact";
+    public static final String KROGER_API_BASE = "https://api-ce.kroger.com/v1";
+    public static final String KROGER_DEFAULT_LOCATION_ID = "";
+    // 01100002
+
+    /*
     =====================================================
     |   Our Design Decision for Use of External Files   |
     =====================================================
@@ -48,7 +61,6 @@ public final class Constants {
     //
     // exit
     //-----------------------------------------------------
-
 
 
     //---------------
@@ -133,7 +145,7 @@ public final class Constants {
             "Kenyan", "Malaysian", "Mexican", "Moroccan", "Norwegian", "Polish", "Portuguese",
             "Russian", "Russian", "Saudia Arabian", "Slovakian", "Spanish", "Syrian", "Thai",
             "Tunisian", "Turkish", "Ukrainian", "Uruguayan", "Venezulan", "Vietnamese"};
-  
+
     public static final String[] SHORT_DAY_NAMES = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
 
     public static final Integer PUBLIC_USER_ID = 0;
