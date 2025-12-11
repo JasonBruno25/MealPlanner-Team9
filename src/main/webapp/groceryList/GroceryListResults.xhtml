@@ -116,7 +116,7 @@
                                     <h:outputText value="#{bundle.ShiptoHome} " rendered="#{ingredient.shipToHome}"/>
                                     <br/>
                                     <h:outputText
-                                            value="#{bunndle.Inventory}: #{empty ingredient.stockLevel ? bundle.Unknown : ingredient.stockLevel}"/>
+                                            value="#{bundle.Inventory}: #{empty ingredient.stockLevel ? bundle.Unknown : ingredient.stockLevel}"/>
                                     <br/>
                                 </h:panelGroup>
 
@@ -178,9 +178,12 @@
                                                               rendered="#{not empty ingredient.brand}"/>
                                                 <br/><br/>
                                                 <h:outputText value="#{bundle.Fulfillment}: "/>
-                                                <h:outputText value="#{bundle.InStore} " rendered="#{ingredient.instore}"/>
-                                                <h:outputText value="#{bundle.Delivery} " rendered="#{ingredient.delivery}"/>
-                                                <h:outputText value="#{bundle.Curbside} " rendered="#{ingredient.curbside}"/>
+                                                <h:outputText value="#{bundle.InStore} "
+                                                              rendered="#{ingredient.instore}"/>
+                                                <h:outputText value="#{bundle.Delivery} "
+                                                              rendered="#{ingredient.delivery}"/>
+                                                <h:outputText value="#{bundle.Curbside} "
+                                                              rendered="#{ingredient.curbside}"/>
                                                 <h:outputText value="#{bundle.ShiptoHome} "
                                                               rendered="#{ingredient.shipToHome}"/>
                                                 <br/>
@@ -207,7 +210,8 @@
 
                                                 <!-- Buy Button -->
                                                 <div style="width:100%; text-align:right; padding-top:12px;">
-                                                    <p:button value="#{bundle.BuyatKroger}" icon="fas fa-external-link-alt"
+                                                    <p:button value="#{bundle.BuyatKroger}"
+                                                              icon="fas fa-external-link-alt"
                                                               styleClass="rounded-button"
                                                               href="#{ingredient.productUrl}" target="_blank"/>
                                                 </div>
