@@ -52,9 +52,9 @@
                                              onkeyup="PF('krogerData').filter()"
                                              filterMatchMode="contains"
                                              style="width: 250px"
-                                             placeholder="Enter Global Search Query"/>
+                                             placeholder="#{bundle.EnterGlobalSearchQuery}"/>
                                 &nbsp;
-                                <p:commandButton type="button" value="Clear All Filters"
+                                <p:commandButton type="button" value="#{bundle.ClearAllFilters}"
                                                  styleClass="ui-button-outlined"
                                                  icon="fas fa-undo"
                                                  onclick="PF('krogerData').clearFilters()"/>
@@ -108,7 +108,8 @@
                         </p:column>
 
                         <!-- Price -->
-                        <p:column headerText="#{bundle.Price}" sortBy="#{Kroger.price}" style="width:80px; text-align: center;">
+                        <p:column headerText="#{bundle.Price}" sortBy="#{Kroger.price}"
+                                  style="width:80px; text-align: center;">
                             <div align="center">
                                 $<h:outputText value="#{Kroger.price}">
                                 <f:convertNumber type="currency" currencySymbol="$"/>

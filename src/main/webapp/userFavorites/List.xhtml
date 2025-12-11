@@ -58,9 +58,9 @@
                                              onkeyup="PF('favoriteDataTable').filter()"
                                              filterMatchMode="contains"
                                              style="width: 250px"
-                                             placeholder="Enter Global Search Query"/>
+                                             placeholder="#{bundle.EnterGlobalSearchQuery}"/>
                                 &nbsp;
-                                <p:commandButton type="button" value="Clear All Filters"
+                                <p:commandButton type="button" value="#{bundle.ClearAllFilters}"
                                                  styleClass="ui-button-outlined"
                                                  icon="fas fa-undo"
                                                  onclick="PF('favoriteDataTable').clearFilters()"/>
@@ -77,7 +77,8 @@
                         </p:column>
 
                         <!-- Photo -->
-                        <p:column headerText="#{bundle.Photo}" style="vertical-align: top; text-align: center; width: 80px">
+                        <p:column headerText="#{bundle.Photo}"
+                                  style="vertical-align: top; text-align: center; width: 80px">
                             <h:graphicImage value="#{fav.imageUrl}" width="80px"/>
                         </p:column>
 
@@ -160,7 +161,8 @@
                                                  disabled="#{empty mealController.selected or empty mealController.selected.videoUrl}"/>
 
                                 &nbsp;
-                                <p:commandButton id="groceryButton" value="#{bundle.ViewGroceryList}" icon="pi pi-shopping-cart"
+                                <p:commandButton id="groceryButton" value="#{bundle.ViewGroceryList}"
+                                                 icon="pi pi-shopping-cart"
                                                  styleClass="rounded-button"
                                                  ajax="false"
                                                  action="#{mealController.buildGroceryListForFavoriteMeal()}"
