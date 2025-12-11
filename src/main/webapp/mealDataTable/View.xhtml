@@ -22,7 +22,7 @@
     width="50%" and responsive="true" make the dialog horizontally responsive
     class="scalableImage" makes the displayed image responsive
     -->
-    <p:dialog id="MealViewDlg" header="View Meal" widgetVar="MealViewDialog"
+    <p:dialog id="MealViewDlg" header="#{bundle.ViewMeal}" widgetVar="MealViewDialog"
               modal="true" position="center" appendTo="@(body)" width="50%" height="400"
               showEffect="slide" hideEffect="fade" responsive="true">
 
@@ -38,7 +38,7 @@
                         <!-- Name -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <p:outputLabel value="Name:"/>
+                                <p:outputLabel value="#{bundle.Name]}:"/>
                             </td>
                             <td align="left" valign="middle" class="table-input-cell">
                                 <h:outputText value="#{mealController.selected.name}"/>
@@ -48,7 +48,7 @@
                         <!-- Category -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Category:"/>
+                                <h:outputText value="#{bundle.Category}:"/>
                             </td>
                             <td align="left" valign="middle" class="table-input-cell">
                                 <h:outputText value="#{mealController.selected.category}"/>
@@ -58,7 +58,7 @@
                         <!-- Area -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Area:"/>
+                                <h:outputText value="#{bundle.Area}:"/>
                             </td>
                             <td align="left" valign="middle" class="table-input-cell">
                                 <h:outputText value="#{mealController.selected.area}"/>
@@ -68,7 +68,7 @@
                         <!-- Ingredients + Measures -->
                         <tr>
                             <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Ingredients:"/>
+                                <h:outputText value="#{bundle.Ingredients}:"/>
                             </td>
                             <td align="left" valign="top" class="table-input-cell">
                                 <h:outputText
@@ -79,7 +79,7 @@
                         <!-- Instructions -->
                         <tr>
                             <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Instructions:"/>
+                                <h:outputText value="#{bundle.Instructions}:"/>
                             </td>
                             <td align="left" valign="top" class="table-input-cell" style="padding-left: 15px;">
                                 <ol style="margin:0; padding-left:18px;">
@@ -98,7 +98,7 @@
                         <!-- Video -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Video:"/>
+                                <h:outputText value="#{bundle.Video}:"/>
                             </td>
                             <td align="left" valign="middle" class="table-input-cell">
                                 <a href="#{mealController.selected.videoUrl}" target="_blank">
@@ -116,7 +116,7 @@
             <h:panelGroup>
                 <div align="center">
                     <!-- CLOSE button -->
-                    <p:commandButton value="Close" icon="fas fa-window-close" styleClass="ui-button-outlined"
+                    <p:commandButton value="#{bundle.Close}" icon="fas fa-window-close" styleClass="ui-button-outlined"
                                      onclick="PF('MealViewDialog').hide()"/>
                 </div>
             </h:panelGroup>

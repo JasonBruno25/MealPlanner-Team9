@@ -18,7 +18,7 @@
     |  for the user to update the selected meal's data.      |
     ==========================================================
     -->
-    <p:dialog id="MealEditDlg" header="Edit Meal" widgetVar="MealEditDialog"
+    <p:dialog id="MealEditDlg" header="#{bundle.EditMeal}" widgetVar="MealEditDialog"
               modal="true" position="center" appendTo="@(body)" width="50%" height="400"
               showEffect="slide" hideEffect="fade" responsive="true">
 
@@ -28,49 +28,49 @@
                     <tbody>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                            <p:outputLabel value="Name:" for="name"/>
+                            <p:outputLabel value="#{bundle.Name}:" for="name"/>
                         </td>
                         <td align="left" valign="middle" class="table-input-cell">
                             <p:inputText id="name" value="#{mealController.selected.name}" style="width:100%"
-                                         required="true" requiredMessage="Meal name is required!"/>
+                                         required="true" requiredMessage="#{bundle.Mealnameisrequired}"/>
                         </td>
                     </tr>
 
                     <tr>
                         <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
-                            <p:outputLabel value="Area:" for="area"/>
+                            <p:outputLabel value="#{bundle.Area}:" for="area"/>
                         </td>
                         <td align="left" valign="middle" class="table-input-cell">
                             <p:inputTextarea id="area" value="#{mealController.selected.area}"
                                              style="width:100%" rows="4"
-                                             required="true" requiredMessage="Area is required!"/>
+                                             required="true" requiredMessage="#{bundle.Areaisrequired}"/>
                         </td>
                     </tr>
 
                     <tr>
                         <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
-                            <p:outputLabel value="Category:" for="category"/>
+                            <p:outputLabel value="#{bundle.Category}:" for="category"/>
                         </td>
                         <td align="left" valign="middle" class="table-input-cell">
                             <p:inputTextarea id="category" value="#{mealController.selected.category}"
                                              style="width:100%" rows="4"
-                                             required="true" requiredMessage="Category is required!"/>
+                                             required="true" requiredMessage="#{bundle.Categoryisrequired"/>
                         </td>
                     </tr>
 
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                            <p:outputLabel value="Image URL:" for="imageUrl"/>
+                            <p:outputLabel value="#{bundle.ImageURL}:" for="imageUrl"/>
                         </td>
                         <td align="left" valign="middle" class="table-input-cell">
                             <p:inputText id="imageUrl" value="#{mealController.selected.imageUrl}" style="width:100%"
-                                         required="true" requiredMessage="Image URL is required!"/>
+                                         required="true" requiredMessage="#{bundle.ImageURLisrequired}"/>
                         </td>
                     </tr>
 
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                            <p:outputLabel value="Video URL:" for="videoUrl"/>
+                            <p:outputLabel value="#{bundle.VideoURL}:" for="videoUrl"/>
                         </td>
                         <td align="left" valign="middle" class="table-input-cell">
                             <p:inputText id="videoUrl" value="#{mealController.selected.videoUrl}"
@@ -80,34 +80,34 @@
 
                     <tr>
                         <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
-                            <p:outputLabel value="Ingredients:" for="ingredients"/>
+                            <p:outputLabel value="#{bundle.Ingredients}:" for="ingredients"/>
                         </td>
                         <td align="left" valign="middle" class="table-input-cell">
                             <p:inputTextarea id="ingredients" value="#{mealController.selected.ingredients}"
                                              style="width:100%" rows="4"
-                                             required="true" requiredMessage="Ingredients are required!"/>
+                                             required="true" requiredMessage="#{bundle.Ingredientsarerequired}"/>
                         </td>
                     </tr>
 
                     <tr>
                         <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
-                            <p:outputLabel value="Measurements:" for="measures"/>
+                            <p:outputLabel value="#{bundle.Measurements}:" for="measures"/>
                         </td>
                         <td align="left" valign="middle" class="table-input-cell">
                             <p:inputTextarea id="measures" value="#{mealController.selected.measures}"
                                              style="width:100%" rows="4"
-                                             required="true" requiredMessage="Measurements are required!"/>
+                                             required="true" requiredMessage="#{bundle.Measurementsarerequired}"/>
                         </td>
                     </tr>
 
                     <tr>
                         <td align="right" valign="top" nowrap="nowrap" class="table-label-cell">
-                            <p:outputLabel value="Instructions:" for="instructions"/>
+                            <p:outputLabel value="#{bundle.Instructions}:" for="instructions"/>
                         </td>
                         <td align="left" valign="middle" class="table-input-cell">
                             <p:inputTextarea id="instructions" value="#{mealController.selected.instructions}"
                                              style="width:100%" rows="4"
-                                             required="true" requiredMessage="Instructions are required!"/>
+                                             required="true" requiredMessage="#{bundle.Instructionsarerequired}"/>
                         </td>
                     </tr>
 
@@ -120,13 +120,13 @@
             <h:panelGroup>
                 <div align="center">
                     <!-- SAVE button -->
-                    <p:commandButton value="Save" icon="fas fa-save" styleClass="rounded-button"
+                    <p:commandButton value="#{bundle.Save}" icon="fas fa-save" styleClass="rounded-button"
                                      ajax="false" actionListener="#{mealController.update}"
                                      update="display,:MealListForm:datalist,:growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
                                      oncomplete="handleSubmit(args, 'MealEditDialog');"/>
                     &nbsp;
                     <!-- CANCEL button -->
-                    <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                    <p:commandButton value="#{bundle.Cancel}" icon="fas fa-ban" styleClass="ui-button-outlined"
                                      immediate="true" onclick="PF('MealEditDialog').hide()"/>
                 </div>
             </h:panelGroup>

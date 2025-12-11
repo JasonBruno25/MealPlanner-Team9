@@ -21,7 +21,7 @@
     width="50%" and responsive="true" make the dialog horizontally responsive
     class="scalableImage" makes the displayed image responsive
     -->
-    <p:dialog id="KrogerViewDlg" header="View Meal" widgetVar="KrogerViewDialog"
+    <p:dialog id="KrogerViewDlg" header="#{bundle.ViewMeal}" widgetVar="KrogerViewDialog"
               modal="true" position="center" appendTo="@(body)" width="50%" height="400"
               showEffect="slide" hideEffect="fade" responsive="true">
 
@@ -37,7 +37,7 @@
                         <!-- Name -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <p:outputLabel value="Name:"/>
+                                <p:outputLabel value="#{bundle.Name}:"/>
                             </td>
                             <td align="left" valign="middle" class="table-input-cell">
                                 <h:outputText value="#{krogerIngredientController.selected.name}"/>
@@ -47,7 +47,7 @@
                         <!-- Manufacturer -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Manufacturer:"/>
+                                <h:outputText value="#{bundle.Manufacturer}:"/>
                             </td>
                             <td align="left" valign="middle" class="table-input-cell">
                                 <h:outputText value="#{krogerIngredientController.selected.manufacturer}"/>
@@ -57,7 +57,7 @@
                         <!-- Price -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Price:"/>
+                                <h:outputText value="#{bundle.Price}:"/>
                             </td>
                             <td align="left" valign="middle" class="table-input-cell">
                                 <h:outputText value="#{krogerIngredientController.selected.price}">
@@ -69,7 +69,7 @@
                         <!-- Product URL -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Product Page:"/>
+                                <h:outputText value="#{bundle.ProductPage}:"/>
                             </td>
                             <td align="left" valign="middle" class="table-input-cell">
                                 <a href="#{krogerIngredientController.selected.productUrl}" target="_blank">
@@ -81,7 +81,7 @@
                         <!-- Meal Id -->
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                                <h:outputText value="Meal ID:"/>
+                                <h:outputText value="#{bundle.MealID}:"/>
                             </td>
                             <td align="left" valign="middle" class="table-input-cell">
                                 <h:outputText value="#{krogerIngredientController.selected.mealId}"/>
@@ -98,7 +98,7 @@
             <h:panelGroup>
                 <div align="center">
                     <!-- CLOSE button -->
-                    <p:commandButton value="Close" icon="fas fa-window-close" styleClass="ui-button-outlined"
+                    <p:commandButton value="#{bundle.Close}" icon="fas fa-window-close" styleClass="ui-button-outlined"
                                      onclick="PF('KrogerViewDialog').hide()"/>
                 </div>
             </h:panelGroup>

@@ -15,7 +15,7 @@
 <ui:composition template="/template/siteTemplate.xhtml">
 
     <ui:define name="title">
-        <h:outputText value="Meal Search Results"/>
+        <h:outputText value="#{bundle.MealSearchResults]}"/>
     </ui:define>
 
     <ui:define name="editableContent">
@@ -29,7 +29,7 @@
 
         <div align="center">
             <h:form id="SearchResultsForm">
-                <p:panel header="Meal Search Results">
+                <p:panel header="#{bundle.MealSearchResults}">
                     <p:dataTable id="searchDatalist"
                                  value="#{mealController.searchItems}"
                                  var="Meal"
@@ -45,12 +45,12 @@
                         <p:ajax event="rowUnselect" update="viewButton"/>
 
                         <!-- Meal Name -->
-                        <p:column headerText="Meal Name" sortBy="#{Meal.name}" style="width:150px">
+                        <p:column headerText="#{bundle.MealName}" sortBy="#{Meal.name}" style="width:150px">
                             <h:outputText value="#{Meal.name}"/>
                         </p:column>
 
                         <!-- Meal Image -->
-                        <p:column headerText="Image" style="width: 80px; text-align: center;">
+                        <p:column headerText="#{bundle.Image}" style="width: 80px; text-align: center;">
                             <div align="center">
                                 <h:panelGroup rendered="#{not empty Meal.imageUrl}">
                                     <h:graphicImage value="#{Meal.imageUrl}"
@@ -65,19 +65,19 @@
                         </p:column>
 
                         <!-- Ingredients -->
-                        <p:column headerText="Ingredients" style="width:200px;">
+                        <p:column headerText="#{bundle.Ingredients}" style="width:200px;">
                             <h:outputText value="#{Meal.ingredients}"
                                           style="white-space: pre-wrap; max-height: 100px; overflow-y: auto; display: block;"/>
                         </p:column>
 
                         <!-- Measures -->
-                        <p:column headerText="Measures" style="width:200px;">
+                        <p:column headerText="#{bundle.Measures}" style="width:200px;">
                             <h:outputText value="#{Meal.measures}"
                                           style="white-space: pre-wrap; max-height: 100px; overflow-y: auto; display: block;"/>
                         </p:column>
 
                         <!-- Video -->
-                        <p:column headerText="Video" style="width:100px; text-align: center;">
+                        <p:column headerText="#{bundle.Video}" style="width:100px; text-align: center;">
                             <div align="center">
                                 <h:panelGroup rendered="#{not empty Meal.videoUrl}">
                                     <a href="#{Meal.videoUrl}" target="_blank" style="color:blue">
@@ -86,7 +86,7 @@
                                     </a>
                                 </h:panelGroup>
                                 <h:panelGroup rendered="#{empty Meal.videoUrl}">
-                                    <h:outputText value="No Video" style="color: #999;"/>
+                                    <h:outputText value="#{bundle.NoVideo}" style="color: #999;"/>
                                 </h:panelGroup>
                             </div>
                         </p:column>
@@ -94,12 +94,12 @@
                         <!-- Footer -->
                         <f:facet name="footer">
                             <div align="center">
-                                <p:commandButton id="viewButton" value="View" icon="fas fa-eye"
+                                <p:commandButton id="viewButton" value="#{bundle.View}" icon="fas fa-eye"
                                                  styleClass="rounded-button"
                                                  update=":MealViewForm" oncomplete="PF('MealViewDialog').show()"
                                                  disabled="#{empty mealController.selected}"/>
                                 &nbsp;
-                                <p:button outcome="/databaseSearch/SearchMeal" value="Go Back" icon="fas fa-arrow-left"
+                                <p:button outcome="/databaseSearch/SearchMeal" value="#{bundle.GoBack}" icon="fas fa-arrow-left"
                                           styleClass="ui-button-outlined"/>
                             </div>
                         </f:facet>

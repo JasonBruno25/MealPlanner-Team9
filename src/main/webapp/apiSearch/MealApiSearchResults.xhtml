@@ -14,7 +14,7 @@
 
 <ui:composition template="/template/siteTemplate.xhtml">
     <ui:define name="title">
-        <h:outputText value="Meal Search Results"/>
+        <h:outputText value="#{bundle.MealSearchResults}"/>
     </ui:define>
 
     <ui:define name="editableContent">
@@ -31,7 +31,7 @@
 
         <div align="center">
             <h:form id="MealApiListForm">
-                <p:panel header="Meal API Search Results">
+                <p:panel header="#{bundle.MealAPISearchResults}">
                     <p:dataTable id="datalist"
                                  value="#{mealApiController.listOfMealsFound}"
                                  var="aMeal"
@@ -44,7 +44,7 @@
                                  rowKey="#{aMeal.id}"
                                  rows="5"
                                  rowsPerPageTemplate="5,10,15,20,30,40,50"
-                                 emptyMessage="No meal found for the search query entered!">
+                                 emptyMessage="#{bundle.Nomealfoundforthesearchqueryentered}">
 
                         <p:ajax event="rowSelect"
                                 update="viewButton playButton groceryButton addUserFavButton addPublicFavButton"/>
@@ -57,7 +57,7 @@
                                              onkeyup="PF('mealsDataTable').filter()"
                                              filterMatchMode="contains"
                                              style="width: 250px"
-                                             placeholder="Enter Global Search Query"/>
+                                             placeholder="#{bundle.EnterGlobalSearchQuery}"/>
                                 &nbsp;
                                 <p:commandButton type="button" value="Clear All Filters"
                                                  styleClass="ui-button-outlined"
@@ -66,34 +66,34 @@
                             </div>
                         </f:facet>
 
-                        <p:column headerText="Name" sortBy="#{aMeal.name}"
+                        <p:column headerText="#{bundle.Name}" sortBy="#{aMeal.name}"
                                   filterBy="#{aMeal.name}" filterMatchMode="contains"
                                   style="vertical-align: top; width: 100px">
                             <h:outputText value="#{aMeal.name}"/>
                         </p:column>
 
-                        <p:column headerText="Photo" style="vertical-align: top; text-align: center; width: 80px">
+                        <p:column headerText="#{bundle.Photo}" style="vertical-align: top; text-align: center; width: 80px">
                             <h:graphicImage value="#{aMeal.imageUrl}" width="80px"/>
                         </p:column>
 
-                        <p:column headerText="Category" sortBy="#{aMeal.category}"
+                        <p:column headerText="#{bundle.Category}" sortBy="#{aMeal.category}"
                                   filterBy="#{aMeal.name}" filterMatchMode="contains"
                                   style="vertical-align: top; text-align: center; width: 100px">
                             <h:outputText value="#{aMeal.category}"/>
                         </p:column>
 
-                        <p:column headerText="Area" sortBy="#{aMeal.area}"
+                        <p:column headerText="#{bundle.Area}" sortBy="#{aMeal.area}"
                                   filterBy="#{aMeal.name}" filterMatchMode="contains"
                                   style="vertical-align: top; width: 100px">
                             <h:outputText value="#{aMeal.area}"/>
                         </p:column>
 
-                        <p:column headerText="Instructions"
+                        <p:column headerText="#{bundle.Instructions}"
                                   style="vertical-align: top; width: 200px">
                             <h:outputText class="scrollableTextBox" value="#{aMeal.instructions}"/>
                         </p:column>
 
-                        <p:column headerText="Ingredients"
+                        <p:column headerText="#{bundle.Ingredients}"
                                   style="vertical-align: top; width: 200px">
                             <h:outputText class="scrollableTextBox"
                                           value="#{mealApiController.getIngredientsAndMeasures(aMeal)}"/>
@@ -103,30 +103,30 @@
                             <div align="center">
 
                                 <!-- VIEW button -->
-                                <p:commandButton id="viewButton" value="View" icon="fas fa-eye"
+                                <p:commandButton id="viewButton" value="#{bundle.View}" icon="fas fa-eye"
                                                  styleClass="rounded-button" update=":MealViewDlg"
                                                  oncomplete="PF('MealViewDialog').show()"
                                                  disabled="#{empty mealApiController.selected}"/>
                                 &nbsp;
-                                <p:commandButton id="playButton" value="Watch Tutorial" icon="fas fa-play"
+                                <p:commandButton id="playButton" value="#{bundle.WatchTutorial}" icon="fas fa-play"
                                                  styleClass="rounded-button"
                                                  update=":YoutubePlayForm" oncomplete="PF('YoutubePlayDialog').show()"
                                                  disabled="#{empty mealApiController.selected || empty mealApiController.toEmbedUrl(mealApiController.selected.videoUrl)}"/>
                                 &nbsp;
-                                <p:commandButton id="groceryButton" value="View Grocery List" icon="pi pi-shopping-cart"
+                                <p:commandButton id="groceryButton" value="#{bundle.ViewGroceryList}" icon="pi pi-shopping-cart"
                                                  styleClass="rounded-button"
                                                  ajax="false"
                                                  action="#{mealApiController.buildGroceryListFromSearch}"
                                                  disabled="#{empty mealApiController.selected}"/>
                                 &nbsp;
-                                <p:commandButton id="addUserFavButton" value="Add to My Favorites"
+                                <p:commandButton id="addUserFavButton" value="#{bundle.AddtoMyFavorites}"
                                                  icon="fas fa-user-plus"
                                                  styleClass="rounded-button"
                                                  action="#{mealApiController.addToUserFavorites()}"
                                                  update=":growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
                                                  disabled="#{empty mealApiController.selected}"/>
                                 &nbsp;
-                                <p:commandButton id="addPublicFavButton" value="Add to Public Favorites"
+                                <p:commandButton id="addPublicFavButton" value="#{bundle.AddtoPublicFavorites}"
                                                  icon="fas fa-globe"
                                                  styleClass="rounded-button"
                                                  action="#{mealApiController.addToPublicFavorites()}"
@@ -134,7 +134,7 @@
                                                  disabled="#{empty mealApiController.selected}"/>
                                 &nbsp;
                                 <p:button id="backButton" icon="fas fa-arrow-left" styleClass="ui-button-outlined"
-                                          outcome="/apiSearch/MealApiSearch" value="Go Back"/>
+                                          outcome="/apiSearch/MealApiSearch" value="#{bundle.GoBack}"/>
 
                             </div>
                         </f:facet>

@@ -14,7 +14,7 @@
 <ui:composition template="/template/siteTemplate.xhtml">
 
     <ui:define name="title">
-        <h:outputText value="Meal Search"/>
+        <h:outputText value="#{bundle.MealSearch}"/>
     </ui:define>
 
     <ui:define name="editableContent">
@@ -22,36 +22,36 @@
             <div align="center">
                 <h:graphicImage value="#{resource['images:searchDatabase.png']}"
                                 style="width: 150px"/>
-                <h1>Meal Database Search</h1>
+                <h1>#{bundle.MealDatabaseSearch}</h1>
                 <br/>
                 <table width="80%" border="1" align="center" cellpadding="5" cellspacing="0">
                     <tbody>
                     <tr>
                         <th nowrap="nowrap" scope="col">Type</th>
-                        <th scope="col">Description</th>
+                        <th scope="col">#{bundle.Description}</th>
                         <th nowrap="nowrap" scope="col">Search</th>
                     </tr>
                     <tr>
                         <td align="center" nowrap="nowrap">1</td>
-                        <td align="center">Search meal name or ingredients individually.</td>
+                        <td align="center">#{bundle.Searchmealnameoringredientsindividually}</td>
                         <td align="center" nowrap="nowrap">
-                            <p:commandButton value="Search Type 1" icon="fas fa-search" styleClass="rounded-button"
+                            <p:commandButton value="#{bundle.SearchType1}" icon="fas fa-search" styleClass="rounded-button"
                                              update=":DBSearchDlg1" oncomplete="PF('DBSearchDialog1').show()"/>
                         </td>
                     </tr>
                     <tr>
                         <td align="center" nowrap="nowrap">2</td>
-                        <td align="center">Meal name contains mealNameQ AND ingredients contain ingredientsQ</td>
+                        <td align="center">#{bundle.MealnamecontainsmealNameQANDingredientscontainingredientsQ}</td>
                         <td align="center" nowrap="nowrap">
-                            <p:commandButton value="Search Type 2" icon="fas fa-search" styleClass="rounded-button"
+                            <p:commandButton value="#{bundle.SearchType2}" icon="fas fa-search" styleClass="rounded-button"
                                              update=":DBSearchDlg2" oncomplete="PF('DBSearchDialog2').show()"/>
                         </td>
                     </tr>
                     <tr>
                         <td align="center" nowrap="nowrap">3</td>
-                        <td align="center">Ingredient type contains ingredientQ AND measures contain measuresQ</td>
+                        <td align="center">#{bundle.IngredienttypecontainsingredientQANDmeasurescontainmeasuresQ}</td>
                         <td align="center" nowrap="nowrap">
-                            <p:commandButton value="Search Type 3" icon="fas fa-search" styleClass="rounded-button"
+                            <p:commandButton value="#{bundle.SearchType3}" icon="fas fa-search" styleClass="rounded-button"
                                              update=":DBSearchDlg3" oncomplete="PF('DBSearchDialog3').show()"/>
                         </td>
                     </tr>
@@ -62,7 +62,7 @@
         </h:form>
 
         <!-- Type 1 Search Dialog -->
-        <p:dialog id="DBSearchDlg1" header="Type 1 Search - Category Search" widgetVar="DBSearchDialog1"
+        <p:dialog id="DBSearchDlg1" header="#{bundle.Type1SearchCategorySearch}" widgetVar="DBSearchDialog1"
                   modal="true" position="center" appendTo="@(body)"
                   showEffect="slide" hideEffect="fade" responsive="true">
             <h:form id="MealSearchForm1">
@@ -71,16 +71,16 @@
                         <h:panelGroup>
                             <div align="center">
                                 <p:selectOneMenu id="searchCategory" value="#{mealController.searchCategory}"
-                                                 required="true" requiredMessage="Please select a category!">
-                                    <f:selectItem itemLabel="Select Search Category" itemValue=""
+                                                 required="true" requiredMessage="#{bundle.PleaseSelectCategory}">
+                                    <f:selectItem itemLabel="#{bundle.SelectSearchCategory}" itemValue=""
                                                   noSelectionOption="true"/>
-                                    <f:selectItem itemLabel="Meal Name" itemValue="Meal Name"/>
-                                    <f:selectItem itemLabel="Ingredients" itemValue="Ingredients"/>
+                                    <f:selectItem itemLabel="#{bundle.MealName}" itemValue="Meal Name"/>
+                                    <f:selectItem itemLabel="#{bundle.Ingredients}" itemValue="Ingredients"/>
                                 </p:selectOneMenu>
                                 <br/><br/>
                                 <p:inputText id="searchString" value="#{mealController.searchString}"
-                                             required="true" requiredMessage="Please enter a search string!"
-                                             placeholder="Enter search string">
+                                             required="true" requiredMessage="#{bundle.Pleaseenterasearchstring}"
+                                             placeholder="#{bundle.EnterSearchString}">
                                     <f:validateLength minimum="1"/>
                                 </p:inputText>
                             </div>
@@ -88,10 +88,10 @@
                         <br/><br/>
                         <h:panelGroup>
                             <div align="center">
-                                <p:commandButton value="Submit" icon="fas fa-arrow-up" styleClass="rounded-button"
+                                <p:commandButton value="#{bundle.Submit}" icon="fas fa-arrow-up" styleClass="rounded-button"
                                                  ajax="false" action="#{mealController.search(1)}"/>
                                 &nbsp;
-                                <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                                <p:commandButton value="#{bundle.Cancel}" icon="fas fa-ban" styleClass="ui-button-outlined"
                                                  onclick="PF('DBSearchDialog1').hide()"/>
                             </div>
                         </h:panelGroup>
@@ -101,31 +101,31 @@
         </p:dialog>
 
         <!-- Type 2 Search Dialog -->
-        <p:dialog id="DBSearchDlg2" header="Type 2 Search - Name AND Ingredients" widgetVar="DBSearchDialog2"
+        <p:dialog id="DBSearchDlg2" header="#{bundle.Type2SearchNameANDIngredients}" widgetVar="DBSearchDialog2"
                   modal="true" position="center" appendTo="@(body)"
                   showEffect="slide" hideEffect="fade" responsive="true">
             <h:form id="MealSearchForm2">
                 <p:panel>
                     <h:panelGroup>
                         <div align="center">
-                            <p:outputLabel value="Meal Name Search String " for="name2"/>
+                            <p:outputLabel value="#{bundle.MealNameSearchString} " for="name2"/>
                             <br/><br/>
                             <p:inputText id="name2" value="#{mealController.mealNameQ}"
-                                         required="true" requiredMessage="Meal Name Search String is required!"/>
+                                         required="true" requiredMessage="#{bundle.MealNameSearchStringisrequired}"/>
                             <br/><br/>
-                            <p:outputLabel value="Ingredients Search String " for="ingredients2"/>
+                            <p:outputLabel value="#{bundle.IngredientsSearchString} " for="ingredients2"/>
                             <br/><br/>
                             <p:inputText id="ingredients2" value="#{mealController.ingredientsQ}"
-                                         required="true" requiredMessage="Ingredients Search String is required!"/>
+                                         required="true" requiredMessage="#{bundle.IngredientsSearchStringisrequired}"/>
                         </div>
                     </h:panelGroup>
                     <br/><br/>
                     <h:panelGroup>
                         <div align="center">
-                            <p:commandButton value="Submit" icon="fas fa-arrow-up" styleClass="rounded-button"
+                            <p:commandButton value="#{bundle.Submit}" icon="fas fa-arrow-up" styleClass="rounded-button"
                                              ajax="false" action="#{mealController.search(2)}"/>
                             &nbsp;
-                            <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                            <p:commandButton value="#{bundle.Cancel}" icon="fas fa-ban" styleClass="ui-button-outlined"
                                              onclick="PF('DBSearchDialog2').hide()"/>
                         </div>
                     </h:panelGroup>
@@ -134,31 +134,31 @@
         </p:dialog>
 
         <!-- Type 3 Search Dialog -->
-        <p:dialog id="DBSearchDlg3" header="Type 3 Search - Ingredient AND Measures" widgetVar="DBSearchDialog3"
+        <p:dialog id="DBSearchDlg3" header="#{bundle.Type3SearchIngredientANDMeasuress}" widgetVar="DBSearchDialog3"
                   modal="true" position="center" appendTo="@(body)"
                   showEffect="slide" hideEffect="fade" responsive="true">
             <h:form id="MealSearchForm3">
                 <p:panel>
                     <h:panelGroup>
                         <div align="center">
-                            <p:outputLabel value="Ingredient Type Search String " for="ingredient3"/>
+                            <p:outputLabel value="#{bundle.IngredientTypeSearchString} " for="ingredient3"/>
                             <br/><br/>
                             <p:inputText id="ingredient3" value="#{mealController.ingredientTypeQ}"
-                                         required="true" requiredMessage="Ingredient Type Search String is required!"/>
+                                         required="true" requiredMessage="#{bundle.IngredientTypeSearchStringisrequired}"/>
                             <br/><br/>
-                            <p:outputLabel value="Measures Search String " for="measures3"/>
+                            <p:outputLabel value="#{bundle.MeasuresSearchString} " for="measures3"/>
                             <br/><br/>
                             <p:inputText id="measures3" value="#{mealController.measuresQ}"
-                                         required="true" requiredMessage="Measures Search String is required!"/>
+                                         required="true" requiredMessage="#{bundle.MeasuresSearchStringisrequired}"/>
                         </div>
                     </h:panelGroup>
                     <br/><br/>
                     <h:panelGroup>
                         <div align="center">
-                            <p:commandButton value="Submit" icon="fas fa-arrow-up" styleClass="rounded-button"
+                            <p:commandButton value="#{bundle.Submit}" icon="fas fa-arrow-up" styleClass="rounded-button"
                                              ajax="false" action="#{mealController.search(3)}"/>
                             &nbsp;
-                            <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                            <p:commandButton value="#{bundle.Cancel}" icon="fas fa-ban" styleClass="ui-button-outlined"
                                              onclick="PF('DBSearchDialog3').hide()"/>
                         </div>
                     </h:panelGroup>

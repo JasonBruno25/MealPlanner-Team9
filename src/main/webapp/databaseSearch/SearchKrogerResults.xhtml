@@ -15,7 +15,7 @@
 <ui:composition template="/template/siteTemplate.xhtml">
 
     <ui:define name="title">
-        <h:outputText value="Kroger Ingredient Search Results"/>
+        <h:outputText value="#{bundle.KrogerIngredientSearchResults}"/>
     </ui:define>
 
     <ui:define name="editableContent">
@@ -29,7 +29,7 @@
 
         <div align="center">
             <h:form id="SearchResultsForm">
-                <p:panel header="Kroger Ingredient Search Results">
+                <p:panel header="#{bundle.KrogerIngredientSearchResults}">
                     <p:dataTable id="searchDatalist"
                                  value="#{krogerIngredientController.searchItems}"
                                  var="Kroger"
@@ -45,17 +45,17 @@
                         <p:ajax event="rowUnselect" update="viewButton"/>
 
                         <!-- Manufacturer -->
-                        <p:column headerText="Manufacturer" sortBy="#{Kroger.manufacturer}" style="width:120px">
+                        <p:column headerText="#{bundle.Manufacturer}" sortBy="#{Kroger.manufacturer}" style="width:120px">
                             <h:outputText value="#{Kroger.manufacturer}"/>
                         </p:column>
 
                         <!-- Ingredient Name -->
-                        <p:column headerText="Ingredient Name" sortBy="#{Kroger.name}" style="width:150px">
+                        <p:column headerText="#{bundle.IngredientName}" sortBy="#{Kroger.name}" style="width:150px">
                             <h:outputText value="#{Kroger.name}"/>
                         </p:column>
 
                         <!-- Image -->
-                        <p:column headerText="Image" style="width: 80px; text-align: center;">
+                        <p:column headerText="#{bundle.Image}" style="width: 80px; text-align: center;">
                             <div align="center">
 
                                 <h:panelGroup rendered="#{not empty Kroger.imageUrl}">
@@ -73,7 +73,7 @@
                         </p:column>
 
                         <!-- Product URL -->
-                        <p:column headerText="Product" style="width:100px; text-align: center;">
+                        <p:column headerText="#{bundle.Product}" style="width:100px; text-align: center;">
                             <div align="center">
                                 <h:panelGroup rendered="#{not empty Kroger.productUrl}">
                                     <a href="#{Kroger.productUrl}" target="_blank" style="color:blue">
@@ -82,13 +82,13 @@
                                     </a>
                                 </h:panelGroup>
                                 <h:panelGroup rendered="#{empty Kroger.productUrl}">
-                                    <h:outputText value="No Link" style="color: #999;"/>
+                                    <h:outputText value="#{bundle.NoLink}" style="color: #999;"/>
                                 </h:panelGroup>
                             </div>
                         </p:column>
 
                         <!-- Price -->
-                        <p:column headerText="Price" sortBy="#{Kroger.price}" style="width:80px; text-align: center;">
+                        <p:column headerText="#{bundle.Price}" sortBy="#{Kroger.price}" style="width:80px; text-align: center;">
                             <div align="center">
                                 $<h:outputText value="#{Kroger.price}">
                                 <f:convertNumber type="currency" currencySymbol="$"/>
@@ -99,12 +99,12 @@
                         <!-- Footer -->
                         <f:facet name="footer">
                             <div align="center">
-                                <p:commandButton id="viewButton" value="View" icon="fas fa-eye"
+                                <p:commandButton id="viewButton" value="#{bundle.View}" icon="fas fa-eye"
                                                  styleClass="rounded-button"
                                                  update=":KrogerViewForm" oncomplete="PF('KrogerViewDialog').show()"
                                                  disabled="#{empty krogerIngredientController.selected}"/>
                                 &nbsp;
-                                <p:button outcome="/databaseSearch/SearchKroger" value="Go Back"
+                                <p:button outcome="/databaseSearch/SearchKroger" value="#{bundle.GoBack}"
                                           icon="fas fa-arrow-left" styleClass="ui-button-outlined"/>
                             </div>
                         </f:facet>

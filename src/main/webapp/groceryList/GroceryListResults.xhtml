@@ -14,14 +14,14 @@
 
 <ui:composition template="/template/siteTemplate.xhtml">
     <ui:define name="title">
-        <h:outputText value="Grocery List"/>
+        <h:outputText value="#{bundle.GroceryList}"/>
     </ui:define>
 
     <ui:define name="editableContent">
 
         <div align="center">
             <h:form id="GroceryListForm" prependId="false">
-                <p:panel header="Grocery List for #{mealApiController.selected.name}">
+                <p:panel header="#{bundle.GroceryListfor} #{mealApiController.selected.name}">
                     <!-- Hidden fields to hold browser coordinates -->
                     <h:inputHidden id="latitude" value="#{krogerApiController.latitude}"/>
                     <h:inputHidden id="longitude" value="#{krogerApiController.longitude}"/>
@@ -46,7 +46,7 @@
                                 layout="grid"
                                 gridIcon="pi pi-th-large"
                                 listIcon="pi pi-bars"
-                                emptyMessage="No grocery items found for this meal!">
+                                emptyMessage="#{bundle.Nogroceryitemsfoundforthismeal}">
 
                         <!--
                         *************************
@@ -59,11 +59,11 @@
                                 <!-- Current Store Header -->
                                 <h:panelGroup rendered="#{not empty krogerApiController.selectedStoreName}">
                                     <h:outputText
-                                            value="Current Store: #{krogerApiController.selectedStoreName}, #{krogerApiController.selectedStoreAddress}"
+                                            value="#{bundle.CurrentStore}: #{krogerApiController.selectedStoreName}, #{krogerApiController.selectedStoreAddress}"
                                             style="font-weight:bold; font-size:14pt; color:#333;"/>
                                     <br/>
                                     <h:outputText
-                                            value="* Product availability, inventory, and pricing come from the selected store location."
+                                            value="* #{bundle.Productavailabilityinventoryandpricingcomefromtheselectedstorelocation}"
                                             style="font-size:10pt; color:#666;"/>
                                     <br/>
                                 </h:panelGroup>
@@ -71,14 +71,14 @@
                                 <!-- If user has no store yet -->
                                 <h:panelGroup rendered="#{empty krogerApiController.selectedStoreName}">
                                     <h:outputText
-                                            value="No store selected. Please use 'Use My Location' to load the best store."
+                                            value="#{bundle.NostoreselectedPleaseuseUseMyLocationtoloadthebeststore}"
                                             style="font-size:12pt; color:#666;"/>
                                     <br/>
                                 </h:panelGroup>
 
                                 <br/>
                                 <!-- Use My Location button  -->
-                                <p:commandButton id="useLocationButton" type="button" value="Use My Location"
+                                <p:commandButton id="useLocationButton" type="button" value="#{bundle.UseMyLocation}"
                                                  icon="pi pi-map-marker"
                                                  styleClass="rounded-button"
                                                  onclick="requestUserLocation();"/>
@@ -109,14 +109,14 @@
 
                                 <!-- Fulfillment + inventory -->
                                 <h:panelGroup style="font-size: 0.9rem; padding-top:6px">
-                                    <h:outputText value="Fulfillment: "/>
-                                    <h:outputText value="In-Store " rendered="#{ingredient.instore}"/>
-                                    <h:outputText value="Delivery " rendered="#{ingredient.delivery}"/>
-                                    <h:outputText value="Curbside " rendered="#{ingredient.curbside}"/>
-                                    <h:outputText value="Ship-to-Home " rendered="#{ingredient.shipToHome}"/>
+                                    <h:outputText value="#{bundle.Fulfillment}: "/>
+                                    <h:outputText value="#{bundle.InStore} " rendered="#{ingredient.instore}"/>
+                                    <h:outputText value="#{bundle.Delivery} " rendered="#{ingredient.delivery}"/>
+                                    <h:outputText value="#{bundle.Curbside} " rendered="#{ingredient.curbside}"/>
+                                    <h:outputText value="#{bundle.ShiptoHome} " rendered="#{ingredient.shipToHome}"/>
                                     <br/>
                                     <h:outputText
-                                            value="Inventory: #{empty ingredient.stockLevel ? 'Unknown' : ingredient.stockLevel}"/>
+                                            value="#{bunndle.Inventory}: #{empty ingredient.stockLevel ? bundle.Unknown : ingredient.stockLevel}"/>
                                     <br/>
                                 </h:panelGroup>
 
@@ -132,7 +132,7 @@
                                             <f:convertNumber minFractionDigits="2"
                                                              maxFractionDigits="2"/>
                                         </h:outputText>
-                                        <h:outputText value="Price Unavailable"
+                                        <h:outputText value="#{bundle.PriceUnavailable}"
                                                       rendered="#{empty ingredient.price}"
                                                       styleClass="price-missing"/>
                                     </h:panelGroup>
@@ -140,7 +140,7 @@
                                     <br/>
 
                                     <!-- Buy at Kroger button -->
-                                    <p:button value="Buy at Kroger" icon="fas fa-external-link-alt"
+                                    <p:button value="#{bundle.BuyatKroger}" icon="fas fa-external-link-alt"
                                               styleClass="rounded-button"
                                               href="#{ingredient.productUrl}" target="_blank"/>
 
@@ -177,15 +177,15 @@
                                                 <h:outputText value="#{ingredient.brand}"
                                                               rendered="#{not empty ingredient.brand}"/>
                                                 <br/><br/>
-                                                <h:outputText value="Fulfillment: "/>
-                                                <h:outputText value="In-Store " rendered="#{ingredient.instore}"/>
-                                                <h:outputText value="Delivery " rendered="#{ingredient.delivery}"/>
-                                                <h:outputText value="Curbside " rendered="#{ingredient.curbside}"/>
-                                                <h:outputText value="Ship-to-Home "
+                                                <h:outputText value="#{bundle.Fulfillment}: "/>
+                                                <h:outputText value="#{bundle.InStore} " rendered="#{ingredient.instore}"/>
+                                                <h:outputText value="#{bundle.Delivery} " rendered="#{ingredient.delivery}"/>
+                                                <h:outputText value="#{bundle.Curbside} " rendered="#{ingredient.curbside}"/>
+                                                <h:outputText value="#{bundle.ShiptoHome} "
                                                               rendered="#{ingredient.shipToHome}"/>
                                                 <br/>
                                                 <h:outputText
-                                                        value="Inventory: #{empty ingredient.stockLevel ? 'Unknown' : ingredient.stockLevel}"/>
+                                                        value="#{bundle.Inventory}: #{empty ingredient.stockLevel ? bundle.Unknown : ingredient.stockLevel}"/>
                                             </h:panelGroup>
 
                                             <!-- Right column: Price -->
@@ -199,7 +199,7 @@
                                                     <f:convertNumber minFractionDigits="2"
                                                                      maxFractionDigits="2"/>
                                                 </h:outputText>
-                                                <h:outputText value="Price Unavailable"
+                                                <h:outputText value="#{bundle.PriceUnavailable}"
                                                               rendered="#{empty ingredient.price}"
                                                               styleClass="price-missing"/>
 
@@ -207,7 +207,7 @@
 
                                                 <!-- Buy Button -->
                                                 <div style="width:100%; text-align:right; padding-top:12px;">
-                                                    <p:button value="Buy at Kroger" icon="fas fa-external-link-alt"
+                                                    <p:button value="#{bundle.BuyatKroger}" icon="fas fa-external-link-alt"
                                                               styleClass="rounded-button"
                                                               href="#{ingredient.productUrl}" target="_blank"/>
                                                 </div>
@@ -223,7 +223,7 @@
                             <div align="center">
 
                                 <p:button id="backButton" icon="fas fa-arrow-left" styleClass="ui-button-outlined"
-                                          outcome="#{mealApiController.previousPage}" value="Back to Meals"/>
+                                          outcome="#{mealApiController.previousPage}" value="#{bundle.BacktoMeals}"/>
 
                                 <br/><br/>
                             </div>
@@ -231,12 +231,12 @@
                             <!-- Totals bar -->
                             <div class="grocery-totals-bar">
                                 <span>
-                                    <strong>Total Ingredients: </strong>
+                                    <strong>#{bundle.TotalIngredients}: </strong>
                                     <h:outputText
                                             value="#{krogerApiController.totalIngredients}"/>
                                 </span>
                                 <span>
-                                    <h:outputText value="Estimated Total: $" styleClass="price-amount"/>
+                                    <h:outputText value="#{bundle.EstimatedTotal}: $" styleClass="price-amount"/>
                                     <h:outputText value="#{krogerApiController.estimatedTotal}"
                                                   styleClass="price-amount">
                                         <f:convertNumber minFractionDigits="2"

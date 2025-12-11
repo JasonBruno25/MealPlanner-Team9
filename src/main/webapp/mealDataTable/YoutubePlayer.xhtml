@@ -11,7 +11,7 @@
       xmlns:p="http://primefaces.org/ui">
 
 <ui:composition>
-    <p:dialog id="YoutubePlayDlg" header="Play Cooking Tutorial" widgetVar="YoutubePlayDialog"
+    <p:dialog id="YoutubePlayDlg" header="#{bundle.PlayCookingTutorial}" widgetVar="YoutubePlayDialog"
               modal="true" position="center" appendTo="@(body)" width="70%"
               showEffect="slide" hideEffect="fade" responsive="true">
 
@@ -25,7 +25,7 @@
                     </iframe>
                 </div>
                 <br/>
-                <p:commandButton value="Close" icon="fas fa-window-close" styleClass="ui-button-outlined"
+                <p:commandButton value="#{bundle.CLose}" icon="fas fa-window-close" styleClass="ui-button-outlined"
                                  onclick="PF('YoutubePlayDialog').hide()"/>
             </div>
         </h:form>
