@@ -79,6 +79,32 @@ public class MealFacade extends AbstractFacade<Meal> {
     }
 
     /*
+    ------------------------------
+    Search Category: CATEGORY
+    ------------------------------
+    */
+    public List<Meal> categoryQuery(String searchString) {
+        searchString = "%" + searchString + "%";
+        return getEntityManager().createQuery(
+                        "SELECT m FROM Meal m WHERE m.category LIKE :searchString")
+                .setParameter("searchString", searchString)
+                .getResultList();
+    }
+
+    /*
+    ------------------------------
+    Search Category: AREA
+    ------------------------------
+    */
+    public List<Meal> areaQuery(String searchString) {
+        searchString = "%" + searchString + "%";
+        return getEntityManager().createQuery(
+                        "SELECT m FROM Meal m WHERE m.area LIKE :searchString")
+                .setParameter("searchString", searchString)
+                .getResultList();
+    }
+
+    /*
      ***************************
      *   Search Query Type 2   *
      ***************************
@@ -116,6 +142,42 @@ public class MealFacade extends AbstractFacade<Meal> {
                 .setParameter("measuresQ", measuresQ)
                 .getResultList();
     }
+
+    /*
+     ***************************
+     *   Search Query Type 4   *
+     ***************************
+     * Meal name contains mealName AND area contains areaQ
+     */
+    public List<Meal> type4SearchQuery(String mealNameQ, String areaQ) {
+        mealNameQ = "%" + mealNameQ + "%";
+        areaQ = "%" + areaQ + "%";
+
+        return getEntityManager().createQuery(
+                        "SELECT m FROM Meal m WHERE m.name LIKE :mealNameQ AND m.area LIKE :areaQ")
+                .setParameter("mealNameQ", mealNameQ)
+                .setParameter("areaQ", areaQ)
+                .getResultList();
+    }
+
+    /*
+     ***************************
+     *   Search Query Type 5   *
+     ***************************
+     * Meal name contains mealName AND category contains categoryQ
+     */
+    public List<Meal> type5SearchQuery(String mealNameQ, String categoryQ) {
+        mealNameQ = "%" + mealNameQ + "%";
+        categoryQ = "%" + categoryQ + "%";
+
+        return getEntityManager().createQuery(
+                        "SELECT m FROM Meal m WHERE m.name LIKE :mealNameQ AND m.category LIKE :categoryQ")
+                .setParameter("mealNameQ", mealNameQ)
+                .setParameter("categoryQ", categoryQ)
+                .getResultList();
+    }
+
+
 
     /*
      ***************************

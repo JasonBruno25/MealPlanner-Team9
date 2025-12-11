@@ -33,45 +33,68 @@
                     <p:dataTable id="searchDatalist"
                                  value="#{mealController.searchItems}"
                                  var="Meal"
+                                 widgetVar="mealsData"
                                  selectionMode="single"
                                  selection="#{mealController.selected}"
                                  reflow="true"
+                                 showGridlines="true"
                                  paginator="true"
                                  rowKey="#{Meal.id}"
                                  rows="5"
-                                 rowsPerPageTemplate="5,10,15,20,30,40,50">
+                                 rowsPerPageTemplate="5,10,15,20,30,40,50"
+                                 emptyMessage="No meal found for the search query entered!">
 
-                        <p:ajax event="rowSelect" update="viewButton"/>
-                        <p:ajax event="rowUnselect" update="viewButton"/>
+                        <p:ajax event="rowSelect" update="viewButton addButton"/>
+                        <p:ajax event="rowUnselect" update="viewButton addButton"/>
+
+                        <f:facet name="header">
+                            <div align="center">
+                                <p:inputText id="globalFilter"
+                                             onkeyup="PF('mealsData').filter()"
+                                             filterMatchMode="contains"
+                                             style="width: 250px"
+                                             placeholder="Enter Global Search Query"/>
+                                &nbsp;
+                                <p:commandButton type="button" value="Clear All Filters"
+                                                 styleClass="ui-button-outlined"
+                                                 icon="fas fa-undo"
+                                                 onclick="PF('mealsData').clearFilters()"/>
+                            </div>
+                        </f:facet>
 
                         <!-- Meal Name -->
-                        <p:column headerText="#{bundle.MealName}" sortBy="#{Meal.name}" style="width:150px">
+                        <p:column headerText="#{bundle.MealName}" sortBy="#{Meal.name}"
+                                  filterBy="#{Meal.name}" filterMatchMode="contains"
+                                  style="width:150px">
                             <h:outputText value="#{Meal.name}"/>
                         </p:column>
 
                         <!-- Meal Image -->
-                        <p:column headerText="#{bundle.Image}" style="width: 80px; text-align: center;">
-                            <div align="center">
-                                <h:panelGroup rendered="#{not empty Meal.imageUrl}">
-                                    <h:graphicImage value="#{Meal.imageUrl}"
-                                                    width="80px"
-                                                    style="max-height: 80px; object-fit: cover;"/>
-                                </h:panelGroup>
-                                <h:panelGroup rendered="#{empty Meal.imageUrl}">
-                                    <h:graphicImage value="#{resource['images:no-image.png']}"
-                                                    width="80px"/>
-                                </h:panelGroup>
-                            </div>
+                        <p:column headerText="#{bundle.Photo}" style="vertical-align: top; text-align: center; width: 80px">
+                            <h:graphicImage value="#{Meal.imageUrl}" width="80px"/>
+                        </p:column>
+
+                        <!-- Category -->
+                        <p:column headerText="#{bundle.Category}" sortBy="#{Meal.category}"
+                                  filterBy="#{Meal.category}" filterMatchMode="contains"
+                                  style="vertical-align: top; text-align: center; width: 100px">
+                            <h:outputText value="#{Meal.category}"/>
+                        </p:column>
+
+                        <!-- Area -->
+                        <p:column headerText="#{bundle.Area}" sortBy="#{Meal.area}"
+                                  filterBy="#{Meal.name}" filterMatchMode="contains"
+                                  style="vertical-align: top; width: 100px">
+                            <h:outputText value="#{Meal.area}"/>
                         </p:column>
 
                         <!-- Ingredients -->
-                        <p:column headerText="#{bundle.Ingredients}" style="width:200px;">
-                            <h:outputText value="#{Meal.ingredients}"
-                                          style="white-space: pre-wrap; max-height: 100px; overflow-y: auto; display: block;"/>
+                        <p:column headerText="#{bundle.Ingredients}" style="vertical-align: top; width: 200px">
+                            <h:outputText class="scrollableTextBox" value="#{Meal.ingredients}"/>
                         </p:column>
 
                         <!-- Measures -->
-                        <p:column headerText="#{bundle.Measures}" style="width:200px;">
+                        <p:column headerText="#{bundle.Measures}" style="vertical-align: top; width: 200px">
                             <h:outputText value="#{Meal.measures}"
                                           style="white-space: pre-wrap; max-height: 100px; overflow-y: auto; display: block;"/>
                         </p:column>

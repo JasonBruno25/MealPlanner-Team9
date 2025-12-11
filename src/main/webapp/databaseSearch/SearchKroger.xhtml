@@ -22,8 +22,7 @@
             <div align="center">
                 <h:graphicImage value="#{resource['images:searchDatabase.png']}"
                                 style="width: 150px"/>
-                <h1>Kroger Ingredient Database Search</h1>
-                <p:outputLabel value="(#{bundle.Availabletosignedinusersonly})" style="color: #666; font-style: italic;"/>
+                <h1>#{bundle.KrogerIngredientSearch}</h1>
                 <br/>
                 <table width="80%" border="1" align="center" cellpadding="5" cellspacing="0">
                     <tbody>
@@ -93,7 +92,7 @@
                                 <!-- Text input for Manufacturer and Name categories -->
                                 <p:inputText id="searchString" value="#{krogerIngredientController.searchString}"
                                              required="true" requiredMessage="#{bundle.Pleaseenterasearchstring}"
-                                             placeholder="#{bundle.Entersearchstring">
+                                             placeholder="#{bundle.Entersearchstring}">
                                     <f:validateLength minimum="1"/>
                                 </p:inputText>
 

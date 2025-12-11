@@ -55,6 +55,12 @@ public class MealController implements Serializable {
     private String ingredientTypeQ;
     private String measuresQ;
 
+    // For Search Type 4: Category Only
+    private String categoryQ;
+
+    // For Search Type 5: Area only
+    private String areaQ;
+
     // Search type (1, 2, or 3)
     private Integer searchType;
 
@@ -136,6 +142,23 @@ public class MealController implements Serializable {
         this.selected = selected;
         listOfKrogerIngredients = null;
     }
+
+    public String getCategoryQ() {
+        return categoryQ;
+    }
+
+    public void setCategoryQ(String categoryQ) {
+        this.categoryQ = categoryQ;
+    }
+
+    public String getAreaQ() {
+        return areaQ;
+    }
+
+    public void setAreaQ(String areaQ) {
+        this.areaQ = areaQ;
+    }
+
 
     public List<Meal> getListOfPublicMeals() {
 
@@ -232,6 +255,10 @@ public class MealController implements Serializable {
         }
     }
 
+    public void addToKroger(){
+
+    }
+
     public void createPublic() {
         selected.setUserId(Constants.PUBLIC_USER_ID);
 
@@ -307,6 +334,8 @@ public class MealController implements Serializable {
                     switch (searchCategory) {
                         case "Meal Name" -> searchItems = mealFacade.nameQuery(searchString);
                         case "Ingredients" -> searchItems = mealFacade.ingredientsQuery(searchString);
+                        case "Category" -> searchItems = mealFacade.categoryQuery(searchString);
+                        case "Area" -> searchItems = mealFacade.areaQuery(searchString);
                         default -> {
                         }
                     }
@@ -315,6 +344,10 @@ public class MealController implements Serializable {
                         searchItems = mealFacade.type2SearchQuery(mealNameQ, ingredientsQ);
                 case 3 -> // Search Type 3: Ingredient type AND measures
                         searchItems = mealFacade.type3SearchQuery(ingredientTypeQ, measuresQ);
+                case 4 -> // Search Type 4: Meal Name AND Area
+                    searchItems = mealFacade.type4SearchQuery(mealNameQ, areaQ);
+                case 5 -> // Search Type 5: Meal Name AND Category
+                    searchItems = mealFacade.type5SearchQuery(mealNameQ, categoryQ);
                 default -> Methods.showMessage("Fatal Error", "Search Type is Out of Range!", "");
             }
 
