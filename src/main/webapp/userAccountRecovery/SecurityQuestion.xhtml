@@ -15,7 +15,7 @@
 
         <ui:define name="title">
             <!-- Set the page title -->
-            <h:outputText value="Security Question" />
+            <h:outputText value="#{bundle.SecurityQuestion}" />
         </ui:define>
 
         <!-- Create the content for this page below -->
@@ -24,7 +24,7 @@
             <div align="center" style="width:50%; margin:0 auto;">
                 <h:form>
                     <br /><br />
-                    <h1>Please Answer Your Security Question</h1>
+                    <h1>#{bundle.PleaseAnswerYourSecurityQuestion}</h1>
 
                     <!-- fieldset is an HTML tag that draws a box around the content enclosed within it -->
                     <fieldset>
@@ -43,7 +43,7 @@
                         |         SUBMIT Button        |
                         ================================
                         -->
-                        <p:commandButton id="submit" value="Submit" icon="fas fa-arrow-up" styleClass="rounded-button"
+                        <p:commandButton id="submit" value="#{bundle.Submit}" icon="fas fa-arrow-up" styleClass="rounded-button"
                                          ajax="false" action="#{accountRecoveryManager.securityAnswerSubmit()}"/>
                         &nbsp;
                         <!--
@@ -51,7 +51,7 @@
                         |         CANCEL Button        |
                         ================================
                         -->
-                        <p:button outcome="/signIn/SignIn" value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined" />
+                        <p:button outcome="/signIn/SignIn" value="#{bundle.Cancel}" icon="fas fa-ban" styleClass="ui-button-outlined" />
                     </fieldset>
                     <br/>                
                 </h:form>

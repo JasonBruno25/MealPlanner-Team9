@@ -15,13 +15,13 @@
 
     <ui:define name="title">
         <!-- Set the page title -->
-        <h:outputText value="Recover Account"/>
+        <h:outputText value="#{bundle.RecoverAccount}"/>
     </ui:define>
 
     <!-- Create the content for this page below -->
     <ui:define name="editableContent">
         <div align="center">
-            <h1>Sign In</h1>
+            <h1>#{bundle.SignIn}</h1>
             <br/>
             <h:form>
                 <!--
@@ -33,17 +33,17 @@
                     <tbody>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                            <p:outputLabel value="Username:" for="username"/>
+                            <p:outputLabel value="#{bundle.Username}:" for="username"/>
                         </td>
                         <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                             <p:inputText id="username" value="#{accountRecoveryManager.username}" style="width: 290px"
-                                         required="true" requiredMessage="Username is required.">
+                                         required="true" requiredMessage="#{bundle.Username} is required.">
                             </p:inputText>
                         </td>
                     </tr>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" class="table-label-cell">
-                            <p:outputLabel value="Password:" for="password"/>
+                            <p:outputLabel value="#{bundle.Password}:" for="password"/>
                         </td>
                         <td align="left" valign="middle" nowrap="nowrap" class="table-input-cell">
                             <p:password id="password" value="#{accountRecoveryManager.password}" style="width: 290px"
@@ -59,7 +59,7 @@
                 |         SUBMIT Button        |
                 ================================
                 -->
-                <p:commandButton id="Submit" value="Submit" icon="fas fa-arrow-up" styleClass="rounded-button"
+                <p:commandButton id="Submit" value="#{bundle.Submit}" icon="fas fa-arrow-up" styleClass="rounded-button"
                                  ajax="false" action="#{accountRecoveryManager.recoverAccount()}"
                                  update=":growlInfoMessage, :growlErrorMessage, :growlFatalMessage, :growlWarningMessage"/>
                 &nbsp;
@@ -68,7 +68,7 @@
                 |        CANCEL Button         |
                 ================================
                 -->
-                <p:button outcome="/signIn/SignIn" value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"/>
+                <p:button outcome="/signIn/SignIn" value="#{bundle.Cancel}" icon="fas fa-ban" styleClass="ui-button-outlined"/>
                 <br/>
             </h:form>
             <br/><br/>

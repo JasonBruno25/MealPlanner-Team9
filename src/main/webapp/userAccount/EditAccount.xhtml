@@ -17,7 +17,7 @@
 
     <ui:define name="title">
         <!-- Set the page title -->
-        <h:outputText value="Edit Account"/>
+        <h:outputText value="#{bundle.EditAccount}"/>
     </ui:define>
 
     <!-- Create the content for this page below -->
@@ -25,7 +25,7 @@
         <c:if test="#{userController.userIsSignedIn() == true}">
             <div align="center">
                 <h:form id="EditAccountProfileForm">
-                    <h1>Edit Account Profile</h1>
+                    <h1>#{bundle.EditAccountProfile}</h1>
                     <table border="0" align="center" cellpadding="5" cellspacing="0">
                         <tbody>
                         <!--
@@ -194,7 +194,7 @@
                     *   TWO-FACTOR AUTHENTICATION   *
                     *********************************
                     -->
-                    <p:fieldset id="twoFAgroup" legend="Two-Factor Authentication" toggleable="true" toggleSpeed="500">
+                    <p:fieldset id="twoFAgroup" legend="#{bundle.TwoFA}" toggleable="true" toggleSpeed="500">
                         <table border="0" align="center" cellpadding="5" cellspacing="0">
                             <tbody>
                             <tr>

@@ -16,7 +16,7 @@
 
     <ui:define name="title">
         <!-- Set the page title -->
-        <h:outputText value="My Account"/>
+        <h:outputText value="#{bundle.MyAccount}"/>
     </ui:define>
 
     <!-- Create the content for this page below -->
@@ -31,7 +31,7 @@
                 <p:sidebar widgetVar="sidebar" position="left">
                     <br/><br/><br/><br/>
                     <div align="center">
-                        <h1>Account Settings</h1>
+                        <h1>#{bundle.AccountSettings}</h1>
                     </div>
                     <br/>
                     <div style="padding-left: 15%">
@@ -68,7 +68,7 @@
                 **********************
                 -->
                 <div align="center">
-                    <h1> #{userController.signedInUser.firstName}&nbsp;#{userController.signedInUser.lastName}'s Account Profile </h1>
+                    <h1>#{bundle.AccountProfile}</h1>
                     <!--
                     USER'S PROFILE PHOTO: Display the user's account profile photo in a circle.
                     The cache="false" option enables immediate display of a newly uploaded photo without using cache.
