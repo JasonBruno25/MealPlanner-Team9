@@ -33,9 +33,11 @@
                     <p:dataTable id="searchDatalist"
                                  value="#{krogerIngredientController.searchItems}"
                                  var="Kroger"
+                                 widgetVar="krogerData"
                                  selectionMode="single"
                                  selection="#{krogerIngredientController.selected}"
                                  reflow="true"
+                                 showGridlines="true"
                                  paginator="true"
                                  rowKey="#{Kroger.id}"
                                  rows="5"
@@ -44,13 +46,31 @@
                         <p:ajax event="rowSelect" update="viewButton"/>
                         <p:ajax event="rowUnselect" update="viewButton"/>
 
+                        <f:facet name="header">
+                            <div align="center">
+                                <p:inputText id="globalFilter"
+                                             onkeyup="PF('krogerData').filter()"
+                                             filterMatchMode="contains"
+                                             style="width: 250px"
+                                             placeholder="Enter Global Search Query"/>
+                                &nbsp;
+                                <p:commandButton type="button" value="Clear All Filters"
+                                                 styleClass="ui-button-outlined"
+                                                 icon="fas fa-undo"
+                                                 onclick="PF('krogerData').clearFilters()"/>
+                            </div>
+                        </f:facet>
+
                         <!-- Manufacturer -->
-                        <p:column headerText="Manufacturer" sortBy="#{Kroger.manufacturer}" style="width:120px">
+                        <p:column headerText="Manufacturer"
+                                  filterBy="#{Kroger.manufacturer}" filterMatchMode="contains"
+                                  sortBy="#{Kroger.manufacturer}" style="width:120px">
                             <h:outputText value="#{Kroger.manufacturer}"/>
                         </p:column>
 
                         <!-- Ingredient Name -->
-                        <p:column headerText="Ingredient Name" sortBy="#{Kroger.name}" style="width:150px">
+                        <p:column headerText="Ingredient Name"
+                                  style="vertical-align: top; text-align: center; width: 80px">
                             <h:outputText value="#{Kroger.name}"/>
                         </p:column>
 
@@ -66,7 +86,7 @@
                                     </a>
                                 </h:panelGroup>
                                 <h:panelGroup rendered="#{empty Kroger.imageUrl}">
-                                    <h:graphicImage value="#{resource['images:no-image.png']}"
+                                    <h:graphicImage value="#{resource['images:item.png']}"
                                                     width="80px"/>
                                 </h:panelGroup>
                             </div>
@@ -77,7 +97,7 @@
                             <div align="center">
                                 <h:panelGroup rendered="#{not empty Kroger.productUrl}">
                                     <a href="#{Kroger.productUrl}" target="_blank" style="color:blue">
-                                        <h:graphicImage value="#{resource['images:external-link.png']}"
+                                        <h:graphicImage value="#{resource['images:groceryBag.png']}"
                                                         width="20px"/>
                                     </a>
                                 </h:panelGroup>

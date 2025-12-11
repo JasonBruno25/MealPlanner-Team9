@@ -82,20 +82,23 @@
 
                                 <!-- Only visible when user is signed in -->
                                 <c:if test="#{userController.userIsSignedIn() == true}">
-                                    <p:menuitem value="#{bundle.MealApiSearch}"
-                                                outcome="/apiSearch/MealApiSearch"
-                                                icon="fas fa-globe"/>
-
                                     <p:menuitem value="#{bundle.KrogerDatabaseSearch}"
                                                 outcome="/databaseSearch/SearchKroger"
                                                 icon="fas fa-shopping-cart"/>
+
+                                    <p:menuitem value="#{bundle.MealApiSearch}"
+                                                outcome="/apiSearch/MealApiSearch"
+                                                icon="fas fa-globe"/>
                                 </c:if>
                             </p:submenu>
 
                             <!-- Menu Options IF a User is Signed In -->
                             <c:if test="#{userController.userIsSignedIn() == true}">
- 
+
                                 <p:menuitem value="#{bundle.UserFavorites}" outcome="/userFavorites/List" icon="fas fa-heart"/>
+                                <!--
+                                <p:menuitem outcome="/krogerIngredient/KrogerList" icon="fas fa-basket-shopping"/>
+                                -->
 
                                 <p:menuitem outcome="/userAccount/Profile">
                                     <p:graphicImage cache="false" styleClass="smallProfilePhoto"
