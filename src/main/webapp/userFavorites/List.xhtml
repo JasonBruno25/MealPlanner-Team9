@@ -14,7 +14,7 @@
 
 <ui:composition template="/template/siteTemplate.xhtml">
     <ui:define name="title">
-        <h:outputText value="My Favorite Meals"/>
+        <h:outputText value="#{bundle.UserFavorites}"/>
     </ui:define>
 
     <ui:define name="editableContent">
@@ -31,7 +31,7 @@
 
         <div align="center">
             <h:form id="UserFavoriteListForm">
-                <p:panel header="My Favorite Meals">
+                <p:panel header="#{bundle.UserFavorites}">
 
                     <p:dataTable id="datalist"
                                  value="#{mealController.listOfFavoriteMealsForCurrentUser}"
@@ -68,7 +68,7 @@
                         </f:facet>
 
                         <!-- Name -->
-                        <p:column headerText="Name"
+                        <p:column headerText="#{bundle.Name}"
                                   sortBy="#{fav.name}"
                                   filterBy="#{fav.name}"
                                   filterMatchMode="contains"
@@ -77,7 +77,7 @@
                         </p:column>
 
                         <!-- Photo -->
-                        <p:column headerText="Photo" style="vertical-align: top; text-align: center; width: 80px">
+                        <p:column headerText="#{bundle.Photo}" style="vertical-align: top; text-align: center; width: 80px">
                             <h:graphicImage value="#{fav.imageUrl}" width="80px"/>
                         </p:column>
 
@@ -86,7 +86,7 @@
                         *       Category       *
                         ********************
                         -->
-                        <p:column headerText="Category" sortBy="#{fav.category}" filterBy="#{fav.category}"
+                        <p:column headerText="#{bundle.Category}" sortBy="#{fav.category}" filterBy="#{fav.category}"
                                   filterMatchMode="contains"
                                   style="vertical-align: top; text-align: center; width: 100px">
                             <h:outputText value="#{fav.category}"/>
@@ -97,19 +97,19 @@
                         *       Area       *
                         ********************
                         -->
-                        <p:column headerText="Area" sortBy="#{fav.area}" filterBy="#{fav.area}"
+                        <p:column headerText="#{bundle.Area}" sortBy="#{fav.area}" filterBy="#{fav.area}"
                                   filterMatchMode="contains" style="vertical-align: top; width: 100px">
                             <h:outputText value="#{fav.area}"/>
                         </p:column>
 
                         <!-- Instructions -->
-                        <p:column headerText="Instructions"
+                        <p:column headerText="#{bundle.Instructions}"
                                   style="vertical-align: top; width: 200px">
                             <h:outputText class="scrollableTextBox" value="#{fav.instructions}"/>
                         </p:column>
 
                         <!-- Ingredients -->
-                        <p:column headerText="Ingredients"
+                        <p:column headerText="#{bundle.Ingredients}"
                                   style="vertical-align: top; width: 200px">
                             <div class="scrollableTextBox">
                                 <h:outputText value="#{mealController.getIngredientsAndMeasures(fav)}"/>
@@ -119,40 +119,40 @@
                         <f:facet name="footer">
                             <div align="center">
                                 <!-- CREATE button -->
-                                <p:commandButton id="createButton" value="Create" icon="fas fa-plus"
+                                <p:commandButton id="createButton" value="#{bundle.Create}" icon="fas fa-plus"
                                                  styleClass="rounded-button"
                                                  actionListener="#{mealController.prepareCreate}"
                                                  update=":MealCreateDlg" oncomplete="PF('MealCreateDialog').show()"/>
                                 &nbsp;
 
                                 <!-- VIEW button -->
-                                <p:commandButton id="viewButton" value="View" icon="fas fa-eye"
+                                <p:commandButton id="viewButton" value="#{bundle.View}" icon="fas fa-eye"
                                                  styleClass="rounded-button" update=":MealViewDlg"
                                                  oncomplete="PF('MealViewDialog').show()"
                                                  disabled="#{empty mealController.selected}"/>
                                 &nbsp;
 
                                 <!-- EDIT button -->
-                                <p:commandButton id="editButton" value="Edit" icon="fas fa-edit"
+                                <p:commandButton id="editButton" value="#{bundle.Edit}" icon="fas fa-edit"
                                                  styleClass="rounded-button" update=":MealEditDlg"
                                                  oncomplete="PF('MealEditDialog').show()"
                                                  disabled="#{empty mealController.selected}"/>
                                 &nbsp;
 
                                 <!-- Remove Favorite (now calls mealController.destroy) -->
-                                <p:commandButton id="deleteButton" value="Remove"
+                                <p:commandButton id="deleteButton" value="#{bundle.Delete}"
                                                  icon="fas fa-trash-alt"
                                                  styleClass="rounded-button"
                                                  actionListener="#{mealController.destroy}"
                                                  update="datalist,:growlInfoMessage,:growlErrorMessage"
                                                  disabled="#{empty mealController.selected}">
-                                    <p:confirm header="Removal Confirmation"
+                                    <p:confirm header="#{bundle.DeletionConfirmation}"
                                                message="Remove #{mealController.selected.name} from your favorites?"/>
                                 </p:commandButton>
 
                                 &nbsp;
 
-                                <p:commandButton id="playButton" value="Watch Tutorial"
+                                <p:commandButton id="playButton" value="#{bundle.WatchTutorial}"
                                                  icon="fas fa-play"
                                                  styleClass="rounded-button"
                                                  update=":YoutubePlayDlg"
@@ -160,14 +160,14 @@
                                                  disabled="#{empty mealController.selected or empty mealController.selected.videoUrl}"/>
 
                                 &nbsp;
-                                <p:commandButton id="groceryButton" value="View Grocery List" icon="pi pi-shopping-cart"
+                                <p:commandButton id="groceryButton" value="#{bundle.ViewGroceryList}" icon="pi pi-shopping-cart"
                                                  styleClass="rounded-button"
                                                  ajax="false"
                                                  action="#{mealController.buildGroceryListForFavoriteMeal()}"
                                                  disabled="#{empty mealController.selected}"/>
 
                                 &nbsp;
-                                <p:commandButton id="addPublicFavButton" value="Add to Public Favorites"
+                                <p:commandButton id="addPublicFavButton" value="#{bundle.AddtoPublicFavorites}"
                                                  icon="fas fa-globe"
                                                  styleClass="rounded-button"
                                                  action="#{mealController.addToPublicFavorites()}"
@@ -179,11 +179,11 @@
                             <p:confirmDialog global="true" showEffect="fade" hideEffect="fade"
                                              responsive="true" width="350">
                                 <div align="center">
-                                    <p:commandButton value="No" type="button"
+                                    <p:commandButton value="#{bundle.No}" type="button"
                                                      styleClass="ui-confirmdialog-no"
                                                      icon="fas fa-window-close"/>
                                     &nbsp;
-                                    <p:commandButton value="Yes" type="button"
+                                    <p:commandButton value="#{bundle.Yes}" type="button"
                                                      class="ui-confirmdialog-yes ui-button-danger"
                                                      icon="fas fa-check-square"/>
                                 </div>
